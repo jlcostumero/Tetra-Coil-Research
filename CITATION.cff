@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript, CAD geometry, electromagnetic solver, or datasets, please cite this work as below."
 title: "Self-Shielded Stella Octangula Coil Array: Far-Field Suppression with an Open Working Cavity and Current-Control Requirements (Tetra-Coil Config. A)"
 type: software
-version: "1.0.0-rc1"
+version: "1.0.0"
 date-released: "2026-12-15"
 license: "MIT"
 abstract: "Deterministic SSOT geometry, analytical Biot-Savart and Neumann electromagnetic solvers, AC skin/proximity loss models, N=1000 Monte Carlo tolerance and 100 kHz phase-jitter analysis, Blender 3D field visualizations, and camera-ready preprint (TC-2026-01) for an eight-coil coaxial Stella Octangula air-core coil architecture with far-field hexadecapolar cancellation and open central octahedral cavity."

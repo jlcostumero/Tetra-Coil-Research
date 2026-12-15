@@ -1,8 +1,8 @@
 {
   "manifest_version": "2.0-tetra-coil",
   "project": "Tetra-Coil-Research",
-  "generated_at_utc": "2026-12-15T14:50:09Z",
-  "git_head_at_generation": "bf2e7789e46b9c98c734de67321c37ec49b7f567",
+  "generated_at_utc": "2026-12-15T17:37:08Z",
+  "git_head_at_generation": "881e9b3c0adca4fa3ffd180019af99b1f7585652",
   "environment": {
     "python": "3.12.3",
     "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
@@ -15,12 +15,12 @@
   "total_files_hashed": 73,
   "files": {
     ".zenodo.json": {
-      "sha256": "dc282f11ffef777dc8cfafedda7b1f1f65336f08239dc708babe3c88ecff4710",
-      "size_bytes": 2246
+      "sha256": "1d8f1978ec0f25c78b734691048ad615a4108417f8a77d5802316a77e5c3551e",
+      "size_bytes": 2242
     },
     "CITATION.cff": {
-      "sha256": "41d42e5eab565ac39ee2b588a1c147ba3a8408e4daed2513b7c1e82228f6b730",
-      "size_bytes": 1763
+      "sha256": "cf05af32628c8314859bd360e741f50700f6643842a1bd97a7ab76b3c48da7aa",
+      "size_bytes": 1759
     },
     "LICENSE": {
       "sha256": "18f7cfa6ee33c7a8bb425f403cbbed66453e0642e1e5c1de8d00d6ca948097bc",
@@ -183,8 +183,8 @@
       "size_bytes": 15684
     },
     "publication/resumen_ejecutivo_es.md": {
-      "sha256": "a7f90252b83f2e93975f25ef07ecaa54b8518d9077e784baf852c60955b3f4e5",
-      "size_bytes": 6332
+      "sha256": "3e9f36a9a5dc4dc46eac060b355bbfad24704b54750340dc0bf0e7b34f7204bc",
+      "size_bytes": 6331
     },
     "publication/scripts/build_release_package.py": {
       "sha256": "b87c40a2f09fef35d42fc03ca1b8deb709cf0951de7eb07b34383c7f17ee6c0c",
@@ -207,12 +207,12 @@
       "size_bytes": 13260
     },
     "publication/translations/es/paper_tetra_coil_es.pdf": {
-      "sha256": "1b41eefac96435db9cac9e6262e9537151d0793b9715e10ec41d84f1c32ddf57",
-      "size_bytes": 3534238
+      "sha256": "28d1e39060d5fdc2d1c3d5f6f666b74c5e4895a24aabccda96951a09f33ecea8",
+      "size_bytes": 3534312
     },
     "publication/translations/es/paper_tetra_coil_es.tex": {
-      "sha256": "54794c1cbd79046f9117617b29fa17fe61985de54c68710520c5284f0ba0709a",
-      "size_bytes": 86176
+      "sha256": "0e2121ad856f2b00a303adca74cd12cae72e9f4dc19da39f306831239dab3937",
+      "size_bytes": 86173
     },
     "simulacion/auditoria_piloto.py": {
       "sha256": "779df87f5146e1b00663e6ca00b083ec4948de204fcc5a7265655fc6ccaecfa8",

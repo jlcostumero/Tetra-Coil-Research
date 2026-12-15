@@ -1,7 +1,7 @@
 # Resumen Ejecutivo — Documento 1 (`TC-2026-01`, Draft v1.4 Camera-Ready)
 
 - **Título propuesto (EN):** *Self-Shielded Stella Octangula Coil Array: Far-Field Suppression with an Open Working Cavity and Current-Control Requirements*
-- **Título equivalente (ES):** *Arreglo de bobinas Stella Octangula autoapantallado: supresión de campo lejano con cavidad de trabajo abierta y requisitos de control de corriente*
+- **Título equivalente (ES):** *Matriz de bobinas Stella Octangula autoapantallada: supresión de campo lejano con cavidad de trabajo abierta y requisitos de control de corriente*
 - **Autor:** José Luis Costumero Burgos (Investigador Aplicado Independiente, Madrid — ORCID: 0009-0009-6913-6954)
 - **Nivel de madurez tecnológica:** TRL 2–3 (estudio teórico/numérico prerregistrado y verificado de forma independiente; prototipo físico y ensayo en banco reservados al Documento 2).
 - **Manuscrito compilado:** `publication/paper_tetra_coil.pdf` (`publication/paper_tetra_coil.tex`, 100% macros SSOT de `publication/metrics_macros.tex`, 43 citas verificadas).
