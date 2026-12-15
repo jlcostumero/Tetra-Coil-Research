@@ -1,0 +1,70 @@
+# config/sim_cases.yaml — Matriz Congelada de Casos de Simulación EM/AC (T-010 / T-020)
+# Fuente de verdad geométrica: core/geometry_core.py + config/geometry_spec.yaml
+
+simulation_global:
+  f_nominal_Hz: 100000.0
+  I_nominal_rms_A: 1.0
+  V_source_peak_V: 12.0
+  R_load_wpt_ohm: 0.25
+  T_ambient_C: 20.0
+  r_ac_model: "Bessel_Kelvin_skin + Ferreira_1994_additive_proximity"
+  wire_exclusion_m: 0.003
+  cavity_radius_m: 0.050
+  cavity_eval_radius_m: 0.035
+  char_radius_R_m: 0.100
+  far_field_radii_R: [5.0, 10.0]
+  far_field_sphere_points: 60
+  monte_carlo:
+    n_samples_h2: 200
+    n_samples_h3: 25
+    tolerances_pct:
+      I: 2.0
+      L: 2.0
+      C: 2.0
+
+pilot_nivel1_cases:
+  - id: "N1_A_O0_DARK"
+    architecture: "Config_A_Coaxial_XY"
+    scale: "Nivel_1_8_pyramids"
+    core_mode: "O-0_hueco"
+    excitation: "dark_mode_alternating_CCW_CW"
+    power_normalization: "equal_I2_RAC_to_ext_1A_rms"
+    hypotheses: ["H1", "H2"]
+  - id: "N1_A_O0_INPHASE"
+    architecture: "Config_A_Coaxial_XY"
+    scale: "Nivel_1_8_pyramids"
+    core_mode: "O-0_hueco"
+    excitation: "inphase_dipolar_all_plusZ"
+    power_normalization: "equal_I2_RAC_to_ext_1A_rms"
+    hypotheses: ["H1", "H2_reference"]
+  - id: "N1_A_O1_OCT"
+    architecture: "Config_A_Coaxial_XY"
+    scale: "Nivel_1_8_pyramids_plus_O1"
+    core_mode: "O-1_bobina_octaedrica"
+    excitation: "dark_mode_plus_O1"
+    power_normalization: "equal_I2_RAC_to_ext_1A_rms"
+    hypotheses: ["H1"]
+  - id: "N1_A_O2_SUBTETS"
+    architecture: "Config_A_Coaxial_XY"
+    scale: "Nivel_1_8_pyramids_plus_8_O2"
+    core_mode: "O-2_8_subtetraedros_a2"
+    excitation: "active_ext_passive_O2_AC_resonant"
+    regimes: ["fractal_dual_band_C_uniform", "coresonant_100kHz_WPT", "sine_AC", "ringdown_beat", "switched_UP_DN_O2"]
+    hypotheses: ["H1", "H3"]
+  - id: "BASELINE_XYZ"
+    architecture: "Triaxial_Helmholtz_XYZ"
+    scale: "3_orthogonal_circular_coils_r60mm_12turns"
+    core_mode: "free_air"
+    excitation: "inphase_triaxial"
+    power_normalization: "equal_I2_RAC_to_ext_1A_rms"
+    hypotheses: ["H1_baseline"]
+
+full_t020_cases_post_gate2:
+  - id: "N1_B_RADIAL_COMPARISON"
+    architecture: "Config_B_Radial_Normals"
+    scale: "Nivel_1_8_pyramids"
+    purpose: "Contraste arquitectonico Config A (Coaxial XY) vs Config B (Radial) a igual I^2 R_AC"
+  - id: "N2_A_64_EXT_14_OCT"
+    architecture: "Config_A_Coaxial_XY"
+    scale: "Nivel_2_64_pyramids_14_octahedra"
+    purpose: "Escalado de matriz M_78x78, dispersion MI 3D y confinamiento multipolar"

@@ -1,0 +1,436 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-tabla,es-noshorthands]{babel}
+\unaccentedoperators
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\sisetup{output-decimal-marker={.}}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Arreglo de Bobinas Stella Octangula Autoapantallado: Supresion de Campo Lejano con Cavidad de Trabajo Abierta y Requisitos de Control de Corriente}]{hyperref}
+\usepackage[spanish]{cleveref}
+
+% Macros Single Source of Truth (SSOT) generadas algoritmicamente desde summary_metrics.json
+\input{../../metrics_macros.tex}
+
+% Cabeceras y Pies de Pagina
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Electromagnetismo Aplicado y Arquitecturas Multibobina}}
+\fancyhead[R]{\small \textbf{TC-2026-01 (ES)} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ Arreglo Stella Octangula Autoapantallado}}
+\fancyfoot[R]{\small Página \thepage}
+
+% Configuracion estricta anti-huerfanas y anti-viudas
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.0pt}
+\emergencystretch 3em
+
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../../figures/}}
+
+\begin{document}
+
+% --- CABECERA DE METADATOS ---
+\begin{flushleft}
+{\footnotesize \textbf{SERIE DE DOCUMENTOS DE TRABAJO $\cdot$ ELECTROMAGNETISMO COMPUTACIONAL Y ARQUITECTURAS DE BOBINAS} $\cdot$ \textbf{TC-2026-01 (ES)}} \\
+{\footnotesize Fecha: \today{} $\cdot$ Borrador Preprint v1.4 (Estudio Camera-Ready TRL 2--3, Edición en Español) $\cdot$ Licencia: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{1.0em}
+
+% --- TITULO Y AUTOR ---
+\begin{center}
+{\LARGE \textbf{Arreglo de Bobinas Stella Octangula Autoapantallado: Supresión de Campo Lejano con Cavidad de Trabajo Abierta y Requisitos de Control de Corriente}}\\[0.7em]
+{\normalsize \textbf{José Luis Costumero Burgos}\footnote{Investigador Independiente Aplicado, Madrid, España. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. Todas las definiciones geométricas, solucionadores electromagnéticos, scripts de verificación y manifiestos SHA-256 están archivados en el repositorio reproducible adjunto. Edición en español del manuscrito canónico en inglés (\texttt{TC-2026-01}).}}\\[0.3em]
+{\small \textit{Investigación Independiente en Electromagnetismo Aplicado $\cdot$ Madrid, España}}\\[0.3em]
+{\small \today}
+\end{center}
+\vspace{0.8em}
+
+% --- RESUMEN ESTRUCTURADO ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Resumen.}
+Los sistemas electromagnéticos multibobina de núcleo de aire afrontan un compromiso recurrente entre volumen de trabajo accesible, gradiente espacial de campo, desacoplamiento entre canales y supresión de campo disperso lejano. Este estudio presenta un análisis electromagnético determinista y prerregistrado a $f_0=\MetricFNomKHz\,\text{kHz}$ de una arquitectura de ocho bobinas con núcleo de aire devanada sobre las pirámides triangulares exteriores de una \emph{Stella Octangula} ($a=\MetricEdgeAMm\,\text{mm}$, ángulo diedro exacto $\MetricDihedralDeg^\circ$) que rodea una cavidad octaédrica central sin obstrucciones (radio inscrito $r_{\text{in}}=\MetricRInradiusMm\,\text{mm}$, radio libre hasta el conductor $\MetricRWireClearMm\,\text{mm}$). En la topología coaxial principal (Config.~A, 8~canales, $\MetricMassAG\,\text{g}$ Cu), las $\MetricNTurnsExt$ espiras de cada pirámide yacen paralelas al plano $XY$ ($4\text{ UP } +Z\text{ [CCW]}$ y $4\text{ DOWN } -Z\text{ [CW]}$) y se comparan a igual disipación AC en cobre únicamente en las bobinas ($P=\MetricPTargetW\,\text{W}$, excluyendo el consumo de la electrónica de excitación y sensado) frente a una variante radial de ocho diagonales (Config.~B, 8~c.), cuatro líneas base triaxiales XYZ idealizadas (3~c., incluyendo variantes de igual masa de cobre, hilo grueso e igual volumen) y gradiómetros anti-Helmholtz de dipolo neto nulo (AH-6, 6~c.; AH-2, 2~c.). Bajo excitación antiparalela en Modo Oscuro, la Config.~A suprime el dipolo neto en un $\MetricDipoleSuppNOnePct$, alcanza una atenuación ideal de $\MetricAttFiveA\,\text{dB}$ ($5R$) y $\MetricAttTenA\,\text{dB}$ ($10R$) con decaimiento dominado por el hexadecapolo ($r^{-\MetricDecayExpA}$, $\MetricHexadecapoleFivePct$ de amplitud / $\MetricHexadecapoleEnergyFivePct$ de energía en $l=4$ a $5R$), y reduce la media esférica del campo disperso ideal a $5R$ en $+\MetricAttFiveAVsAHSix\,\text{dB}$ respecto a AH-6 activo ($+\MetricMcOneKAAHSixDB\,\text{dB}$ en el percentil 95 de peor caso sobre $N=\MetricMcOneKN$ ensayos Monte Carlo). Aunque la Config.~B (Hedgehog) logra un campo disperso absoluto a $5R$ inferior tanto idealmente ($\MetricBFiveBHedgeNt$ frente a $\MetricBFiveANt\,\text{nT}$) como bajo perturbaciones Monte Carlo $N=\MetricMcOneKN$ ($\MetricMcOneKBHBNineFiveNt$ frente a $\MetricMcOneKABNineFiveNt\,\text{nT}$, $\MetricMcDeltaAbsBHVsADB\,\text{dB}$ más silenciosa) ---y la Config.~B (Alterno) alcanza un gradiente pico superior ($\MetricGradBAlt$ frente a $\MetricGradAOsc\,\text{mT/m/}\sqrt{\text{W}}$)---, Hedgehog colapsa su campo interno en la cavidad al $\MetricCavRetBHedgePct$ (incumpliendo el umbral de refutación prerregistrado de $<20\%$ de retención interna). La ventaja principal de la Config.~A radica en combinar una densidad de flujo útil elevada en la cavidad ($\MetricBCavA$ frente a $\MetricBCavBHedge\,\mu\text{T}/\sqrt{\text{W}}$, $\MetricRatioBCavAB\times$ mayor), un contraste foco-fondo superior ($\MetricFocusA\times$ frente a $\MetricFocusBHedge\times$, $\MetricRatioFocusAB\times$), un aislamiento entre canales $\MetricRatioIsoAB\times$ mejor ($\MetricIsoRatioA\times$ frente a $\MetricIsoRatioB\times$) y una menor degradación relativa bajo Monte Carlo ($\MetricMcDropIdealADB$ frente a $\MetricMcDropIdealBHDB\,\text{dB}$). Las auditorías unificadas de Monte Carlo ($N=\MetricMcOneKN$) y la verificación independiente sin código compartido demuestran dos requisitos constructivos y de control obligatorios dentro del régimen modelado: (i) regulación en lazo cerrado de corriente y fase por canal (la excitación en tensión en lazo abierto fracasa definitivamente en H2 con $p_{05}=+\MetricMcOneKAOpenVOwnDB\,\text{dB}$ [IC 95\%: $\MetricMcOneKAOpenVLo$--$\MetricMcOneKAOpenVHi$]\,$<12\,\text{dB}$, mientras que una fluctuación de fase de hasta $\pm 2.0^\circ$ aún retiene $+\MetricPhaseTwoZeroAOwnDB\,\text{dB}$), y (ii) retorno de corriente coaxial central en el interior de cada pirámide (el retorno por arista exterior colapsa la atenuación a $5R$ hasta $\MetricAuditAttOuterReturnDB\,\text{dB}$). El acoplamiento AC activo/pasivo hacia subtetraedros anidados $a/2$ (O-2) arroja $k_{\text{ext--int}}=\MetricKExtIntA$ y una eficiencia corresonante del $\MetricEtaCoAZeroOnePct$, mientras que la respuesta de doble banda ($\MetricPeakOneKHz$ frente a $\MetricPeakTwoKHz\,\text{kHz}$, $+\MetricGeomDualBandPct$) es de origen geométrico y no debida al desdoblamiento modal por acoplamiento ($\MetricModesSpreadAPct < 15\%$), confirmando parcialmente H3. Una comprobación acotada de factibilidad a escala en Nivel~2 de $\MetricNTwoPyramids$ pirámides confirma el teselado libre de colisiones y la supresión dipolar interna ($\MetricNTwoDipoleSuppPct$). Las limitaciones clave ---márgenes estrechos de pared de celda de $\MetricClearanceOTwoMm$--$\MetricClearanceAMm\,\text{mm}$, superioridad de XYZ en campos uniformes, modelo filamentario $Y=0$, omisión de $C_p$ distribuida, acoplamiento de control MIMO y ausencia de validación en banco--- se analizan en una sección dedicada.
+\vspace{0.5em}
+
+\noindent\textbf{Palabras clave:} Matriz de bobinas Stella Octangula, confinamiento magnético en Modo Oscuro, cancelación hexadecapolar de campo lejano, devanados piramidales coaxiales, pérdidas AC por proximidad, presupuesto de fase Monte Carlo, matriz vectorial isotrópica (IVM).
+\end{minipage}
+\end{center}
+\vspace{0.7em}
+\hrule height 0.6pt
+\vspace{0.9em}
+
+% ============================================================================
+\section{Introducción y Trabajo Relacionado}
+\label{sec:intro}
+
+Los sistemas electromagnéticos tridimensionales multibobina resultan esenciales en la actuación microrrobótica magnética~\cite{kummer2010octomag,sikorski2019bigmag,ramos2021helmholtz}, la transferencia inalámbrica de potencia (WPT) resonante omnidireccional y fuertemente acoplada~\cite{kurs2007science,jayathurathnage2022tie,dang2022jestie}, el guiado de ondas magnetoinductivas (MI)~\cite{shamonina2002,solymar2009book} y la excitación inductiva de nanopartículas magnéticas~\cite{dutz2014nano,mehdaoui2011afm,kumar2011adr}. En todos estos ámbitos, los diseñadores afrontan un acoplamiento persistente entre cuatro objetivos de ingeniería: (i) campo magnético y gradiente útiles dentro de un volumen de trabajo central accesible, (ii) confinamiento del flujo disperso externo para satisfacer límites de compatibilidad electromagnética y exposición humana a baja frecuencia (donde ICNIRP~2010~\cite{icnirp2010hp} abarca $1\,\text{Hz}$--$100\,\text{kHz}$, situando $f_0=\MetricFNomKHz\,\text{kHz}$ en su límite superior), (iii) baja diafonía mutua entre canales excitados independientemente y (iv) control de las pérdidas AC en el devanado gobernadas por los efectos piel y proximidad a $f_0=\MetricFNomKHz\,\text{kHz}$~\cite{dowell1966piee,ferreira1994tpel}.
+
+Las jaulas convencionales triaxiales de Helmholtz y Maxwell modificadas proporcionan alta uniformidad espacial o gradientes de locomoción controlados dentro del volumen de trabajo central~\cite{ramos2021helmholtz}, pero su momento dipolar magnético neto produce un decaimiento lento de campo lejano $r^{-3}$ a menos que se añadan devanados secundarios de apantallamiento activo (como ocurre en bobinas de gradiente de RMN y magnetometría atómica con apantallamiento activo bajo IPC \texttt{G01R\,33/385}--\texttt{33/3875}, o en devanados WPT multipolares autoapantallados). Por el contrario, matrices robóticas multibobina como el sistema estacionario de ocho bobinas OctoMag~\cite{kummer2010octomag} y el sistema móvil de seis bobinas BigMag~\cite{sikorski2019bigmag} alcanzan gradientes localizados intensos incorporando núcleos ferromagnéticos blandos; sin embargo, los núcleos ferromagnéticos introducen no linealidad por saturación, remanencia y severas pérdidas de núcleo por histéresis y corrientes parásitas al operar en campos alternos en torno a $\MetricFNomKHz\,\text{kHz}$. Los sistemas WPT resonantes de núcleo de aire abarcan hélices uniaxiales fuertemente acopladas~\cite{kurs2007science}, transmisores de lazos ortogonales en tres ejes~\cite{dang2022jestie}, hélices omnidireccionales doble-toroidales~\cite{jayathurathnage2022tie} y matrices planares multibobina o espirales solapadas~\cite{park2014tia,jow2013tmag}. En la literatura de patentes de las clases IPC \texttt{H01F}, \texttt{H02J\,50/}, \texttt{A61N}, \texttt{H01Q}, \texttt{G01S} y \texttt{H05H}, el arte previo cubre inductores ortogonales integrados en sustrato~\cite{patent_us9275786b2}, devanados triaxiales de núcleo desacoplados~\cite{patent_us20210090789a1}, matrices de antenas WPT ortogonales~\cite{patent_us9153998b2}, matrices de bobinas WPT 3D en fase~\cite{patent_ep3347968b1}, sistemas multibobina de magnetoterapia e hipertermia RF focalizada~\cite{patent_us11338150b2,patent_us10967195b2} y matrices radiantes poliédricas o tetraédricas de antenas/radar~\cite{patent_us7808441b2,patent_us11764469b2}. Dentro de este panorama, la contribución específica estudiada aquí es una topología modular monocapa de núcleo de aire en \emph{Stella Octangula} compuesta por hélices piramidales coaxiales en el plano $XY$ que logra autoapantallamiento hexadecapolar intrínseco sin envolvente externa dedicada, preservando simultáneamente una cavidad octaédrica central abierta y subtetraedros $a/2$ anidados opcionales activos/pasivos.
+
+Tres líneas de investigación adicionales fundamentan el encuadre físico de este trabajo ---citadas estrictamente dentro de su alcance físico real---:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Cúspide poliédrica y confinamiento en Modo Oscuro:} Los dispositivos de fusión electrostática-inercial Polywell~\cite{bussard1991fst,park2026polywell,patent_us4826646a} (véase también el breve resumen de congreso~\cite{santarius1995icops}) emplean bobinas poliédricas DC de caras opuestas con ejes dipolares \emph{radiales} (topológicamente análogas a nuestra variante radial Config.~B Hedgehog) principalmente para el confinamiento interno de plasma en cúspide. Aquí trasladamos la cancelación multipolar externa a una matriz inductiva de núcleo de aire a $\MetricFNomKHz\,\text{kHz}$ y comparamos cuantitativamente las topologías coaxial $XY$ (Config.~A) frente a la radial de 8 diagonales (Config.~B).
+    \item \textbf{Acoplamiento magnetoinductivo (MI) y cadenas resonantes:} Los lazos resonantes acoplados soportan bandas de dispersión MI cuasiestáticas cuyo ancho de banda escala con el acoplamiento mutuo $k$~\cite{shamonina2002,shamonina2002el,shamonina2004jpd,syms2006,solymar2009book} (e hibridan con ondas EM retardadas como polaritones MI a altas frecuencias~\cite{shamonina2012prb}). En el presente artículo, la teoría MI cuasiestática guía nuestro análisis de la transferencia inductiva de energía activa/pasiva ($k_{\text{ext--int}}$) y del aislamiento entre canales ($k_{\text{ext--ext}}$) en el Nivel~1, mientras que el cálculo completo de dispersión MI cuasiestática 3D sobre la red de matriz vectorial isotrópica (IVM) de Nivel~2 de $\MetricNTwoPyramids$ pirámides se reserva explícitamente para trabajo futuro.
+    \item \textbf{Geometría octet-truss, inductores fractales planares y modelos de pérdidas AC:} La red espacial tetraedro--octaedro (IVM/octet-truss) se ha estudiado ampliamente en mecánica estructural~\cite{deshpande2001jmps,elsayed2010ijss}, mientras que las estructuras electromagnéticas de Sierpinski y fractales se han explorado principalmente en antenas planares 2D, inductores y lazos WPT planares simples~\cite{baliarda2000tap,djuric2017mee,lazarus2014tmag,ishikawa2016wptc}. Las formulaciones analíticas de pérdidas AC cubren devanados planares/multicapa y toroidales~\cite{dowell1966piee,ferreira1994tpel,zhao2023ietpel}, mientras que el modelado analítico por celdas de la autocapacitancia de devanados se trata en~\cite{massarini1997tpel}. Por último, los estudios de hipertermia magnética~\cite{dutz2014nano,mehdaoui2011afm,kumar2011adr} operan a $10$--$30\,\text{mT}$ (por encima del techo de $100\,\text{kHz}$ de ICNIRP~2010, ya en la banda RF); tal como se cuantifica en la \Cref{sec:discussion}, una matriz de núcleo de aire que rinda $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$ requiere $\sim\MetricPowerTenMtAirKW\,\text{kW}$ de potencia continua para alcanzar $10\,\text{mT}$ en aire, por lo que \emph{no} se reivindica la hipertermia clínica como aplicación directa en núcleo de aire.
+\end{enumerate}
+
+\subsection{Hipótesis Prerregistradas y Extensiones de Auditoría Adversarial}
+\label{sec:hypotheses}
+Para evitar la selección \emph{post hoc} de métricas, se congelaron tres hipótesis cuantitativas y sus umbrales de falsación antes de ejecutar la simulación completa (protocolo \texttt{T-000} \S2) a $f_0=\MetricFNomKHz\,\text{kHz}$ y disipación AC en cobre igualada $P=\MetricPTargetW\,\text{W}$, sometiéndolas posteriormente a pruebas de estrés con líneas base más estrictas durante la auditoría adversarial del Bloque~0 (\texttt{T-000} \S4):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{H1 (Gradiente en Cavidad y Foco Espacial frente a XYZ):} En la cavidad abierta ($r<\MetricREvalMm\,\text{mm}$, $100\%$ aire libre, exclusión de conductor $d_{\text{min}}\ge 3\,\text{mm}$), la matriz coaxial en Modo Oscuro (Config.~A, 8~c., modo O-0) logra al menos un $+25\%$ más de gradiente normalizado pico del campo escalar $\|\nabla |\mathbf{B}|\|_{\text{peak}}/\sqrt{P}$ o de contraste foco-fondo que las líneas base triaxiales XYZ (3~c.) a igual $I^2 R_{\text{AC}}$ (ampliado en el Bloque~0 a variantes XYZ de igual masa de cobre, hilo grueso e igual volumen).
+    \item \textbf{H2 (Confinamiento de Campo Lejano en Modo Oscuro, Retención Interna y Robustez ante Tolerancias):} La excitación antiparalela en Modo Oscuro ($4\text{ UP} + 4\text{ DOWN}$) alcanza una atenuación ideal de campo lejano $\ge 20\,\text{dB}$ a $5R$ ($\MetricFiveRM\,\text{m}$) respecto a su referencia dipolar en fase, retiene una densidad de flujo en la cavidad interna $\ge 30\%$ del modo en fase (umbral de refutación $<20\%$), y mantiene una atenuación $\ge 12\,\text{dB}$ al nivel de excedencia del 95\% ($p_{05}$ de atenuación, equivalente al percentil $p_{95}$ de peor caso del campo disperso) bajo tolerancias eléctricas de $\pm 2\%$. En el Bloque~0, este ensayo se endureció añadiendo perturbaciones mecánicas simultáneas de $\pm 0.2\,\text{mm}/\pm 0.5^\circ$ y líneas base anti-Helmholtz de dipolo neto nulo (AH-6, AH-2), y en este artículo se extiende a $N=\MetricMcOneKN$ ensayos con intervalos de confianza bootstrap del 95\% y un barrido explícito de fluctuación de fase (\emph{phase jitter}).
+    \item \textbf{H3 (Acoplamiento AC Activo/Pasivo y Desdoblamiento Espectral):} Los subtetraedros anidados $a/2$ (modo O-2) alcanzan $k_{\text{ext--int}}\ge 0.05$, una envolvente temporal reproducible de batido activo/pasivo bajo tolerancias del $\pm 2\%$, y una separación espectral $\Delta f/f_0\ge 15\%$. De forma crucial, nuestra auditoría adversarial separa explícitamente el \emph{desdoblamiento modal inducido por acoplamiento en corresonancia} de la \emph{separación geométrica de doble banda} ($a$ frente a $a/2$), conduciendo a un veredicto honesto de \textbf{parcialmente confirmada}.
+\end{itemize}
+
+Este artículo se acota estrictamente a la caracterización teórica y numérica (TRL~2--3). El prototipado físico, la extracción de impedancia mediante VNA/LCR y el mapeo experimental en banco mediante sonda fluxgate quedan reservados para un estudio experimental complementario independiente.
+
+% ============================================================================
+\section{Geometría, Arquitectura del Devanado y Requisitos Constructivos Obligatorios}
+\label{sec:geometry}
+
+\subsection{Geometría Single-Source-of-Truth (SSOT) de la Stella Octangula}
+Todos los renders CAD, proyecciones ortográficas vectoriales y solucionadores electromagnéticos de Biot--Savart y Neumann consumen idénticas líneas centrales de conductor 3D generadas programáticamente desde un único módulo determinista (\texttt{core/geometry\_core.py}). Un octaedro regular de arista $a=\MetricEdgeAMm\,\text{mm}$ (semiarista/radio medio característico $r_{\text{mid}}=a/2=\MetricRCavMm\,\text{mm}$, radio exacto de la esfera inscrita tangente a las caras $r_{\text{in}}=a/\sqrt{6}=\MetricRInradiusMm\,\text{mm}$) se amplía sobre sus ocho caras triangulares mediante ocho pirámides tetraédricas regulares de idéntica arista $a$, formando una \emph{Stella Octangula} con radio característico $R=\MetricEdgeAMm\,\text{mm}$ y ángulo diedro tetraédrico exacto $\theta_d = \arccos(1/3) = \MetricDihedralDeg^\circ$. Debido al ligero desplazamiento axial de la base de las espiras helicoidales, el radio real libre hasta la superficie del hilo dentro de la Config.~A es $\MetricRWireClearMm\,\text{mm}$, conteniendo íntegramente la esfera abierta de evaluación ($r_{\text{eval}}=\MetricREvalMm\,\text{mm}$).
+
+Cada pirámide aloja una hélice piramidal de $\MetricNTurnsExt$ espiras de hilo de cobre macizo ($r_w=\MetricWireRadiusExtMm\,\text{mm}$, paso entre espiras $\MetricPitchExtMm\,\text{mm}$). Se evalúan dos orientaciones de devanado distintas sobre exactamente las mismas ocho celdas tetraédricas (\Cref{fig:t015_views,fig:t015_ab}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Config.~A (Matriz Coaxial en Plano $XY$, Arquitectura Principal):} Cada espira del devanado yace estrictamente paralela al plano global $XY$, estrechándose linealmente desde la base de la pirámide hacia su vértice. Cuatro pirámides orientan sus ejes helicoidales hacia $+Z$ (devanado antihorario, subred UP) y cuatro hacia $-Z$ (devanado horario, subred DOWN). Los ocho ejes dipolares magnéticos son colineales con $\pm \hat{\mathbf{z}}$. Su margen desde la superficie del hilo hasta la pared de la celda tetraédrica es $\MetricClearanceAMm\,\text{mm}$, mientras que la separación directa superficie a superficie entre hilos de pirámides adyacentes es $\MetricWireGapAMm\,\text{mm}$.
+    \item \textbf{Config.~B (Matriz Radial de Ocho Diagonales, Variante de Referencia):} Cada bobina piramidal se devana perpendicularmente a la diagonal del cuerpo que conecta el origen con el vértice de su pirámide ($(\pm 1, \pm 1, \pm 1)/\sqrt{3}$ en el marco cúbico canónico, rotado de modo que $[1,1,1]/\sqrt{3}\parallel +\hat{\mathbf{z}}$ en el marco global $C_{3v}$ de las \Cref{fig:t015_views,fig:t015_ab}), produciendo ocho ejes dipolares radiales con una separación hilo a hilo entre pirámides de $\MetricClearanceBMm\,\text{mm}$. Se evalúan tres excitaciones: \emph{Hedgehog} (los 8 dipolos apuntando radialmente hacia afuera), \emph{Alterno} (4 hacia afuera UP, 4 hacia adentro DOWN) y \emph{Dipolar-Z} (polarizada para maximizar la proyección dipolar $+\hat{\mathbf{z}}$).
+\end{itemize}
+
+Se definen tres estados modulares de la cavidad octaédrica central (\Cref{fig:t015_modes}): \textbf{O-0 (Cavidad Hueca Abierta)}, $100\%$ aire libre de obstrucciones en $r<\MetricREvalMm\,\text{mm}$; \textbf{O-1 (Bobina Octaédrica Central)}, una única bobina horizontal $XY$ de $\MetricNTurnsOOne$ espiras ($r_w=\MetricWireRadiusOOneMm\,\text{mm}$, escala lineal $\MetricScaleOOne$, retorno por costura exterior) con margen a pared de celda de $\MetricClearanceOOneMm\,\text{mm}$; y \textbf{O-2 (Subtetraedros Anidados $a/2$)}, ocho subpirámides escaladas ($\MetricNTurnsOTwo$ espiras cada una, $r_w=\MetricWireRadiusOTwoMm\,\text{mm}$, margen a pared de celda $\MetricClearanceOTwoMm\,\text{mm}$) empleadas exclusivamente para inducción AC activa/pasiva (H3).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig_t015_vistas_ortogonales.pdf}
+    \caption{Proyecciones vectoriales ortográficas (planta $XY$, alzados $XZ$/$YZ$) e isométrica de la Config.~A de Nivel~1 generadas directamente desde el motor geométrico SSOT ($a=\MetricEdgeAMm\,\text{mm}$, radio inscrito octaédrico $r_{\text{in}}=\MetricRInradiusMm\,\text{mm}$, diedro exacto $\MetricDihedralDeg^\circ$). Todas las $\MetricNTurnsExt$ espiras por pirámide son paralelas al plano $XY$, con 4 pirámides UP ($+Z$, naranja/cobre) y 4 DOWN ($-Z$, azul) rodeando la cavidad octaédrica abierta.}
+    \label{fig:t015_views}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig_t015_despiece_modos_nucleo.pdf}
+    \caption{Vista explosionada de las tres configuraciones de cavidad central evaluadas sobre el armazón SSOT \emph{Stella Octangula}: O-0 (espacio de trabajo hueco abierto, $100\%$ aire libre), O-1 (bobina octaédrica central única $XY$, margen a pared $\MetricClearanceOOneMm\,\text{mm}$) y O-2 (ocho subtetraedros $a/2$ anidados para inducción AC activa/pasiva, margen a pared $\MetricClearanceOTwoMm\,\text{mm}$).}
+    \label{fig:t015_modes}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{fig_t015_configA_vs_configB.pdf}
+    \caption{Comparación topológica directa entre la Config.~A (espiras coaxiales en plano $XY$, margen a pared de celda tetraédrica $\MetricClearanceAMm\,\text{mm}$, separación hilo a hilo $\MetricWireGapAMm\,\text{mm}$) y la Config.~B (espiras radiales en 8 diagonales, separación hilo a hilo $\MetricClearanceBMm\,\text{mm}$) construidas sobre idénticas envolventes tetraédricas y masa de cobre ($\MetricMassAG$ frente a $\MetricMassBG\,\text{g}$).}
+    \label{fig:t015_ab}
+\end{figure}
+
+\subsection{Contabilidad de Recursos entre Arquitecturas Comparadas}
+Una comparación electromagnética justa exige declarar explícitamente el número de canales, la masa de cobre, los márgenes mecánicos y la resistencia AC del devanado en todas las líneas base evaluadas (\Cref{tab:resources}). Dado que Config.~A y Config.~B emplean 8 canales regulados de forma independiente ($\approx\MetricMassAG\,\text{g}$ Cu) mientras que XYZ triaxial usa 3 canales y los gradiómetros anti-Helmholtz usan 6 (AH-6) o 2 (AH-2) canales, cada simulación normaliza la disipación AC total en el cobre de las bobinas a $P=\sum_i I_{\text{rms},i}^2 R_{\text{AC},i} = \MetricPTargetW\,\text{W}$ (correspondiente a $I_{\text{nom}}=\MetricINomRmsA\,\text{A RMS}$ en Config.~A), dejando constancia explícita tanto de la disparidad en número de canales como de la geometría idealizada de igual radio de las bobinas de referencia XYZ y AH-6.
+
+\begin{table}[htbp]
+\centering
+\caption{Contabilidad geométrica, mecánica y eléctrica de recursos a $f_0=\MetricFNomKHz\,\text{kHz}$ en las ocho arquitecturas de Nivel~1 evaluadas (igual disipación AC en bobinas $P=\MetricPTargetW\,\text{W}$).}
+\label{tab:resources}
+\footnotesize
+\begin{tabularx}{\textwidth}{l c r c r c X}
+\toprule
+\textbf{Arquitectura} & \textbf{Can.} & \textbf{Cu [g]} & \textbf{Margen [mm]} & \textbf{$R_{\text{AC}}$/can.\ [m$\Omega$]} & \textbf{$|\mathbf{m}|$ neto} & \textbf{Rol en la Comparativa} \\
+\midrule
+Config.~A (O-0 Oscuro) & 8 & \MetricMassAG & \MetricClearanceAMm\textsuperscript{a} (\MetricWireGapAMm) & \MetricRacExtMOhm & $\approx 0$ & Matriz coaxial $XY$ principal \\
+Config.~B (Radial) & 8 & \MetricMassBG & \MetricClearanceBMm\textsuperscript{b} & \MetricRacBMOhm & $\approx 0$ & Variante radial 8-diagonales \\
+XYZ (Orig.\ $r=\MetricXyzRSixtyMm\,\text{mm}$) & 3 & \MetricMassXyzOrigG & Idealizada\textsuperscript{c} & \MetricRacXyzOrigMOhm & $>0$ & Referencia triaxial piloto \\
+XYZ (Igual Masa $r=\MetricXyzRSixtyMm\,\text{mm}$) & 3 & \MetricMassXyzEqmG & Idealizada\textsuperscript{c} & \MetricRacXyzEqmMOhm & $>0$ & Triaxial justa en masa de Cu \\
+XYZ (Hilo Grueso $r_w=\MetricXyzThkWireMm\,\text{mm}$) & 3 & \MetricMassXyzThkG & Idealizada\textsuperscript{c} & \MetricRacXyzThkMOhm & $>0$ & Triaxial baja $R_{\text{AC}}$ igual masa \\
+XYZ (Igual Vol.\ $r=\MetricXyzREightyFiveMm\,\text{mm}$) & 3 & \MetricMassXyzEqvG & Idealizada\textsuperscript{c} & \MetricRacXyzEqvMOhm & $>0$ & Triaxial igual envolvente \\
+AH-6 Activo ($m=0$) & 6 & \MetricMassAHSixG & Idealizada\textsuperscript{c} & \MetricRacAHMOhm & $0$ & Línea base dipolo nulo 6~c. \\
+AH-2 Axial ($m=0$) & 2 & \MetricMassAHTwoG & \MetricWireGapAHTwoMm\textsuperscript{b} & \MetricRacAHMOhm & $0$ & Par Maxwell clásico 2~c. \\
+\bottomrule
+\multicolumn{7}{p{0.96\textwidth}}{\footnotesize \textsuperscript{a}Margen de confinamiento hilo-a-pared de celda tetraédrica (\MetricClearanceAMm\,mm); la separación hilo a hilo entre pirámides es \MetricWireGapAMm\,mm. \textsuperscript{b}Separación directa superficie a superficie entre hilos de bobinas vecinas. \textsuperscript{c}Bobinas ortogonales de referencia idealizadas de igual radio sin escalonamiento radial (las líneas centrales/superficies se solapan en las intersecciones ortogonales; no se aplica penalización por colisión mecánica a las líneas base).}
+\end{tabularx}
+\end{table}
+
+Como se verificó en la auditoría del Bloque~0, la mayor $R_{\text{AC}}$ media de la línea base XYZ piloto ($\MetricRacXyzOrigMOhm\,\text{m}\Omega$) frente a Config.~A ($\MetricRacExtMOhm\,\text{m}\Omega$) proviene de un hilo $\MetricXyzLenRatioA\times$ más largo por canal y un paso entre espiras más cerrado ($\MetricXyzOrigPitchMm$ frente a $\MetricPitchExtMm\,\text{mm}$), lo que amplifica las pérdidas por proximidad. Incluir las variantes XYZ de igual masa de cobre ($\MetricMassXyzEqmG\,\text{g}$), hilo grueso ($\MetricMassXyzThkG\,\text{g}$, $R_{\text{AC}}=\MetricRacXyzThkMOhm\,\text{m}\Omega$) e igual envolvente ($r=\MetricXyzREightyFiveMm\,\text{mm}$, $\MetricMassXyzEqvG\,\text{g}$) elimina cualquier sesgo por escalado resistivo.
+
+\subsection{Requisito Constructivo Obligatorio: Retorno Coaxial Central}
+\label{sec:coaxial_return}
+Todo solenoide helicoidal monocapa transporta una corriente neta de deriva axial $+I$ desde su espira de base hasta su espira de vértice. Para satisfacer la continuidad de la corriente ($\nabla\cdot\mathbf{J}=0$) sin crear una espira dipolar magnética externa no compensada, cada devanado piramidal \textbf{debe devolver una corriente de retorno no emparejada $-I$ coaxialmente a lo largo del eje de simetría central de su propia pirámide} (mediante puentes radiales cortos desde el vértice hasta el eje, descendiendo recto por el eje hasta el plano de base y regresando radialmente hasta el terminal inicial).
+
+Durante la auditoría independiente del Bloque~3 (\Cref{sec:verification}), se simuló explícitamente un trazado alternativo en el que el conductor de retorno discurre recto por una arista exterior de la pirámide ($p_{\text{fin}}\to p_{\text{inicio}}$). Ese retorno exterior genera un momento dipolar transversal no compensado de $\num{\MetricAuditOuterReturnDipole}\,\text{A}\cdot\text{m}^2$, colapsando la atenuación ideal a $5R$ de la Config.~A en Modo Oscuro desde $\MetricAttFiveA\,\text{dB}$ ($r^{-\MetricDecayExpA}$) hasta $\MetricAuditAttOuterReturnDB\,\text{dB}$ ($r^{-\MetricAuditOuterReturnExp}$) ---una degradación de $\MetricAuditOuterReturnDropDB\,\text{dB}$ que destruye el confinamiento hexadecapolar---. En consecuencia, \textbf{el trazado de retorno coaxial central es un requisito constructivo obligatorio de esta arquitectura monocapa, y no una mera convención numérica de cierre.} (Un simple par bifilar trenzado bajando por el eje transporta corriente axial neta nula y no puede cancelar una hélice monocapa.) Una realización física alternativa mediante hélice contradevanada de número par de capas (Capa~1 base$\to$vértice, Capa~2 vértice$\to$base, saliendo en la base como par trenzado) también cancela la corriente axial neta, pero incurre en un aumento de $5\times$ en el factor de pérdidas por proximidad intrabobina de Dowell/Ferreira ($4m^2-1$: de $3\to 15$ para $m=1\to 2$) y en una mayor capacitancia y solicitación dieléctrica entre capas. Incluso con retorno coaxial central, dos detalles prácticos requieren ingeniería cuidadosa: (i) los puentes radiales en vértice y base encierran un pequeño lazo trapezoidal por pirámide cuyo dipolo solo se cancela mediante simetría global de las 8 bobinas (exigiendo un guiado repetible de terminales), y (ii) el retorno coaxial atraviesa la tensión reactiva total de la bobina ($\sim Q V_{\text{drive}}$) junto a la espira~1, por lo que requiere funda dieléctrica nominal adecuada. Por el contrario, la bobina auxiliar O-1 emplea un retorno corto por costura exterior al quedar excluida de la operación de campo lejano en Modo Oscuro.
+
+% ============================================================================
+\section{Modelado Electromagnético, Pérdidas AC y Verificación Independiente}
+\label{sec:methods}
+
+\subsection{Solucionador de Campo Biot--Savart y Matriz de Inductancia de Neumann Regularizada}
+La densidad de flujo magnético $\mathbf{B}(\mathbf{r})$ se evalúa analíticamente sobre trayectorias filamentarias lineales a tramos exactas mediante la fórmula cerrada de segmento de Hanson y Hirshman~\cite{hanson2002pop} implementada en \texttt{magpylib}~\cite{ortner2020magpylib}. Los gradientes de campo en la cavidad se cuantifican mediante la norma euclídea del gradiente de la magnitud escalar del campo,
+\begin{equation}
+\label{eq:grad}
+\|\nabla |\mathbf{B}|\|_2 = \sqrt{\left(\frac{\partial |\mathbf{B}|}{\partial x}\right)^2 + \left(\frac{\partial |\mathbf{B}|}{\partial y}\right)^2 + \left(\frac{\partial |\mathbf{B}|}{\partial z}\right)^2},
+\end{equation}
+calculada por diferencias finitas centradas sobre una malla cartesiana $\MetricGridN\times\MetricGridN\times\MetricGridN$ en $[-r_{\text{eval}}, +r_{\text{eval}}]^3$ (paso de malla $\Delta = 2r_{\text{eval}}/(\MetricGridN - 1) = \MetricGridDxMm\,\text{mm}$ para $r_{\text{eval}}=\MetricREvalMm\,\text{mm}$), restringida estrictamente a puntos situados a una distancia $d_{\text{min}}\ge 3.0\,\text{mm}$ de toda línea central de conductor. El contraste foco-fondo se define como la razón entre la densidad de flujo RMS AC media espacial dentro de la cavidad abierta y la media esférica RMS AC sobre una cáscara de Fibonacci de 120 puntos a $2R=\MetricTwoRM\,\text{m}$, $\text{Focus/Bg} = \langle|\mathbf{B}_{\text{rms}}|\rangle_{r\le r_{\text{eval}}} / \langle|\mathbf{B}_{\text{rms}}|\rangle_{r=2R,\,N=120}$. El confinamiento de campo lejano a $5R=\MetricFiveRM\,\text{m}$ y $10R$ se evalúa mediante la media esférica de la magnitud RMS AC $\langle|\mathbf{B}_{\text{rms}}|\rangle$ sobre una esfera de Fibonacci de 60 puntos (convergencia verificada hasta $N=1000$).
+
+Las inductancias mutuas $M_{ij}$ ($i\neq j$) se calculan mediante la integral lineal doble exacta de Neumann discretizada por subdivisión de Riemann en punto medio ($n_{\text{sub}}=4$ subsegmentos por segmento filamentario). Las autoinductancias $L_i$ emplean subdivisión en punto medio ($n_{\text{sub}}=6$) con distancia fuera de diagonal regularizada $\sqrt{|\mathbf{r}_a - \mathbf{r}_b|^2 + r_w^2}$ y la auto-integral exacta regularizada de segmento recto de longitud finita (válida incluso cuando la longitud del subsegmento $\ell \sim r_w$), cuya asíntota de hilo largo ($\ell\gg r_w$) recupera la fórmula de Rosa~\cite{rosa1908nist} en el límite superficial de alta frecuencia ($Y=0$):
+\begin{align}
+\label{eq:neumann}
+M_{ij} &= \frac{\mu_0}{4\pi}\oint_{C_i}\oint_{C_j}\frac{d\mathbf{l}_i\cdot d\mathbf{l}_j}{|\mathbf{r}_i - \mathbf{r}_j|}, \\
+L_{\text{seg}}(\ell, r_w) &= \frac{\mu_0}{2\pi}\left[\ell\,\operatorname{arsinh}\!\left(\frac{\ell}{r_w}\right) - \sqrt{\ell^2 + r_w^2} + r_w\right] \xrightarrow{\ell\gg r_w} \frac{\mu_0 \ell}{2\pi}\left[\ln\!\left(\frac{2\ell}{r_w}\right) - 1 + \frac{Y}{4}\right]_{Y=0}. \nonumber
+\end{align}
+El efecto exacto de adoptar $Y=0$ en lugar de la inductancia interna de Kelvin a frecuencia finita en $\MetricFNomKHz\,\text{kHz}$ se cuantifica en las \Cref{sec:verification,sec:limitations}.
+
+\subsection{Resistencia AC del Devanado y Dinámica de Circuitos RLC Acoplados}
+Suponiendo cobre recocido a $T=20^\circ\text{C}$ ($\rho_{\text{Cu}}=1.678\times 10^{-8}\,\Omega\cdot\text{m}$), la profundidad de piel a $f_0=\MetricFNomKHz\,\text{kHz}$ es $\delta = \MetricSkinDepthMm\,\text{mm}$ ($r_w/\delta = \MetricSkinRatioX$ para $r_w=\MetricWireRadiusExtMm\,\text{mm}$). La resistencia AC $R_{\text{AC}}(f)$ de cada bobina combina el factor cilíndrico exacto de efecto piel de Kelvin--Bessel con el modelo aditivo ortogonal de proximidad de Ferreira~\cite{ferreira1994tpel} (generalizando Dowell~\cite{dowell1966piee} a conductores redondos usando el paso real SSOT y las holguras entre bobinas), arrojando $R_{\text{AC,ext}}=\MetricRacExtMOhm\,\text{m}\Omega$ y factor de calidad nominal $Q_{\text{ext}}=\MetricQExt$.
+
+Para la inducción AC (H3), la red acoplada de $N$ bobinas ($N=16$ para Config.~A + O-2, excitada por una fuente de pico $V_{\text{drive}}=\MetricVDriveHThreeV\,\text{V}$) se resuelve tanto en el dominio de la frecuencia mediante ecuaciones fasoriales complejas de pico $\mathbf{Z}(\omega)\mathbf{I}(\omega)=\mathbf{V}(\omega)$ (potencia promediada en el tiempo $P=\tfrac{1}{2}\text{Re}(\mathbf{V}^\dagger\mathbf{I})$) como en el dominio del tiempo mediante integración adaptativa Dormand--Prince \texttt{RK45} de las EDO RLC acopladas en espacio de estados usando factorización LU de $\mathbf{L}_{\text{mat}}$. La eficiencia de transferencia de potencia se evalúa en cargas pasivas $R_{\text{load}}\in\{0.10, 0.25, 1.00\}\,\Omega$, y la autocapacitancia concentrada $C_p$ se estima mediante una cota superior empírica de Medhurst multiplicada por un factor de proximidad conservador de $3\times$ (cf.\ el modelado analítico por celdas de la capacitancia de devanado en~\cite{massarini1997tpel}).
+
+\subsection{Protocolo Monte Carlo Unificado $N=\MetricMcOneKN$, Barrido de Fase y Auditoría Independiente}
+\label{sec:verification}
+Para eliminar la varianza de cuantiles de muestra pequeña y establecer una especificación accionable para el controlador, las tolerancias de fabricación se evalúan sobre un conjunto unificado de $N=\MetricMcOneKN$ ensayos Monte Carlo con intervalos de confianza bootstrap del 95\% ($1000$ remuestreos) aplicando simultáneamente traslaciones 3D aleatorias ($\pm 0.2\,\text{mm}$), inclinaciones angulares en 3 ejes ($\pm 0.5^\circ$) y variaciones eléctricas uniformes de $\pm 2\%$ en tres regímenes:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+    \item \textbf{Control estricto de corriente en lazo cerrado (línea base Ctrl-$I$):} tolerancia de amplitud $\pm 2\%$ con error residual de fase $\Delta\phi = 0.05\,(d_L d_C - 1) \le \MetricMcPhaseDeg^\circ$ ($\approx\MetricMcTimeNs\,\text{ns}$ a $\MetricFNomKHz\,\text{kHz}$).
+    \item \textbf{Barrido explícito de fluctuación de fase entre canales:} error de amplitud $\pm 2\%$ combinado con fluctuación uniforme independiente por canal $\Delta\phi \sim \mathcal{U}[-\Delta\phi_{\max}, +\Delta\phi_{\max}]$ para $\Delta\phi_{\max} \in \{0.1^\circ, 0.5^\circ, 1.0^\circ, 2.0^\circ, 5.0^\circ\}$.
+    \item \textbf{Excitación resonante en tensión en lazo abierto (Open-$V$):} tolerancias de $\pm 2\%$ en $L$, $C$ y tensión de fuente resueltas frente a la matriz de inductancia mutua nominal $\mathbf{M}_{\text{nom}}$ (mantenida fija durante las perturbaciones mecánicas) y renormalizadas a $P=\MetricPTargetW\,\text{W}$.
+\end{enumerate}
+Todas y cada una de las $N=\MetricMcOneKN$ configuraciones perturbadas mecánicamente fueron comprobadas frente a colisiones hilo a hilo mediante distancia exacta de superficie con \texttt{cKDTree}: se registraron \textbf{cero colisiones ($0/\MetricMcOneKN$)} tanto en Config.~A (separación mínima hilo a hilo $\MetricMcClearMinAMm\,\text{mm}$, frente a $\MetricWireGapAMm\,\text{mm}$ estática) como en Config.~B ($\MetricMcClearMinBMm\,\text{mm}$, frente a $\MetricClearanceBMm\,\text{mm}$ estática).
+
+Antes de la redacción del manuscrito (puerta \texttt{T-030}), un auditor independiente en contexto limpio verificó nuestras afirmaciones físicas principales \emph{sin importar \texttt{em\_core.py} ni \texttt{magpylib}}, implementando Biot--Savart de Hanson--Hirshman y cuadratura de Neumann Gauss--Legendre en NumPy puro directamente desde \texttt{core/geometry\_core.py}:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Atenuación de campo lejano a $5R$:} El cálculo independiente arrojó $\MetricAuditAttFiveDB\,\text{dB}$ ($N=60$) y $\MetricAuditAttFiveNThousandDB\,\text{dB}$ ($N=1000$) frente a $\MetricAttFiveA\,\text{dB}$ reportados (\textbf{$\MetricAuditAttFiveDiffDB\,\text{dB}$}, $\MetricAuditAttFiveDiffPct$).
+    \item \textbf{Acoplamiento mutuo $k_{\text{ext--int}}$ (\texttt{N1\_DN4}$\leftrightarrow$\texttt{N1\_O2\_UP4}):} La integración Gauss--Legendre independiente dio $M=\MetricAuditMExtIntUH\,\mu\text{H}$, $L_{\text{ext}}=\MetricAuditLExtUH\,\mu\text{H}$, $L_{\text{O2}}=\MetricAuditLOTwoUH\,\mu\text{H}$ y $k=\MetricAuditKExtIntYZero$ ($Y=0$) frente a $\MetricKExtIntA$ ($\MetricAuditKYZeroDiffPct$ de diferencia por discretización del solucionador). Incluir la inductancia interna exacta de Kelvin a $\MetricFNomKHz\,\text{kHz}$ desplaza $k$ a $\MetricAuditKExtIntKelvin$ (un desplazamiento puro por inductancia interna de $\MetricAuditKKelvinIntDiffPct$, o $\MetricAuditKKelvinDiffPct$ total respecto a \texttt{em\_core.py} $Y=0$).
+    \item \textbf{Puertas de pruebas deterministas:} Las cinco puertas automatizadas ---comprobaciones geométricas de colisión y diedro, pruebas unitarias analíticas (triángulo Biot--Savart $\MetricUnitBsTriErrPct$, hilo infinito $\MetricUnitBsWireErrPct$, convergencia Neumann $\MetricUnitNeumannConvPct$, balance energético RLC unitario $\num{\MetricUnitRlcBalRel}$; balance energético integral H3 de 16 bobinas $\num{\MetricHThreeEnergyBal}$), verificación en vivo contra CrossRef de los $\MetricTotalDOIs/\MetricTotalDOIs$ DOIs y $\MetricTotalPatents$ documentos de patente IPC, consistencia de macros SSOT y verificación de manifiesto SHA-256--- superaron el $100\%$.
+\end{itemize}
+
+% ============================================================================
+\section{Resultados}
+\label{sec:results}
+
+\subsection{H1: Gradiente en Cavidad, Contraste Focal y Líneas Base Justas}
+\label{sec:res_h1}
+La \Cref{tab:h1_results} resume el rendimiento en cavidad en los once estados operativos evaluados (incluyendo Config.~B Dipolar-Z para paridad completa con Config.~A En Fase) normalizados a $P=\MetricPTargetW\,\text{W}$ dentro de la esfera abierta de evaluación ($r<\MetricREvalMm\,\text{mm}$, $100\%$ aire libre).
+
+\begin{table}[htbp]
+\centering
+\caption{Rendimiento en cavidad de Nivel~1 a igual disipación AC en bobinas ($P=\MetricPTargetW\,\text{W}$, $f_0=\MetricFNomKHz\,\text{kHz}$, $r<\MetricREvalMm\,\text{mm}$, $100\%$ aire libre). La negrita indica el mejor valor por columna métrica (máximos para gradiente, Focus/Bg y $B_{\text{cav}}/\sqrt{P}$; mínimo para CV). La columna derecha reporta la ganancia de gradiente de Config.~A (O-0 Oscuro) frente a cada línea base.}
+\label{tab:h1_results}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c r r r r r}
+\toprule
+\textbf{Configuración} & \textbf{Can./Cu [g]} & \textbf{$\|\nabla|\mathbf{B}|\|_{\text{pk}}/\sqrt{P}$} & \textbf{Focus/Bg} & \textbf{$B_{\text{cav}}/\sqrt{P}$} & \textbf{CV} & \textbf{Ganancia Config.~A} \\
+ & & \textbf{[mT/m/$\sqrt{\text{W}}$]} & \textbf{[$\times$]} & \textbf{[$\mu$T/$\sqrt{\text{W}}$]} & \textbf{[--]} & \textbf{Sobre Fila} \\
+\midrule
+Config.~A (O-0 Oscuro) & 8 / \MetricMassAG & \MetricGradAOsc & \textbf{\MetricFocusA} & \MetricBCavA & \MetricCVA & Ref.\ (objetivo) \\
+Config.~A (O-0 En Fase) & 8 / \MetricMassAG & \MetricGradAEnf & \MetricFocusAEnf & \MetricBCavAEnf & \MetricCVAEnf & -- \\
+Config.~B (Hedgehog) & 8 / \MetricMassBG & \MetricGradBHedge & \MetricFocusBHedge & \MetricBCavBHedge & \MetricCVBHedge & -- \\
+Config.~B (Alterno) & 8 / \MetricMassBG & \textbf{\MetricGradBAlt} & \MetricFocusBAlt & \MetricBCavBAlt & \MetricCVBAlt & -- \\
+Config.~B (Dipolar-Z) & 8 / \MetricMassBG & \MetricGradBDipZ & \MetricFocusBDipZ & \MetricBCavBDipZ & \MetricCVBDipZ & -- \\
+\midrule
+XYZ (Orig.\ $r=\MetricXyzRSixtyMm\,\text{mm}$) & 3 / \MetricMassXyzOrigG & \MetricGradXyzOrig & \MetricFocusXyzOrig & \MetricBCavXyzOrig & \MetricCVXyzOrig & \MetricGainGradVsXyzOrig \\
+XYZ (Igual Masa $r=\MetricXyzRSixtyMm\,\text{mm}$) & 3 / \MetricMassXyzEqmG & \MetricGradXyzEqm & \MetricFocusXyzEqm & \textbf{\MetricBCavXyzEqm} & \MetricCVXyzEqm & \MetricGainGradVsXyzEqm \\
+XYZ (Hilo Grueso) & 3 / \MetricMassXyzThkG & \MetricGradXyzThk & \MetricFocusXyzThk & \MetricBCavXyzThk & \MetricCVXyzThk & \MetricGainGradVsXyzThk \\
+XYZ (Igual Vol.\ $r=\MetricXyzREightyFiveMm\,\text{mm}$) & 3 / \MetricMassXyzEqvG & \MetricGradXyzEqv & \MetricFocusXyzEqv & \MetricBCavXyzEqv & \textbf{\MetricCVXyzEqv} & \MetricGainGradVsXyzEqv \\
+AH-6 Activo ($m=0$) & 6 / \MetricMassAHSixG & \MetricGradAHSix & \MetricFocusAHSix & \MetricBCavAHSix & \MetricCVAHSix & \MetricGainGradAVsAHSix \\
+AH-2 Axial ($m=0$) & 2 / \MetricMassAHTwoG & \MetricGradAHTwo & \MetricFocusAHTwo & \MetricBCavAHTwo & \MetricCVAHTwo & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cuatro hallazgos gobiernan la interpretación honesta de H1:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Ventaja consistente de gradiente y foco sobre todas las líneas base XYZ justas (anotando el número de canales):} Config.~A (O-0 Oscuro, 8~c.) supera a la línea base triaxial XYZ de igual masa de cobre (3~c.) en \MetricGainGradVsXyzEqm{} en gradiente pico normalizado (\MetricGradAOsc{} frente a \MetricGradXyzEqm{}\,mT/m/$\sqrt{\text{W}}$) y en \MetricGainFocusVsXyzEqm{} en contraste foco-fondo (\MetricFocusA$\times$ frente a \MetricFocusXyzEqm$\times$). La ventaja de gradiente se mantiene frente a cada variante XYZ justa (\MetricGainGradVsXyzOrig{} frente a original, \MetricGainGradVsXyzThk{} frente a hilo grueso, \MetricGainGradVsXyzEqv{} frente a igual volumen) y en todos los radios de cavidad evaluados ($r=25\,\text{mm}$: \MetricGainRTwentyFiveEqm{}; $r=45\,\text{mm}$: \MetricGainRFortyFiveEqm{} frente a XYZ igual masa), superando holgadamente el umbral $+25\%$ de H1.
+    \item \textbf{Reconocimiento honesto de las fortalezas en cavidad de Config.~B y AH-6:} Entre las topologías de dipolo nulo, \textbf{Config.~B (Alterno) alcanza el gradiente pico en cavidad más alto de toda la comparativa} (\MetricGradBAlt{}\,mT/m/$\sqrt{\text{W}}$, con $\MetricBCavBAlt\,\mu\text{T}/\sqrt{\text{W}}$ de campo en cavidad y $\MetricClearanceBMm\,\text{mm}$ de separación entre hilos), y Config.~B (Hedgehog) también supera ligeramente a Config.~A en gradiente pico (\MetricGradBHedge{} frente a \MetricGradAOsc{}). Igualmente, la línea base de 6 canales \textbf{AH-6 Activo} entrega una densidad de flujo media en cavidad \MetricGainBCavAHSixVsA{} superior a Config.~A ($\MetricBCavAHSix$ frente a $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$) con idéntica uniformidad ($\text{CV}=\MetricCVAHSix$), limitando la ventaja de gradiente de Config.~A sobre AH-6 a \MetricGainGradAVsAHSix{}. La victoria distintiva de Config.~A en H1 es su \textbf{contraste espacial foco-fondo} ($\MetricFocusA\times$, superando a cualquier otra topología en $\ge\MetricMinFocusRatioA\times$, y $\MetricRatioFocusAB\times$ frente a Hedgehog) preservando al mismo tiempo un campo útil en cavidad ($\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$).
+    \item \textbf{Física del campo interno (Modo Oscuro frente a En Fase y retención prerregistrada):} En el estado coaxial en fase de Config.~A, los campos axiales de las dos pirámides polares ($\MetricBzOriginPolarUt\,\mu\text{T}$) y de las seis ecuatoriales ($\MetricBzOriginEqUt\,\mu\text{T}$) casi se cancelan en el centro ($B_{\text{origin}}=\MetricBOriginEnfUt\,\mu\text{T}$, rindiendo $\MetricBRTwentyFiveAEnf\,\mu\text{T}/\sqrt{\text{W}}$ a $r=25\,\text{mm}$). Invertir las cuatro pirámides DOWN hacia Modo Oscuro establece una cúspide poliédrica con un nulo central ($B_{\text{origin}}=\MetricBOriginOscUt\,\mu\text{T}$) rodeado por una cáscara activa de $\MetricBRTwentyFiveAOsc\,\mu\text{T}/\sqrt{\text{W}}$ ($\text{CV}=\MetricBRTwentyFiveACV$), logrando una retención de campo interno del $\MetricCavRetAPct$ respecto al modo en fase (muy por encima del criterio prerregistrado $\ge 30\%$). Por el contrario, Config.~B (Hedgehog) retiene solo el $\MetricCavRetBHedgePct$ de Config.~B (Dipolar-Z) ($\MetricBCavBHedge$ frente a $\MetricBCavBDipZ\,\mu\text{T}/\sqrt{\text{W}}$), \textbf{incumpliendo} la cota de refutación prerregistrada de $<20\%$.
+    \item \textbf{Salvedades obligatorias (uniformidad XYZ y exclusión por proximidad en O-1/O-2):} XYZ triaxial sigue siendo decididamente superior siempre que se requiera un campo magnético central \emph{uniforme} ($\MetricBCavXyzEqm$ frente a $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$; $\text{CV}=\MetricCVXyzEqm$ frente a $\MetricCVA$). Por su parte, las lecturas brutas iniciales de gradiente de $\MetricOOneRawGrad$ (O-1) y $\MetricOTwoRawGrad\,\text{mT/m/}\sqrt{\text{W}}$ (O-2) fueron diagnosticadas en el Bloque~0 como artefactos de proximidad $1/r^2$ cercanos al hilo dentro de cavidades ocupadas: aumentar la exclusión de conductor a $d_{\text{min}}=10\,\text{mm}$ las colapsa a $\MetricOOneTenMmGrad$ y $\MetricOTwoTenMmGrad\,\text{mT/m/}\sqrt{\text{W}}$ (y $\MetricGradOOneClean\,\text{mT/m/}\sqrt{\text{W}}$ dentro de una esfera interior limpia $r\le 20\,\text{mm}$ para O-1). En consecuencia, O-1 y O-2 quedan estrictamente excluidos de las comparaciones H1 en cavidad abierta, y se reconoce que Config.~A En Fase produce un gradiente bruto mayor (\MetricGradAEnf{}) a costa de perder el apantallamiento en Modo Oscuro.
+\end{enumerate}
+
+\subsection{H2: Confinamiento en Modo Oscuro, Denominador Común MC y Presupuesto de Fase}
+\label{sec:res_h2}
+Bajo excitación en Modo Oscuro, las subredes 4~UP / 4~DOWN de Config.~A cancelan el momento dipolar neto desde $\MetricDipoleEnfNOne\,\text{A}\cdot\text{m}^2$ hasta un residuo helicoidal de $\num{\MetricDipoleDarkNOne}\,\text{A}\cdot\text{m}^2$ ($\MetricDipoleSuppNOnePct$ de supresión). Un ajuste multipolar radial por mínimos cuadrados no negativos (NNLS, $l=1\dots 4$) sobre $\langle|\mathbf{B}_{\text{rms}}(r)|\rangle$ confirma que a $5R$, el $\MetricHexadecapoleFivePct$ de la \emph{amplitud} media esférica del campo ($\MetricHexadecapoleEnergyFivePct$ de la energía del campo $\propto B^2$) reside en el término hexadecapolar $l=4$ ($r^{-6}$), con $\text{SNR}=10^{\MetricNumericSnrExp}$ numérica a $10R$. Entre $5R$ y $10R$, la pendiente local de decaimiento transiciona suavemente desde $r^{-\MetricSlopeFourFiveA}$ ($4R\to 5R$) hasta $r^{-\MetricSlopeSevenTenA}$ ($7R\to 10R$, media global $r^{-\MetricDecayExpA}$) debido a que el dipolo residual helicoidal asciende al $\MetricDipoleAmpTenRPct$ de la amplitud en campo lejano a $10R$. La \Cref{fig:campo3d_dark} visualiza las líneas de campo Biot--Savart 3D renderizadas en Blender, mientras que la \Cref{fig:cmp_ab} y la \Cref{tab:h2_results} presentan la comparación unificada de denominador común $N=\MetricMcOneKN$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{fig_bloque2_campo3d_modo_oscuro.png}
+    \caption{Líneas de campo magnético Biot--Savart tridimensionales (48 líneas de corriente RK4 desde campos analíticos exactos) renderizadas sobre la geometría SSOT en Blender de la Config.~A en Modo Oscuro (O-0). El flujo interno en cúspide permanece concentrado dentro de la cavidad central ($\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$) mientras el flujo de retorno externo se cierra estrechamente alrededor de pirámides opuestas adyacentes, rindiendo $+\MetricAttFiveA\,\text{dB}$ de atenuación ideal a $5R$ ($r^{-\MetricDecayExpA}$).}
+    \label{fig:campo3d_dark}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Confinamiento de campo lejano en Modo Oscuro (ideal y Monte Carlo unificado $N=\MetricMcOneKN$ con IC 95\% bootstrap bajo perturbaciones de $\pm 0.2\,\text{mm}$, $\pm 0.5^\circ$, $\pm 2\%$) a igual disipación AC en bobinas ($P=\MetricPTargetW\,\text{W}$). El rendimiento MC entre arquitecturas se compara sobre el \textbf{denominador común absoluto $B_{5R,p95}$ [nT] / AH-6} para evitar sesgos del dipolo de referencia.}
+\label{tab:h2_results}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r r}
+\toprule
+\textbf{Arquitectura / Modo} & \textbf{Ideal $B_{5R}$} & \textbf{Ideal vs.} & \textbf{MC Ctrl-$I$} & \textbf{MC Ctrl-$I$ vs.} & \textbf{MC Ctrl-$I$ vs.} & \textbf{MC Open-$V$} \\
+ & \textbf{[nT]} & \textbf{AH-6 [dB]} & \textbf{$B_{5R,p95}$ [nT]} & \textbf{AH-6 [dB] (IC 95\%)} & \textbf{Dip.\ Prop.\ [dB]} & \textbf{$B_{5R,p95}$ [nT] (Prop.)} \\
+\midrule
+Config.~A (Coaxial Oscuro) & \MetricBFiveANt & +\MetricAttFiveAVsAHSix & \MetricMcOneKABNineFiveNt & +\MetricMcOneKAAHSixDB{} [\MetricMcOneKAAHSixLo, \MetricMcOneKAAHSixHi] & +\MetricMcOneKAOwnDB\textsuperscript{a} & \MetricMcOneKAOpenVBNt{} (+\MetricMcOneKAOpenVOwnDB\,dB)\textsuperscript{b} \\
+Config.~B (Hedgehog) & \textbf{\MetricBFiveBHedgeNt} & \textbf{+\MetricAttFiveBHedgeVsAHSix} & \textbf{\MetricMcOneKBHBNineFiveNt} & \textbf{+\MetricMcOneKBHAHSixDB{} [\MetricMcOneKBHAHSixLo, \MetricMcOneKBHAHSixHi]} & +\MetricMcOneKBHOwnDB & \MetricMcOneKBHOpenVBNt{} (+\MetricMcOneKBHOpenVOwnDB\,dB) \\
+Config.~B (Alterno) & \MetricBFiveBAltNt & +\MetricAttFiveBAltVsAHSix & \MetricMcOneKBABNineFiveNt & +\MetricMcOneKBAAHSixDB & +\MetricMcOneKBAOwnDB & \MetricMcOneKBAOpenVBNt{} (+\MetricMcOneKBAOpenVOwnDB\,dB) \\
+AH-6 Activo ($m=0$, 6 c.) & \MetricBFiveAHSixNt & 0.00 & -- & -- & -- & -- \\
+AH-2 Axial ($m=0$, 2 c.) & \MetricBFiveAHTwoNt & \MetricAttFiveAHTwoVsAHSix & -- & -- & -- & -- \\
+\bottomrule
+\multicolumn{7}{p{0.96\textwidth}}{\footnotesize \textsuperscript{a}La atenuación ideal de Config.~A respecto a su propio dipolo es $+\MetricAttFiveA\,\text{dB}$ ($5R$) y $+\MetricAttTenA\,\text{dB}$ ($10R$); el IC 95\% de MC Ctrl-$I$ es [+\MetricMcOneKAOwnLo, +\MetricMcOneKAOwnHi]\,dB (caída relativa de $\MetricMcDropIdealADB\,\text{dB}$ frente a $\MetricMcDropIdealBHDB\,\text{dB}$ para Hedgehog desde su ideal $+\MetricAttFiveBHedgeOwn\,\text{dB}$). El denominador común AH-6 ($\MetricBFiveAHSixNt\,\text{nT}$) es ideal sin perturbar, haciendo conservadoras las comparaciones MC-frente-a-AH-6. \textsuperscript{b}El IC 95\% de Config.~A Open-$V$ es [+\MetricMcOneKAOpenVLo, +\MetricMcOneKAOpenVHi]\,dB (definitivamente $<12\,\text{dB}$; $+\MetricMcOneKAOpenVAHSixDB\,\text{dB}$ frente a AH-6). A $10R$, Hedgehog ideal ($\MetricBTenBHedgeNt\,\text{nT}$, $+\MetricAttTenBHedgeVsAHSix\,\text{dB}$ vs.\ AH-6) también supera a Config.~A ($\MetricBTenANt\,\text{nT}$, $+\MetricAttTenAVsAHSix\,\text{dB}$ vs.\ AH-6).}
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig_bloque1_configA_vs_B.pdf}
+    \caption{Comparación directa en Nivel~1 entre Config.~A (coaxial $XY$) frente a Config.~B (radial 8-diagonales Hedgehog y Alterno) y líneas base (XYZ igual masa, AH-6, AH-2) en métricas de cavidad (H1), supresión de campo lejano en denominador común MC $N=\MetricMcOneKN$ respecto a AH-6 ideal (H2) y acoplamiento/aislamiento AC hacia subtetraedros anidados $a/2$ (H3).}
+    \label{fig:cmp_ab}
+\end{figure}
+
+La \Cref{tab:h2_results} revela tres conclusiones de ingeniería críticas que evitan artefactos de denominador:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Comparación honesta en denominador común entre Config.~A y Config.~B (Hedgehog):} Debido a que los dipolos radiales inclinados de Config.~B producen la mitad del campo dipolar de referencia en $Z$ que Config.~A ($\MetricRefDipBNt$ frente a $\MetricRefDipANt\,\text{nT}$), las métricas en dB relativas al propio dipolo no pueden compararse directamente entre topologías. En la \textbf{escala común absoluta $B_{5R,p95}$ / AH-6}, \textbf{Config.~B (Hedgehog) resulta en realidad $\MetricMcDeltaAbsBHVsADB\,\text{dB}$ más silenciosa que Config.~A incluso bajo perturbaciones Monte Carlo $N=\MetricMcOneKN$} ($\MetricMcOneKBHBNineFiveNt$ frente a $\MetricMcOneKABNineFiveNt\,\text{nT}$; $+\MetricMcOneKBHAHSixDB$ frente a $+\MetricMcOneKAAHSixDB\,\text{dB}$ respecto a AH-6), y también supera idealmente a Config.~A a $5R$ y $10R$ ($\MetricBTenBHedgeNt$ frente a $\MetricBTenANt\,\text{nT}$). Config.~A presenta una menor degradación \emph{relativa} bajo MC respecto a su propio ideal ($\MetricMcDropIdealADB$ frente a $\MetricMcDropIdealBHDB\,\text{dB}$), pero su superioridad práctica decisiva frente a Hedgehog reside en \textbf{preservar un campo útil en cavidad ($\MetricBCavA$ frente a $\MetricBCavBHedge\,\mu\text{T}/\sqrt{\text{W}}$, $\MetricRatioBCavAB\times$), superar el criterio prerregistrado de retención interna ($\MetricCavRetAPct$ frente al fallo de Hedgehog en $\MetricCavRetBHedgePct$), alcanzar un contraste focal $\MetricRatioFocusAB\times$ más nítido y ofrecer un aislamiento entre canales $\MetricRatioIsoAB\times$ mejor}.
+    \item \textbf{Superioridad decisiva frente a gradiómetros no apantallados de dipolo nulo (anotando número de canales):} A igual disipación AC en bobinas, Config.~A de 8 canales supera a AH-6 activo de 6 canales en $+\MetricAttFiveAVsAHSix\,\text{dB}$ idealmente ($+\MetricMcOneKAAHSixDB\,\text{dB}$ en MC $p_{05}$) a $5R$ y en $+\MetricAttTenAVsAHSix\,\text{dB}$ idealmente a $10R$, y supera a AH-2 de 2 canales en $+\MetricAttFiveAVsAHTwo\,\text{dB}$ idealmente a $5R$, porque los campos cuadrupolares anti-Helmholtz decaen solo como $r^{-4}$ en lugar de $r^{-\MetricDecayExpA}$. (Un AH-6 isotrópico de igual corriente cancela también su cuadrupolo, pero colapsa su propio campo en cavidad en $\MetricAHSixIsoCollapseOwn\times$ respecto a AH-6 activo.)
+    \item \textbf{Fallo en lazo abierto y presupuesto accionable de fluctuación de fase a $\MetricFNomKHz\,\text{kHz}$:} Bajo excitación de tensión en lazo abierto con $Q_{\text{ext}}=\MetricQExt$ y tolerancias de $\pm 2\%$ en $L,C$, Config.~A \textbf{fracasa definitivamente en H2} ($p_{05}=+\MetricMcOneKAOpenVOwnDB\,\text{dB}$, IC 95\% $[+\MetricMcOneKAOpenVLo, +\MetricMcOneKAOpenVHi]\,\text{dB} < 12\,\text{dB}$, peor caso $B_{5R,p95}=\MetricMcOneKAOpenVBNt\,\text{nT}$; Config.~B Hedgehog rinde $\MetricMcOneKBHOpenVBNt\,\text{nT}$). Por tanto, el control de corriente en lazo cerrado por canal resulta obligatorio. De forma crucial, nuestro barrido explícito de fluctuación uniforme de fase $N=\MetricMcOneKN$ a $f_0=\MetricFNomKHz\,\text{kHz}$ (acoplado con $\pm 2\%$ de amplitud y $\pm 0.2\,\text{mm}/\pm 0.5^\circ$ de tolerancias mecánicas) establece una especificación práctica de hardware (\Cref{tab:phase_budget}): relajar el error de fase entre canales de $\pm 0.1^\circ$ a $\pm 0.5^\circ$ cuesta solo $\MetricPhaseZeroFiveDropDB\,\text{dB}$ ($B_{5R,p95}=\MetricPhaseZeroFiveABNt\,\text{nT}$); $\pm 1.0^\circ$ retiene $+\MetricPhaseOneZeroAOwnDB\,\text{dB}$ ($+\MetricPhaseOneZeroAAHSixDB\,\text{dB}$ vs.\ AH-6); $\pm 2.0^\circ$ retiene $+\MetricPhaseTwoZeroAOwnDB\,\text{dB}$ ($+\MetricPhaseTwoZeroAAHSixDB\,\text{dB}$ vs.\ AH-6); e incluso $\pm 5.0^\circ$ ($\pm\MetricTimeFiveZeroNs\,\text{ns}$) aún retiene $+\MetricPhaseFiveZeroAOwnDB\,\text{dB}$ ($+\MetricPhaseFiveZeroAAHSixDB\,\text{dB}$ vs.\ AH-6), holgadamente por encima del umbral de $12\,\text{dB}$ de H2.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Presupuesto accionable de fluctuación uniforme de fase entre canales a $f_0=\MetricFNomKHz\,\text{kHz}$ ($\Delta\phi \sim \mathcal{U}[-\Delta\phi_{\max}, +\Delta\phi_{\max}]$, $N=\MetricMcOneKN$ ensayos MC con error simultáneo de $\pm 0.2\,\text{mm}$, $\pm 0.5^\circ$ y $\pm 2\%$ en amplitud).}
+\label{tab:phase_budget}
+\footnotesize
+\begin{tabularx}{\textwidth}{l c R R R R R}
+\toprule
+\textbf{Fluctuación Máx.\ $\Delta\phi_{\max}$} & \textbf{Tiempo @ $\MetricFNomKHz\,\text{kHz}$} & \textbf{Config.~A $B_{5R,p95}$} & \textbf{Config.~A Prop.} & \textbf{Config.~A vs.\ AH-6} & \textbf{Hedgehog $B_{5R,p95}$} & \textbf{Hedgehog vs.\ AH-6} \\
+ & \textbf{[ns]} & \textbf{[nT]} & \textbf{$p_{05}$ [dB]} & \textbf{$p_{05}$ [dB]} & \textbf{[nT]} & \textbf{$p_{05}$ [dB]} \\
+\midrule
+$\pm 0.1^\circ$ (sinc.\ estricta) & $\pm\MetricTimeZeroOneNs$ & \MetricPhaseZeroOneABNt & +\MetricPhaseZeroOneAOwnDB & +\MetricPhaseZeroOneAAHSixDB & \MetricPhaseZeroOneBHBNt & +\MetricPhaseZeroOneBHAHSixDB \\
+$\pm 0.5^\circ$ (FPGA/DDS) & $\pm\MetricTimeZeroFiveNs$ & \MetricPhaseZeroFiveABNt & +\MetricPhaseZeroFiveAOwnDB & +\MetricPhaseZeroFiveAAHSixDB & \MetricPhaseZeroFiveBHBNt & +\MetricPhaseZeroFiveBHAHSixDB \\
+$\pm 1.0^\circ$ (MCU PWM) & $\pm\MetricTimeOneZeroNs$ & \MetricPhaseOneZeroABNt & +\MetricPhaseOneZeroAOwnDB & +\MetricPhaseOneZeroAAHSixDB & \MetricPhaseOneZeroBHBNt & +\MetricPhaseOneZeroBHAHSixDB \\
+$\pm 2.0^\circ$ (relajada) & $\pm\MetricTimeTwoZeroNs$ & \MetricPhaseTwoZeroABNt & +\MetricPhaseTwoZeroAOwnDB & +\MetricPhaseTwoZeroAAHSixDB & \MetricPhaseTwoZeroBHBNt & +\MetricPhaseTwoZeroBHAHSixDB \\
+$\pm 5.0^\circ$ (gruesa) & $\pm\MetricTimeFiveZeroNs$ & \MetricPhaseFiveZeroABNt & +\MetricPhaseFiveZeroAOwnDB & +\MetricPhaseFiveZeroAAHSixDB & \MetricPhaseFiveZeroBHBNt & +\MetricPhaseFiveZeroBHAHSixDB \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{H3: Inducción AC Activa/Pasiva y Confirmación Parcial Honesta}
+\label{sec:res_h3}
+Alojar los subtetraedros anidados $a/2$ (O-2, $L_{\text{O2}}=\MetricLOTwoNomUH\,\mu\text{H}$ nominal) dentro de Config.~A ($L_{\text{ext}}=\MetricLExtNomUH\,\mu\text{H}$ nominal) habilita el acoplamiento inductivo activo/pasivo (\Cref{fig:campo3d_o2,fig:h3_freq_time}). El par exterior-interior más intenso (\texttt{N1\_DN4}$\leftrightarrow$\texttt{N1\_O2\_UP4}) exhibe $k_{\text{ext--int}}=\MetricKExtIntA$ (ligeramente inferior al de Config.~B, $k_{\text{ext--int}}=\MetricKExtIntB$, superando ambos $0.05$) con batido temporal activo/pasivo altamente reproducible bajo perturbaciones Monte Carlo de $\pm 2\%$ en $L,C$ (correlación mediana de forma de onda $\MetricBeatCorrMed$, peor caso en percentil 5 $p_{05}=\MetricBeatCorrPZeroFive$). De manera crucial, Config.~A exhibe una diafonía lateral entre canales exteriores de excitación $\MetricRatioXtalkBA\times$ menor que Config.~B ($k_{\text{ext--ext}}=\MetricKExtExtA$ frente a $\MetricKExtExtB$), proporcionando una razón de aislamiento entre canales $k_{\text{ext--int}}/k_{\text{ext--ext}} = \MetricIsoRatioA\times$ frente a $\MetricIsoRatioB\times$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.84\textwidth]{fig_bloque2_campo3d_acoplo_O2.png}
+    \caption{Enlace de flujo Biot--Savart 3D exacto (64 líneas de corriente RK4) entre una pirámide exterior activa (\texttt{N1\_DN4}) y su subtetraedro pasivo anidado $a/2$ (\texttt{N1\_O2\_UP4}), produciendo $k_{\text{ext--int}}=\MetricKExtIntA$ con un aislamiento entre canales de $\MetricIsoRatioA\times$ frente a las bobinas exteriores vecinas.}
+    \label{fig:campo3d_o2}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{h3_frecuencia_H_eta.png}\\[0.5em]
+    \includegraphics[width=0.88\textwidth]{h3_temporal_V_I.png}
+    \caption{\textbf{Arriba (4 subgráficos):} Respuesta en frecuencia $|V_{\text{load}}|$ y eficiencia de transferencia de potencia $\eta(\omega)$ de la red acoplada de 16 bobinas Config.~A + O-2 excitada a $V_{\text{drive}}=\MetricVDriveHThreeV\,\text{V}$ de pico con $R_{\text{load}}=0.25\,\Omega$, contrastando el régimen geométrico de doble banda con $C$ uniforme (picos en $\MetricPeakOneKHz$ y $\MetricPeakTwoKHz\,\text{kHz}$, eficiencia máx.\ $\MetricEtaFracAZeroTwoFivePct$ en el subgráfico superior derecho) frente a la sintonía corresonante a $\MetricFNomKHz\,\text{kHz}$ ($\MetricEtaCoAZeroTwoFivePct$). \textbf{Abajo (6 subgráficos):} Formas de onda en el dominio del tiempo de corriente y tensión en carga bajo $V_{\text{drive}}=\MetricVDriveHThreeV\,\text{V}$ de pico ($R_{\text{load}}=0.25\,\Omega$: régimen estacionario senoidal, apagado/\emph{ring-down} y conmutación secuencial) confirmando un intercambio energético activo-pasivo estable (mediana $\text{corr}=\MetricBeatCorrMed$, $p_{05}=\MetricBeatCorrPZeroFive$).}
+    \label{fig:h3_freq_time}
+\end{figure}
+
+Bajo sintonía corresonante ($C_{\text{tune,ext}}=\MetricCTuneExtNF\,\text{nF}$, $C_{\text{tune,O2}}=\MetricCTuneOTwoNF\,\text{nF}$, excitada a $V_{\text{drive}}=\MetricVDriveHThreeV\,\text{V}$ de pico), Config.~A alcanza eficiencias de transferencia de potencia sobre carga resistiva pasiva en O-2 de $\MetricEtaCoAZeroOnePct$ ($R_{\text{load}}=0.10\,\Omega$), $\MetricEtaCoAZeroTwoFivePct$ ($0.25\,\Omega$) y $\MetricEtaCoAOneOhmPct$ ($1.00\,\Omega$). Bajo sintonía geométrica de doble banda con $C$ uniforme ($R_{\text{load}}=0.25\,\Omega$), la eficiencia pico asciende a $\MetricEtaFracAZeroTwoFivePct$ cerca de la resonancia superior de $\MetricPeakTwoKHz\,\text{kHz}$ (\Cref{fig:h3_freq_time}, panel superior, subgráfico superior derecho) porque la reactancia mutua $\omega M$ crece más rápido con la frecuencia que $R_{\text{AC}}(\omega)$. \textbf{Para total transparencia, Config.~B supera a Config.~A en eficiencia WPT corresonante bruta en ambas cargas} ($\MetricEtaCoBZeroOnePct$ a $0.10\,\Omega$ y $\MetricEtaCoBZeroTwoFivePct$ a $0.25\,\Omega$) y logra una dispersión modal corresonante de 16 bobinas más amplia ($\MetricModesSpreadBPct > 15\%$ frente a $\MetricModesSpreadAPct$ en Config.~A), impulsada por el acoplamiento lateral entre canales más fuerte de Config.~B ($k_{\text{ext--ext}}=\MetricKExtExtB$). Las cotas empíricas de autocapacitancia concentrada de Medhurst ($C_{p,\text{ext}}\approx\MetricCpExtPF\,\text{pF}$, $C_{p,\text{O2}}\approx\MetricCpOTwoPF\,\text{pF}$) sitúan las frecuencias de autorresonancia en $\MetricSrfExtMHz$ y $\MetricSrfOTwoMHz\,\text{MHz}$, lo que implica un desplazamiento despreciable del $\MetricCpShiftExtPct$ ($\MetricCpShiftOTwoPct$ para O-2) a $\MetricFNomKHz\,\text{kHz}$.
+
+\textbf{Reclasificación honesta de H3 como PARCIALMENTE CONFIRMADA:} En Config.~A, la amplia separación del $\MetricGeomDualBandPct$ entre $\MetricPeakOneKHz\,\text{kHz}$ y $\MetricPeakTwoKHz\,\text{kHz}$ (obtenida cuando todas las bobinas comparten un condensador uniforme $C$) es estrictamente \textbf{geométrica}, dictada por la razón de inductancias $\sqrt{L_{\text{ext}}/L_{\text{O2}}}=\MetricGeomFreqRatio$ ($a$ frente a $a/2$). Cuando los devanados exteriores e interiores se cosintonizan a $f_0=\MetricFNomKHz\,\text{kHz}$, el \emph{desdoblamiento modal} puro inducido por acoplamiento en Config.~A es $\MetricPairSplitAPct$ (par aislado) y $\MetricModesSpreadAPct$ (matriz completa de 16 bobinas) ---real y físicamente consistente con $k=\MetricKExtIntA$, pero \textbf{por debajo del umbral prerregistrado de desdoblamiento del $15\%$} (y resoluble como dos picos distintos de $V_{\text{load}}$ solo bajo amortiguamiento ligero, $R_{\text{load}}=0.10\,\Omega$). En consecuencia, H3 se clasifica formalmente como \textbf{PARCIALMENTE CONFIRMADA}.
+
+\subsection{Comprobación Acotada de Factibilidad en Nivel~2 ($\MetricNTwoPyramids+\MetricNTwoOctahedra$) (No Comparativa)}
+\label{sec:res_n2}
+Para verificar si el motivo coaxial \emph{Stella Octangula} tesela sin interferencia geométrica en una supercelda de matriz vectorial isotrópica (IVM) $2\times 2\times 2$, se ejecutó un estudio acotado de factibilidad sobre una red compacta escalada de $\MetricNTwoPyramids$ pirámides exteriores ($32\text{ UP} + 32\text{ DOWN}$, arista de celda $a_2=\MetricNTwoEdgeMm\,\text{mm}$, $\MetricNTwoTurnsPyr$ espiras/pirámide, $r_w=\MetricNTwoWireMm\,\text{mm}$, $R_{\text{AC}}$ media $=\MetricNTwoRacMOhm\,\text{m}\Omega$, cobre total $\MetricNTwoCopperKg\,\text{kg}$, disipación $P=\MetricNTwoPOneAW\,\text{W}$ a $1\,\text{A}$, radio exterior $r_{\max}=\MetricNTwoRMaxMm\,\text{mm}$, radio característico $R_2=\MetricNTwoRCharMm\,\text{mm}$) más $\MetricNTwoOctahedra$ cavidades octaédricas horizontales. \textbf{Subrayamos explícitamente que los resultados de Nivel~2 siguientes constituyen una autocomprobación interna de factibilidad ideal y de tolerancia cero frente al propio modo en fase del Nivel~2 ---NO una comparativa frente a líneas base externas---.}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Teselado libre de colisiones:} Las comprobaciones deterministas SSOT confirman márgenes positivos respecto a paredes de celda en todo el volumen ($\MetricClearanceNTwoPyrMm\,\text{mm}$ para pirámides, $\MetricClearanceNTwoOctMm\,\text{mm}$ para cavidades octaédricas).
+    \item \textbf{Autocomprobación interna en Modo Oscuro y pendiente del dipolo residual:} La excitación alternada ideal UP/DOWN suprime el dipolo neto en un $\MetricNTwoDipoleSuppPct$ (de $\MetricNTwoDipoleEnf$ a $\num{\MetricNTwoDipoleDark}\,\text{A}\cdot\text{m}^2$), rindiendo $+\MetricNTwoAttFiveDB\,\text{dB}$ a $5R_2=\MetricNTwoFiveRM\,\text{m}$ y $+\MetricNTwoAttTenDB\,\text{dB}$ a $10R_2=\MetricNTwoTenRM\,\text{m}$ respecto a su propia excitación en fase. El exponente de decaimiento más suave $r^{-\MetricNTwoDecayExp}$ entre $5R_2$ y $10R_2$ surge porque a $\MetricNTwoFiveOverRmax$--$\MetricNTwoTenOverRmax\,r_{\max}$ el pequeño \textbf{dipolo residual helicoidal discreto} no compensado ($\num{\MetricNTwoDipoleDark}\,\text{A}\cdot\text{m}^2$) emerge por encima de los multipolos de orden superior. No se ha realizado aún simulación de tolerancias Monte Carlo, optimización de campo en cavidad ni análisis de sincronización de fase de 64 canales en el Nivel~2.
+    \item \textbf{Jerarquía representativa de acoplamiento (los 6 pares evaluados):} Seis pares representativos de Neumann confirman una localidad espacial limpia: pirámide$\leftrightarrow$octaedro de propia estrella $k=\MetricNTwoKOctStar$, pirámide$\leftrightarrow$octaedro puente axial $k=\MetricNTwoKBridge$, misma subred intra-estrella $k=\MetricNTwoKIntraSame$, adyacente intra-estrella UP$\leftrightarrow$DOWN $k=\MetricNTwoKIntraAdj$, adyacente entre estrellas $k=\MetricNTwoKInterAdj$ y par antipodal $k=\MetricNTwoKAntipodal$ (rango de $\MetricNTwoKSpan\times$ a través de la red). La extracción completa de inductancia mutua $78\times 78$ y el cálculo de bandas de dispersión MI cuasiestática 3D~\cite{shamonina2002,solymar2009book} se reservan para trabajo futuro.
+\end{itemize}
+
+% ============================================================================
+\section{Discusión y Compromisos de Ingeniería}
+\label{sec:discussion}
+
+La evidencia comparativa de las \Cref{tab:h1_results,tab:h2_results,tab:phase_budget} delimita el nicho exacto de diseño de la matriz coaxial \emph{Stella Octangula} de 8 canales frente a alternativas más simples y radiales:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Frente a XYZ Triaxial (3 canales):} Elíjase XYZ siempre que el objetivo prioritario sea una densidad de flujo central uniforme ($\MetricBCavXyzEqm$ frente a $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$, $\text{CV}=\MetricCVXyzEqm$) y un menor número de etapas de potencia (3 frente a 8 canales) sea decisivo. Elíjase Config.~A cuando un volumen de trabajo compacto requiera simultáneamente gradiente elevado (ganancia de \MetricGainGradVsXyzEqm{}), fuerte contraste foco-fondo (\MetricGainFocusVsXyzEqm{}) y profundo autoapantallamiento de campo lejano sin voluminosas bobinas externas de cancelación.
+    \item \textbf{Frente a Gradiómetros Anti-Helmholtz No Apantallados (AH-6, 6 c.; AH-2, 2 c.):} AH-6 Activo requiere dos canales menos y produce una densidad de flujo en cavidad \MetricGainBCavAHSixVsA{} mayor ($\MetricBCavAHSix$ frente a $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$), mientras que Config.~A solo lidera por \MetricGainGradAVsAHSix{} en gradiente pico. Sin embargo, el campo lejano cuadrupolar de AH-6 decae como $r^{-4}$, dejando $+\MetricAttFiveAVsAHSix\,\text{dB}$ más de flujo disperso ideal ($+\MetricMcOneKAAHSixDB\,\text{dB}$ bajo MC Ctrl-$I$ $N=\MetricMcOneKN$) a $5R$ que Config.~A.
+    \item \textbf{Frente a Config.~B Radial (8 canales, mismo cobre):} Config.~B vence en varias métricas concretas: mayor separación hilo a hilo entre pirámides ($\MetricClearanceBMm$ frente a $\MetricWireGapAMm\,\text{mm}$; pared de celda $\MetricClearanceAMm\,\text{mm}$), campo disperso absoluto a $5R$ y $10R$ ligeramente más silencioso en modo Hedgehog (tanto ideal $\MetricBFiveBHedgeNt$ vs.\ $\MetricBFiveANt\,\text{nT}$ como MC $\MetricMcOneKBHBNineFiveNt$ vs.\ $\MetricMcOneKABNineFiveNt\,\text{nT}$, $\MetricMcDeltaAbsBHVsADB\,\text{dB}$), mayor gradiente pico en cavidad en modo Alterno ($\MetricGradBAlt$ vs.\ $\MetricGradAOsc\,\text{mT/m/}\sqrt{\text{W}}$), eficiencia WPT ligeramente superior ($\MetricEtaCoBZeroOnePct$ vs.\ $\MetricEtaCoAZeroOnePct$ a $0.10\,\Omega$; $\MetricEtaCoBZeroTwoFivePct$ vs.\ $\MetricEtaCoAZeroTwoFivePct$ a $0.25\,\Omega$) y mayor dispersión modal corresonante ($\MetricModesSpreadBPct$ vs.\ $\MetricModesSpreadAPct$). A la inversa, \textbf{Config.~A vence en la combinación exigida para instrumentación práctica de cavidad multicanal}: campo útil en cavidad $\MetricRatioBCavAB\times$ mayor que Hedgehog (superando el criterio de retención interna $\ge 30\%$ que Hedgehog incumple con $\MetricCavRetBHedgePct$), contraste foco-fondo $\MetricRatioFocusAB\times$ más agudo ($\MetricFocusA\times$ frente a $\MetricFocusBHedge\times$), menor degradación relativa bajo MC ($\MetricMcDropIdealADB$ frente a $\MetricMcDropIdealBHDB\,\text{dB}$) y un aislamiento entre canales $\MetricRatioIsoAB\times$ mejor ($\MetricIsoRatioA\times$ frente a $\MetricIsoRatioB\times$, reduciendo el acoplamiento cruzado MIMO $k_{\text{ext--ext}} Q$ de $\MetricKQMimoB$ a $\MetricKQMimoA$).
+\end{itemize}
+
+Respecto a los dominios de aplicación realistas en TRL~2--3, nuestras cifras cuantitativas imponen fronteras de alcance disciplinadas. Para hipertermia magnética biomédica~\cite{dutz2014nano,mehdaoui2011afm,kumar2011adr} que exige $10$--$30\,\text{mT}$ a $100$--$300\,\text{kHz}$, escalar directamente la sensibilidad en cavidad en núcleo de aire de Config.~A ($\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$) hasta $10\,\text{mT}$ implica $\sim\MetricPowerTenMtAirKW\,\text{kW}$ de disipación continua en cobre ---impracticable sin concentradores de flujo ferromagnéticos, hilo Litz, refrigeración líquida o operación pulsada---. Por el contrario, para \textbf{instrumentación inductiva apantallada de baja EMI, cavidades compactas WPT/sensoras resonantes, cámaras activas de gradiente magnético y bancos modulares de prueba en núcleo de aire} que operen a $0.05$--$0.5\,\text{mT}$ bajo presupuestos estrictos de campo disperso~\cite{icnirp2010hp}, Config.~A ofrece una topología convincente, mecánicamente abierta y autoapantallada ---siempre que tanto el control en lazo cerrado de corriente/fase como el trazado de retorno coaxial central se diseñen desde el inicio---.
+
+% ============================================================================
+\section{Limitaciones}
+\label{sec:limitations}
+
+Para garantizar una interpretación transparente y guiar el estudio experimental complementario en banco (Documento~2), deben señalarse seis limitaciones explícitas del presente trabajo TRL~2--3:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=4pt]
+    \item \textbf{Modelo Filamentario de Corriente, Autoinductancia $Y=0$ y Dipolos de Corrientes Parásitas en Hilo Macizo:} Todas las bobinas se discretizan como filamentos de corriente lineales a tramos 1D empleando Biot--Savart exacto e integrales de Neumann regularizadas (\Cref{eq:neumann}) en el límite superficial de alta frecuencia ($Y=0$)~\cite{rosa1908nist}. Como verificó nuestra auditoría independiente, omitir la inductancia interna a frecuencia finita en $f_0=\MetricFNomKHz\,\text{kHz}$ desplaza $k_{\text{ext--int}}$ en $\MetricAuditKKelvinIntDiffPct$ ($\MetricAuditKExtIntYZero$ frente a $\MetricAuditKExtIntKelvin$ bajo inductancia interna exacta de Kelvin; $\MetricAuditKKelvinDiffPct$ total respecto a \texttt{em\_core.py}). Además, el modelo analítico de proximidad de Ferreira~\cite{ferreira1994tpel} captura las pérdidas medias en el conductor pero omite la redistribución volumétrica 3D de corrientes parásitas en hilo de cobre macizo ($r_w/\delta=\MetricSkinRatioX$); las corrientes parásitas transversales inducidas en pirámides adyacentes pueden radiar dipolos diamagnéticos parásitos que limiten la atenuación real en Modo Oscuro por debajo de $+\MetricAttFiveA\,\text{dB}$. Se recomienda verificación FEM volumétrica 3D completa antes de construir prototipos de alta potencia.
+    \item \textbf{Omisión de Capacitancia Parásita Distribuida ($C_p$):} Aunque nuestra cota empírica conservadora de Medhurst concentrada (cf.\ el modelado analítico por celdas de capacitancia de devanado en~\cite{massarini1997tpel}) confirma que la autorresonancia se sitúa muy por encima de la banda operativa ($\MetricSrfExtMHz\,\text{MHz}$ para bobinas exteriores, $\MetricSrfOTwoMHz\,\text{MHz}$ para O-2, desplazamiento $\MetricCpShiftExtPct$ a $\MetricFNomKHz\,\text{kHz}$), el modelo de circuito en espacio de estados excluye la capacitancia distribuida entre espiras, la capacitancia parásita entre pirámides a través de caras próximas bajo altas tensiones reactivas ($Q V_{\text{drive}}$) y las pérdidas dieléctricas del carrete. Las corrientes de desplazamiento desequilibradas entre subredes UP y DOWN podrían limitar la cancelación de campo lejano a tensiones más altas u operación multimegahercio ($\gtrsim 5\,\text{MHz}$).
+    \item \textbf{Márgenes Mecánicos Estrechos ($\MetricClearanceOTwoMm$--$\MetricClearanceAMm\,\text{mm}$ en Celda) y Sensibilidad del Retorno:} Aunque la separación directa hilo a hilo entre pirámides de Config.~A es $\MetricWireGapAMm\,\text{mm}$ (manteniéndose $\ge\MetricMcClearMinAMm\,\text{mm}$ con $0/\MetricMcOneKN$ colisiones en todos los ensayos MC), su margen de confinamiento hilo-a-pared de celda tetraédrica es solo $\MetricClearanceAMm\,\text{mm}$ (bajando a $\MetricClearanceOTwoMm\,\text{mm}$ en O-2 anidado y $\MetricClearanceNTwoPyrMm\,\text{mm}$ en Nivel~2), frente a los $\MetricClearanceBMm\,\text{mm}$ de separación entre hilos en Config.~B. Fabricar Config.~A exige formadores rígidos CNC/SLA, aislamiento nominal de esmalte/Kapton (especialmente entre el retorno coaxial central y la espira~1) y un guiado repetible de puentes en la base. Como se demostró en la \Cref{sec:coaxial_return}, abandonar el retorno coaxial central degrada la atenuación ideal a $5R$ desde $\MetricAttFiveA$ hasta $\MetricAuditAttOuterReturnDB\,\text{dB}$.
+    \item \textbf{Acoplamiento de Control Resonante MIMO, Consumo de Drivers y Escalado Térmico:} Incluso el bajo acoplamiento lateral de Config.~A ($k_{\text{ext--ext}}=\MetricKExtExtA$) multiplicado por $Q_{\text{ext}}=\MetricQExt$ produce una reactancia mutua normalizada fuera de la diagonal $|Z_{ij}|/R_{\text{AC}} = k_{\text{ext--ext}} Q_{\text{ext}} = \MetricKQMimoA$ (equivalente a una contribución de resistencia reflejada $\propto (kQ)^2 \approx \MetricKQSqMimoAPct$ de $R_{\text{AC}}$, elevándose a $kQ=\MetricKQMimoB$ en Config.~B). Así, los 8 lazos de corriente regulados en fase conforman una planta resonante MIMO acoplada y no 8 lazos SISO independientes, y las pérdidas de conmutación y conducción de 8 inversores sincronizados a $\MetricFNomKHz\,\text{kHz}$ no están incluidas en la normalización $P=\MetricPTargetW\,\text{W}$ de solo bobina. (El MC Open-$V$ también mantuvo fija $\mathbf{M}_{\text{nom}}$ durante las perturbaciones mecánicas.) Además, el hilo macizo a $r_w/\delta=\MetricSkinRatioX$ sufre un escalado térmico pronunciado: alcanzar $1\,\text{mT}$ de densidad de flujo continua en cavidad requiere $P\approx\MetricPowerOneMtW\,\text{W}$ ($\MetricPowerOneMtPyrW\,\text{W}$/pirámide, $I\approx\MetricCurrentOneMtA\,\text{A RMS}$, $J\approx\MetricJOneMtAmmTwo\,\text{A/mm}^2$), donde el calentamiento del cobre ($\alpha_{\text{Cu}}\approx 0.39\%/\text{K}$) y la deriva térmica de $L,C$ no están modelados. Cambiar a hilo Litz reduce $R_{\text{AC}}$ pero eleva $Q$, incrementando aún más la sensibilidad de desintonía en lazo abierto.
+    \item \textbf{Cobertura de Líneas Base, Compromiso de Campo Uniforme y Alcance de Nivel~2:} Las jaulas triaxiales XYZ siguen siendo estrictamente superiores cuando se prioriza la amplitud uniforme de campo central ($\MetricBCavXyzEqm$ frente a $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$), y nuestras líneas base de dipolo nulo (AH-6, AH-2) son bobinas cuadrupolares no apantalladas en lugar de jaulas multibobina coaxiales activamente apantalladas (que también logran supresión externa $l\ge 3$--$4$ en RMN/magnetometría). Asimismo, el análisis de Nivel~2 de $\MetricNTwoPyramids$ pirámides (\Cref{sec:res_n2}) es estrictamente una comprobación ideal y de tolerancia cero de factibilidad geométrica y Modo Oscuro interno (con decaimiento del dipolo helicoidal residual $r^{-\MetricNTwoDecayExp}$), sin análisis de tolerancias Monte Carlo, caracterización del campo en cavidad, presupuestos térmicos/de sincronización de fase de 64 canales ni cálculo completo de dispersión MI 3D.
+    \item \textbf{Ausencia de Validación Experimental en Banco:} Cada resultado aquí reportado es teórico y numérico. Ningún prototipo físico ha sido aún devanado ni medido. La verificación experimental de parámetros $S$, $R_{\text{AC}}(f)$, $Q$ resonante, estabilidad del controlador de corriente/fase MIMO de 8 canales, incremento térmico y mapas de cancelación de campo lejano mediante sonda Hall/fluxgate triaxial queda diferida a un artículo experimental complementario dedicado (Documento~2).
+\end{enumerate}
+
+% ============================================================================
+\section{Conclusiones y Reproducibilidad}
+\label{sec:conclusions}
+
+Hemos presentado un estudio cuantitativo prerregistrado y verificado de forma independiente sobre una matriz coaxial \emph{Stella Octangula} de ocho bobinas con núcleo de aire a $f_0=\MetricFNomKHz\,\text{kHz}$. La \Cref{tab:verdicts} consolida los veredictos finales de las hipótesis prerregistradas sin alterar ningún umbral inicial.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen de veredictos de las hipótesis prerregistradas tras la auditoría adversarial (Bloque~0), verificación independiente sin código compartido (T-030) y ensayos unificados Monte Carlo $N=\MetricMcOneKN$.}
+\label{tab:verdicts}
+\footnotesize
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Hip.} & \textbf{Veredicto Final} & \textbf{Evidencia Cuantitativa y Condiciones Obligatorias} \\
+\midrule
+\textbf{H1} & \textbf{Confirmada} \emph{(con salvedades)} & Config.~A (8~c., O-0 Oscuro) supera a todas las líneas base XYZ justas (3~c.) en gradiente (\MetricGainGradVsXyzEqm{} igual masa) y contraste focal (\MetricGainFocusVsXyzEqm{}). Salvedades: O-1/O-2 excluidos (proximidad al hilo); XYZ vence en campo uniforme (\MetricBCavXyzEqm{} frente a \MetricBCavA\,$\mu\text{T}/\sqrt{\text{W}}$); Config.~B Alterno logra mayor gradiente (\MetricGradBAlt{}) y AH-6 Activo mayor $B$ en cavidad (\MetricBCavAHSix{}). \\
+\textbf{H2} & \textbf{Confirmada} \emph{(ctrl-$I$/$\phi$ + ret.\ coax.)} & Atenuación ideal $+\MetricAttFiveA\,\text{dB}$ ($5R$, $r^{-\MetricDecayExpA}$), $+\MetricAttFiveAVsAHSix\,\text{dB}$ vs.\ AH-6 (6~c.), retención interna $\MetricCavRetAPct$ (Hedgehog falla con $\MetricCavRetBHedgePct$). El MC unificado $N=\MetricMcOneKN$ Ctrl-$I$ logra $B_{5R,p95}=\MetricMcOneKABNineFiveNt\,\text{nT}$ ($+\MetricMcOneKAAHSixDB\,\text{dB}$ vs.\ AH-6; $+\MetricMcOneKAOwnDB\,\text{dB}$ vs.\ propio; $\pm 2^\circ$ de jitter de fase aún retiene $+\MetricPhaseTwoZeroAOwnDB\,\text{dB}$). \textbf{El accionamiento en tensión en lazo abierto FALLA H2} ($+\MetricMcOneKAOpenVOwnDB\,\text{dB} < 12\,\text{dB}$). El retorno coaxial central es obligatorio ($\MetricAttFiveA\to\MetricAuditAttOuterReturnDB\,\text{dB}$ sin él). \\
+\textbf{H3} & \textbf{Parcialmente Confirmada} & Fuerte $k_{\text{ext--int}}=\MetricKExtIntA$, aislamiento entre canales $\MetricIsoRatioA\times$, batido reproducible ($p_{05}=\MetricBeatCorrPZeroFive$) y eficiencia WPT $\MetricEtaCoAZeroOnePct$. Sin embargo, el desdoblamiento modal corresonante puro en Config.~A ($\MetricPairSplitAPct$--$\MetricModesSpreadAPct$) es $<15\%$; la doble banda del $\MetricGeomDualBandPct$ es geométrica ($a$ frente a $a/2$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Todas las métricas de simulación, geométricas y de auditoría reportadas en este manuscrito se inyectan algorítmicamente desde una única fuente de verdad JSON mediante macros LaTeX deterministas, respaldadas por $\MetricTotalDOIs$ referencias verificadas en vivo contra CrossRef, $\MetricTotalPatents$ documentos de patente de arte previo IPC con titulares reales (8 patentes concedidas y 1 solicitud publicada), pruebas unitarias deterministas y un manifiesto criptográfico SHA-256 que cubre todos los scripts, tablas de datos y figuras.
+
+% ============================================================================
+\FloatBarrier
+\section*{Declaraciones}
+\noindent\textbf{Financiación:} Esta investigación independiente no recibió financiación externa comercial ni institucional.\\
+\noindent\textbf{Conflictos de Interés y Propiedad Intelectual:} El autor declara no tener conflictos de interés financieros. Este estudio teórico y numérico (Documento~1) se libera como publicación defensiva en acceso abierto; no se solicita patente ni modelo de utilidad sobre la arquitectura aquí analizada. El prototipado físico y cualquier detalle de implementación en banco quedan diferidos a un estudio complementario separado (Documento~2).\\
+\noindent\textbf{Disponibilidad de Datos y Código:} Todos los scripts Python SSOT, rutinas de generación CAD en Blender, conjuntos de datos JSON/CSV, pruebas de verificación y manifiestos SHA-256 se empaquetan para archivo abierto bajo licencias MIT (código), CC-BY-4.0 (manuscrito y figuras) y CC0-1.0 (conjuntos de datos reproducibles) (excluyendo estrictamente PDFs de terceros sujetos a derechos de autor).
+
+% ============================================================================
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{../../references}
+
+\end{document}

@@ -1,0 +1,110 @@
+{
+  "scope": "factibilidad_acotada (matriz M_78x78 completa y banda MI 3D reservadas a trabajo futuro)",
+  "geometry": {
+    "n_pyramids": 64,
+    "n_up": 32,
+    "n_down": 32,
+    "n_octahedra": 14,
+    "n_oct_star_centers": 8,
+    "n_oct_bridges": 6,
+    "min_clearance_pyramid_mm": 1.63,
+    "min_clearance_octahedron_mm": 7.26,
+    "collisions": 0,
+    "R2_char_m": 0.2,
+    "copper_64_pyramids": {
+      "n_coils": 64,
+      "wire_radius_mm": 0.62,
+      "total_length_m": 55.39041830451189,
+      "copper_mass_g": 599.3436471033305,
+      "r_min_mm": 9.43451406475382,
+      "r_max_mm": 137.711156824373,
+      "bbox_vol_cm3": 15458.882310861676
+    }
+  },
+  "electrical": {
+    "f_Hz": 100000.0,
+    "R_ac_mean_mOhm": 29.54417728076117,
+    "P_64coils_1A_W": 1.8908273459687148
+  },
+  "far_field_dark_mode": {
+    "m_dark_norm_Am2": 0.00019787484698799104,
+    "m_inphase_norm_Am2": 0.264211554919238,
+    "dipole_suppression_pct": 99.92510742119191,
+    "R2_char_m": 0.2,
+    "B_5R2_dark_nT": 0.039531151728012,
+    "B_5R2_inphase_nT": 36.46404490198892,
+    "att_5R2_dB": 59.29850750129289,
+    "B_10R2_dark_nT": 0.003681976947525115,
+    "B_10R2_inphase_nT": 4.557992688848423,
+    "att_10R2_dB": 61.853851182402984,
+    "decay_exponent_5R2_10R2": 3.4244374889834326
+  },
+  "representative_k_pairs": [
+    {
+      "relation": "Intra-estrella adyacente (UP <-> DOWN)",
+      "coil_a": "N2_S0_UP1",
+      "coil_b": "N2_S0_DN2",
+      "center_dist_mm": 50.45,
+      "L_a_uH": 1.054,
+      "L_b_uH": 1.053,
+      "M_nH": 2.54,
+      "k_ij": 0.00241,
+      "abs_k_ij": 0.00241
+    },
+    {
+      "relation": "Intra-estrella misma subred (UP <-> UP)",
+      "coil_a": "N2_S0_UP1",
+      "coil_b": "N2_S0_UP2",
+      "center_dist_mm": 60.0,
+      "L_a_uH": 1.054,
+      "L_b_uH": 1.054,
+      "M_nH": 8.16,
+      "k_ij": 0.00774,
+      "abs_k_ij": 0.00774
+    },
+    {
+      "relation": "Inter-estrella adyacente (vecino m\u00e1s cercano)",
+      "coil_a": "N2_S0_UP1",
+      "coil_b": "N2_S1_DN1",
+      "center_dist_mm": 36.39,
+      "L_a_uH": 1.054,
+      "L_b_uH": 1.053,
+      "M_nH": -2.36,
+      "k_ij": -0.00224,
+      "abs_k_ij": 0.00224
+    },
+    {
+      "relation": "Inter-estrella ant\u00edpoda (extremo opuesto)",
+      "coil_a": "N2_S0_UP1",
+      "coil_b": "N2_S7_UP1",
+      "center_dist_mm": 146.97,
+      "L_a_uH": 1.054,
+      "L_b_uH": 1.054,
+      "M_nH": 1.07,
+      "k_ij": 0.00102,
+      "abs_k_ij": 0.00102
+    },
+    {
+      "relation": "Pir\u00e1mide <-> Octaedro centro de su estrella",
+      "coil_a": "N2_S0_UP1",
+      "coil_b": "N2_OCT_S0",
+      "center_dist_mm": 43.04,
+      "L_a_uH": 1.054,
+      "L_b_uH": 1.946,
+      "M_nH": 103.05,
+      "k_ij": 0.07197,
+      "abs_k_ij": 0.07197
+    },
+    {
+      "relation": "Pir\u00e1mide <-> Octaedro puente axial m\u00e1s cercano",
+      "coil_a": "N2_S0_UP1",
+      "coil_b": "N2_OCT_BR_NY",
+      "center_dist_mm": 34.93,
+      "L_a_uH": 1.054,
+      "L_b_uH": 1.946,
+      "M_nH": -32.18,
+      "k_ij": -0.02247,
+      "abs_k_ij": 0.02247
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "manifest_version": "2.0-tetra-coil",
+  "project": "Tetra-Coil-Research",
+  "generated_at_utc": "2026-12-15T14:50:09Z",
+  "git_head_at_generation": "bf2e7789e46b9c98c734de67321c37ec49b7f567",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "magpylib": "6.3.0",
+    "matplotlib": "3.11.2",
+    "yaml": "6.0.4"
+  },
+  "total_files_hashed": 73,
+  "files": {
+    ".zenodo.json": {
+      "sha256": "dc282f11ffef777dc8cfafedda7b1f1f65336f08239dc708babe3c88ecff4710",
+      "size_bytes": 2246
+    },
+    "CITATION.cff": {
+      "sha256": "41d42e5eab565ac39ee2b588a1c147ba3a8408e4daed2513b7c1e82228f6b730",
+      "size_bytes": 1763
+    },
+    "LICENSE": {
+      "sha256": "18f7cfa6ee33c7a8bb425f403cbbed66453e0642e1e5c1de8d00d6ca948097bc",
+      "size_bytes": 2052
+    },
+    "audit/audit_consistency.py": {
+      "sha256": "e6719d34e8a53dcf5a8a717a6218d3fd5bc29af8e24c256dd67b6249f923ba77",
+      "size_bytes": 10120
+    },
+    "audit/diff_472d33b_7a9eeb9.patch": {
+      "sha256": "b5a90077ff7955eea24e79684676ab6d65367ec9dabd0e7ebdedf6761af497ab",
+      "size_bytes": 106594
+    },
+    "audit/generate_manifest.py": {
+      "sha256": "d1105df689858e1424edcfdb16fac2e66d20c3e6dcfafc19d92e9814dd1eded8",
+      "size_bytes": 5729
+    },
+    "audit/informe_adversarial_T030.md": {
+      "sha256": "b9da7a5fd4947cfd5c02b5086d8eb042e8c8ab255fb6de5569d9f199d15119c0",
+      "size_bytes": 8286
+    },
+    "audit/ronda1_abogado_diablo.md": {
+      "sha256": "32424c60de29afd8afae167e50c674c4310106e218bd87b5435acd710415ac54",
+      "size_bytes": 5335
+    },
+    "audit/ronda2_abogado_diablo.md": {
+      "sha256": "2b430237445507fe64937acea2a3b06c15fa0db9b5e969f0886fd1f64e1abab6",
+      "size_bytes": 5030
+    },
+    "audit/ronda3_abogado_diablo.md": {
+      "sha256": "2b4f9804604d06ef20c95d61dde1b1767d53184530d88ad2eec2f80c2ac8a129",
+      "size_bytes": 5586
+    },
+    "audit/ronda4_abogado_diablo.md": {
+      "sha256": "9cb9053bf2b721333d024494bdb7bd082681bfd087e08621bb4f914ce427a608",
+      "size_bytes": 3524
+    },
+    "audit/verify_citations.py": {
+      "sha256": "99bed89fa3e5d622d276449f614b477db2173ccd05eb18acd16c10fbc2f020fc",
+      "size_bytes": 9655
+    },
+    "audit/verify_sanity_limits.py": {
+      "sha256": "1507fd737a1366ed6d4488ea86daed61822d83dc8b3f242f54359622986510b3",
+      "size_bytes": 6884
+    },
+    "cad_blender/scripts/render_campos3d_blender.py": {
+      "sha256": "bdebb7700b0f3567228655c8b0b76a5bdd5d37305d702df26419d2736f587e74",
+      "size_bytes": 10805
+    },
+    "config/geometry_spec.yaml": {
+      "sha256": "0e5c458e36aba8890c2fd7b2cb73d13a33db0c43b90b965e243b27bda871cc03",
+      "size_bytes": 2554
+    },
+    "config/sim_cases.yaml": {
+      "sha256": "9744d6bbcaffffd8b879b7bbe5ec139eec842867b195bcf7cfc7406abec5866a",
+      "size_bytes": 2509
+    },
+    "core/geometry_core.py": {
+      "sha256": "d2e28a2acd6bb3b9823e7a1c6e7220919868d8b11654c3eafa1d61ce34cdadbc",
+      "size_bytes": 33426
+    },
+    "docs/T-000_protocolo_prerregistro.md": {
+      "sha256": "5aba43c282b05bdafd1010f0f89f2e5e52bcd52b3eccdc60d00dff5a988b2a9c",
+      "size_bytes": 7910
+    },
+    "engine/build_summary_metrics.py": {
+      "sha256": "225e7f21629b7d6840db79de1d50d975681509e0fcec93eb7e923546948a29c9",
+      "size_bytes": 64610
+    },
+    "engine/sync_crossref_ssot.py": {
+      "sha256": "00230dc78f4a5e8e8a9b6774bf6fb9c4cb839491fcab53575b3fe07f42f4c87e",
+      "size_bytes": 21843
+    },
+    "kb/canonical_sources_directory.yaml": {
+      "sha256": "19755df655f441b2013b541233e855f834eef55260dfe79dd292bf3ac6ce1a26",
+      "size_bytes": 1196
+    },
+    "kb/legal_and_standards.yaml": {
+      "sha256": "8775bf4ff53a43c7a7fcdbfb0cd4942e17068c1f7b84f541d344faed50f04c7a",
+      "size_bytes": 1297
+    },
+    "kb/parameters_master.yaml": {
+      "sha256": "043e8a88e96f33a68faab9cef61ca44966dacf69039be6b934295c535525c6aa",
+      "size_bytes": 1966
+    },
+    "kb/sources_and_references.yaml": {
+      "sha256": "79efef79a2222f3e19c49ce62483b27c22d4c03ed14f659c4a6c732f621c147a",
+      "size_bytes": 19597
+    },
+    "patente_y_publicacion/barrido_patentes_ipc.md": {
+      "sha256": "381549950a4fda79620469ff95bda97d258ce4fc4af4eedad3f8c10e68d36111",
+      "size_bytes": 5546
+    },
+    "patente_y_publicacion/estrategia_pi_y_publicacion.md": {
+      "sha256": "43219898f035ddba5353e5c79ac51f08cb950dbd340973dbdd0c90df991cc942",
+      "size_bytes": 8605
+    },
+    "publication/README.md": {
+      "sha256": "2a2516a7c8def99f6c51679db6cc9045b0dbd5c7d550aba07447ebf3a71678dc",
+      "size_bytes": 4250
+    },
+    "publication/figures/auditoria_bloque0_resumen.png": {
+      "sha256": "7439b06a3c6f0f4ca01525dafdf66ce38864db8c19c783a1f3fcee0024b4c4b6",
+      "size_bytes": 237360
+    },
+    "publication/figures/fig_bloque1_configA_vs_B.pdf": {
+      "sha256": "42b93d716154e4cd81db2a72370e42eced269052955ec111b82861230b977044",
+      "size_bytes": 47173
+    },
+    "publication/figures/fig_bloque2_campo3d_acoplo_O2.png": {
+      "sha256": "acec58c4b8f0f5c7c70e4ecdb5944a61a03af62d8bd8dcb661490c5557355604",
+      "size_bytes": 1653855
+    },
+    "publication/figures/fig_bloque2_campo3d_modo_oscuro.png": {
+      "sha256": "c092b843fe3f3a7d571980523d993930cc8c7eaffc5bf8b0eeab312b06782749",
+      "size_bytes": 1479459
+    },
+    "publication/figures/fig_t015_configA_vs_configB.pdf": {
+      "sha256": "f0abd873c1ea5de7c9f8f6348d436241d1ae1eb8ea0f46f6d8b74f003190ce99",
+      "size_bytes": 58039
+    },
+    "publication/figures/fig_t015_despiece_modos_nucleo.pdf": {
+      "sha256": "499ee9787ebc9e8c390809a51591b1ecfffcf1b45c4bf4e3afb50ba1d6ad521e",
+      "size_bytes": 91031
+    },
+    "publication/figures/fig_t015_vistas_ortogonales.pdf": {
+      "sha256": "745be9f9efe4e4b0c630d5a58f077279c17cfeeb8625099d53d55da71e7e2ad3",
+      "size_bytes": 76236
+    },
+    "publication/figures/h1_gradiente_foco.png": {
+      "sha256": "472adfa739feca81068c330b82ba502a2ac8fa074ce3efe1621ffbb5141ec476",
+      "size_bytes": 102449
+    },
+    "publication/figures/h2_modo_oscuro.png": {
+      "sha256": "293e27a1f5c244067990fafaaf642917951044a2e899168fee97ce63caadae2b",
+      "size_bytes": 106141
+    },
+    "publication/figures/h3_frecuencia_H_eta.png": {
+      "sha256": "6dc0f0ae720646ae89b929f5b2c86e0f95639704b16551db1e7646839ac57884",
+      "size_bytes": 191309
+    },
+    "publication/figures/h3_temporal_V_I.png": {
+      "sha256": "cad77c1fef9dac4f90cd98a0cd11bfa2f4022be5822a37300f1d93b12bf50045",
+      "size_bytes": 563212
+    },
+    "publication/metrics_macros.tex": {
+      "sha256": "5bf680f9515a57073237298b9e750369cc405a7a768d77a833e5393520442a60",
+      "size_bytes": 13707
+    },
+    "publication/paper_tetra_coil.pdf": {
+      "sha256": "112f207511d7dc2baf5ed713a715836d497765c4337d30fa5342d37d60cfb72c",
+      "size_bytes": 3525826
+    },
+    "publication/paper_tetra_coil.tex": {
+      "sha256": "a15ae6840d362394802a7671ac5975691096573511c33efe96e20e07925644e5",
+      "size_bytes": 77054
+    },
+    "publication/references.bib": {
+      "sha256": "715be293bb5b7db1acebc7d471d10a3df58d863db7c3e00e64350a4450c327bf",
+      "size_bytes": 15684
+    },
+    "publication/resumen_ejecutivo_es.md": {
+      "sha256": "a7f90252b83f2e93975f25ef07ecaa54b8518d9077e784baf852c60955b3f4e5",
+      "size_bytes": 6332
+    },
+    "publication/scripts/build_release_package.py": {
+      "sha256": "b87c40a2f09fef35d42fc03ca1b8deb709cf0951de7eb07b34383c7f17ee6c0c",
+      "size_bytes": 9951
+    },
+    "publication/scripts/compile_paper.py": {
+      "sha256": "7f7c988b2b99e1d26402cf08eb7c3b613ab91f90276f8c995bd79b0c1ca1cc37",
+      "size_bytes": 3175
+    },
+    "publication/scripts/regenerar_figuras_paper_en.py": {
+      "sha256": "983ab86714777762cd5d181d2d422698eef3cee002cfb1c2cb1662995a4a58aa",
+      "size_bytes": 21789
+    },
+    "publication/scripts/upload_zenodo_sandbox.py": {
+      "sha256": "709e846a19aa4806603c1a21b397d600e9779a5af65540de4d127e2aff6b7b4f",
+      "size_bytes": 4347
+    },
+    "publication/summary_metrics.json": {
+      "sha256": "e907bdbba99880c1b426b86dc23256a9dcaf5c81d3050a011e6459606541e6b4",
+      "size_bytes": 13260
+    },
+    "publication/translations/es/paper_tetra_coil_es.pdf": {
+      "sha256": "1b41eefac96435db9cac9e6262e9537151d0793b9715e10ec41d84f1c32ddf57",
+      "size_bytes": 3534238
+    },
+    "publication/translations/es/paper_tetra_coil_es.tex": {
+      "sha256": "54794c1cbd79046f9117617b29fa17fe61985de54c68710520c5284f0ba0709a",
+      "size_bytes": 86176
+    },
+    "simulacion/auditoria_piloto.py": {
+      "sha256": "779df87f5146e1b00663e6ca00b083ec4948de204fcc5a7265655fc6ccaecfa8",
+      "size_bytes": 61555
+    },
+    "simulacion/comparativa_configA_vs_B.py": {
+      "sha256": "b1766b325f8771927496d4b1c3d72276b4f643c08430511a27780118c2394c9b",
+      "size_bytes": 26895
+    },
+    "simulacion/em_core.py": {
+      "sha256": "4fefc49723c365d36aee3cd2bc02470aef2ba309c6aecb3639461c6adccadbaa",
+      "size_bytes": 22529
+    },
+    "simulacion/generar_bloque2_campos_y_n2.py": {
+      "sha256": "09215aafb6fda24e683d04a57ad18ef13a52f581599fbe5052bec3afb5f06906",
+      "size_bytes": 18145
+    },
+    "simulacion/generar_diagramas_t015.py": {
+      "sha256": "25813d5a8e593cf705879a2353da9c37d6d13da85a7c82bf7451690ffb5ae85d",
+      "size_bytes": 17116
+    },
+    "simulacion/piloto_nivel1.py": {
+      "sha256": "8afaa5bdd6eeef012c119a79a717045e029e80572d4654a5e981a2120fbd037b",
+      "size_bytes": 45918
+    },
+    "simulacion/salidas/auditoria_piloto.json": {
+      "sha256": "8796fa5fbb343f7dfbf640dae786b65277839d5bd1659f635252e96dd2f7bc6c",
+      "size_bytes": 30362
+    },
+    "simulacion/salidas/auditoria_piloto.md": {
+      "sha256": "f8127c14974b674748ca89939dde925f41b81d76c6ee8646771d9613eedfa883",
+      "size_bytes": 16322
+    },
+    "simulacion/salidas/campo3d_streamlines.json": {
+      "sha256": "846f9b482df24f55571cc9e906b0341fc704d6c17dc8baf49d0370affb471a67",
+      "size_bytes": 498327
+    },
+    "simulacion/salidas/comparativa_configA_vs_B.csv": {
+      "sha256": "62a33f5ce6550f050ef17e3043a41041a1011b20556e480130b3c6840e80267a",
+      "size_bytes": 693
+    },
+    "simulacion/salidas/comparativa_configA_vs_B.json": {
+      "sha256": "37903d798da2b9b8d5bf8d7f95461bc777415c5cf93e95d9cb0497d586bf80d9",
+      "size_bytes": 12182
+    },
+    "simulacion/salidas/comparativa_configA_vs_B.md": {
+      "sha256": "60c73a3e63052ef56d952b179c17ca2483c4ac2f0db4bc6ad77ad63904ea7b3b",
+      "size_bytes": 4266
+    },
+    "simulacion/salidas/factibilidad_nivel2.json": {
+      "sha256": "b70b62453379b97db86e12ec6ae9fbc7dd588ae9c1f8cb4ae0ad64d4db528b5b",
+      "size_bytes": 3037
+    },
+    "simulacion/salidas/factibilidad_nivel2.md": {
+      "sha256": "b623b706432e4e5c09e5fed007e118d64f17eb0aeb475d5eb8ce90a2118d2f8f",
+      "size_bytes": 3269
+    },
+    "simulacion/salidas/h1_resumen.csv": {
+      "sha256": "96b19e15d01fc5750bc16ccbf36639142ec4486db421fc513ce29f31d93eed06",
+      "size_bytes": 938
+    },
+    "simulacion/salidas/h3_frecuencia_fractal.csv": {
+      "sha256": "eff0953e64db77e2ce04a33181d7512a6fbb3c5b9071fb5d26682d9cd99cc0c4",
+      "size_bytes": 42477
+    },
+    "simulacion/salidas/matriz_k_nivel1_o2.csv": {
+      "sha256": "2769e9b847aeb0ab0afe5ee235386d9dcb258362569b4c775ffcad176f485110",
+      "size_bytes": 2432
+    },
+    "simulacion/salidas/resumen_piloto_nivel1.json": {
+      "sha256": "05a802d9c186d1d63dd056aa506027b011c4b173af68b5f94590837570523313",
+      "size_bytes": 23576
+    },
+    "simulacion/salidas/resumen_piloto_nivel1.md": {
+      "sha256": "6cbcfb891b44a15837aa98ef4c6fa89e5ce7c7bbbce6c35b821a5bab014af796",
+      "size_bytes": 4183
+    },
+    "simulacion/salidas/sensibilidad_fase_mc.json": {
+      "sha256": "840d895a73f7320fb324d2b54bfa7229ac5f7a939e24ebec9ced3e0b39804f06",
+      "size_bytes": 13871
+    },
+    "simulacion/sensibilidad_fase_mc.py": {
+      "sha256": "116fa34932c9fede2c8dbb4ed2cdd76f92eb5d3fa22d0700cd3cd6485360a35b",
+      "size_bytes": 9850
+    },
+    "tests/test_geometry_core.py": {
+      "sha256": "c0cca8500b5ea1e9254cd5aa763eaf13615edbb9e6fb02abd68d3bb705bbd672",
+      "size_bytes": 2761
+    },
+    "tests/test_math_formulas.py": {
+      "sha256": "26b5a38fae825cbc47bb7ec659e75a293c02f32e31db0388c647d881b9436c84",
+      "size_bytes": 12350
+    }
+  }
+}

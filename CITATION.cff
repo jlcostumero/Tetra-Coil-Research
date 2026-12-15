@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, CAD geometry, electromagnetic solver, or datasets, please cite this work as below."
+title: "Self-Shielded Stella Octangula Coil Array: Far-Field Suppression with an Open Working Cavity and Current-Control Requirements (Tetra-Coil Config. A)"
+type: software
+version: "1.0.0-rc1"
+date-released: "2026-12-15"
+license: "MIT"
+abstract: "Deterministic SSOT geometry, analytical Biot-Savart and Neumann electromagnetic solvers, AC skin/proximity loss models, N=1000 Monte Carlo tolerance and 100 kHz phase-jitter analysis, Blender 3D field visualizations, and camera-ready preprint (TC-2026-01) for an eight-coil coaxial Stella Octangula air-core coil architecture with far-field hexadecapolar cancellation and open central octahedral cavity."
+authors:
+  - family-names: "Costumero Burgos"
+    given-names: "José Luis"
+    orcid: "https://orcid.org/0009-0009-6913-6954"
+    affiliation: "Independent Applied Researcher, Madrid, Spain"
+repository-code: "https://github.com/jlcostumero/Tetra-Coil-Research"
+keywords:
+  - "electromagnetics"
+  - "stella octangula"
+  - "tetrahedral coil array"
+  - "dark-mode magnetic confinement"
+  - "hexadecapolar far-field cancellation"
+  - "coaxial pyramidal windings"
+  - "ac proximity losses"
+  - "monte carlo phase budget"
+  - "isotropic vector matrix"
+preferred-citation:
+  type: article
+  title: "Self-Shielded Stella Octangula Coil Array: Far-Field Suppression with an Open Working Cavity and Current-Control Requirements"
+  authors:
+    - family-names: "Costumero Burgos"
+      given-names: "José Luis"
+      orcid: "https://orcid.org/0009-0009-6913-6954"
+  year: 2026
+  notes: "Preprint Working Paper TC-2026-01 (TRL 2-3; open-access defensive publication, CC-BY-4.0)"

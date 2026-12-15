@@ -1,0 +1,434 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\sisetup{output-decimal-marker={.}}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Self-Shielded Stella Octangula Coil Array: Far-Field Suppression with an Open Working Cavity and Current-Control Requirements}]{hyperref}
+\usepackage{cleveref}
+
+% Single Source of Truth (SSOT) macros generated algorithmically from summary_metrics.json
+\input{metrics_macros.tex}
+
+% Headers and Footers
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Applied Electromagnetics \& Multi-Coil Architectures}}
+\fancyhead[R]{\small \textbf{TC-2026-01} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ Self-Shielded Stella Octangula Coil Array}}
+\fancyfoot[R]{\small Page \thepage}
+
+% Strict anti-orphan / anti-widow settings
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.0pt}
+\emergencystretch 3em
+
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ COMPUTATIONAL ELECTROMAGNETICS \& COIL ARCHITECTURES} $\cdot$ \textbf{TC-2026-01}} \\
+{\footnotesize Date: \today{} $\cdot$ Preprint Draft v1.4 (Camera-Ready TRL 2--3 Study) $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.6em}
+\hrule height 1.2pt
+\vspace{1.0em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Self-Shielded Stella Octangula Coil Array: Far-Field Suppression with an Open Working Cavity and Current-Control Requirements}}\\[0.7em]
+{\normalsize \textbf{José Luis Costumero Burgos}\footnote{Independent Applied Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. All geometry definitions, electromagnetic solvers, verification scripts, and SHA-256 manifests are archived in the accompanying reproducible repository.}}\\[0.3em]
+{\small \textit{Independent Applied Electromagnetics Research $\cdot$ Madrid, Spain}}\\[0.3em]
+{\small \today}
+\end{center}
+\vspace{0.8em}
+
+% --- STRUCTURED ABSTRACT ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+Air-core multi-coil systems typically trade off accessible working volume, useful interior magnetic field, channel isolation, and stray far-field suppression. We present a preregistered, deterministic electromagnetic study at $f_0=\MetricFNomKHz\,\text{kHz}$ of a single-layer eight-coil air-core array wound on the exterior pyramids of a Stella Octangula ($a=\MetricEdgeAMm\,\text{mm}$, dihedral $\MetricDihedralDeg^\circ$, $\MetricNTurnsExt$ turns/pyramid, $\MetricMassAG\,\text{g}$ Cu) surrounding an unobstructed central octahedral cavity ($r_{\text{in}}=\MetricRInradiusMm\,\text{mm}$). In the primary coaxial $XY$-plane topology (Config.~A, 4~UP $+Z$ [CCW] and 4~DOWN $-Z$ [CW]), antiparallel Dark-Mode excitation suppresses the net dipole by $\MetricDipoleSuppNOnePct$, yielding hexadecapole-dominated far-field decay ($r^{-\MetricDecayExpA}$, $\MetricHexadecapoleEnergyFivePct$ energy in $l=4$ at $5R$) with $+\MetricAttFiveA\,\text{dB}$ ($5R$) and $+\MetricAttTenA\,\text{dB}$ ($10R$) ideal attenuation relative to its in-phase dipolar mode. Benchmarked at equal coil-only AC copper dissipation ($P=\MetricPTargetW\,\text{W}$) against radial eight-diagonal (Config.~B), triaxial XYZ, and zero-dipole anti-Helmholtz (AH-6, AH-2) arrays, Config.~A cuts $5R$ stray field by $+\MetricAttFiveAVsAHSix\,\text{dB}$ ideally ($+\MetricMcOneKAAHSixDB\,\text{dB}$ at $p_{95}$ over $N=\MetricMcOneKN$ Monte Carlo trials) relative to active AH-6. While radial Hedgehog attains lower raw $5R$ stray field ($\MetricBFiveBHedgeNt$ vs.\ $\MetricBFiveANt\,\text{nT}$), it collapses its cavity flux density to $\MetricCavRetBHedgePct$; Config.~A preserves $\MetricRatioBCavAB\times$ stronger cavity flux density ($\MetricBCavA$ vs.\ $\MetricBCavBHedge\,\mu\text{T}/\sqrt{\text{W}}$), $\MetricRatioFocusAB\times$ higher focus contrast ($\MetricFocusA\times$), and $\MetricRatioIsoAB\times$ better inter-channel isolation ($\MetricIsoRatioA\times$). Unified $N=\MetricMcOneKN$ Monte Carlo and zero-shared-code audits establish two mandatory engineering requirements: (i) closed-loop per-channel current-and-phase control (open-loop voltage drive fails at $p_{05}=+\MetricMcOneKAOpenVOwnDB\,\text{dB} < 12\,\text{dB}$, whereas $\pm 2.0^\circ$ phase jitter still retains $+\MetricPhaseTwoZeroAOwnDB\,\text{dB}$), and (ii) central coaxial current return inside every pyramid (outer-edge return degrades $5R$ attenuation to $+\MetricAuditAttOuterReturnDB\,\text{dB}$). Active/passive AC coupling to nested $a/2$ sub-tetrahedra yields $k_{\text{ext--int}}=\MetricKExtIntA$ and $\MetricEtaCoAZeroOnePct$ co-resonant efficiency, though the $+\MetricGeomDualBandPct$ dual-band separation is geometric rather than coupling-induced mode splitting ($\MetricModesSpreadAPct < 15\%$, partially confirming H3). A bounded $\MetricNTwoPyramids$-pyramid Level~2 check confirms collision-free tiling and $\MetricNTwoDipoleSuppPct$ dipole suppression. Dedicated limitations cover tight $\MetricClearanceOTwoMm$--$\MetricClearanceAMm\,\text{mm}$ clearances, XYZ superiority in uniform fields, the filamentary $Y=0$ model without distributed $C_p$, and absence of benchtop validation.
+\vspace{0.5em}
+
+\noindent\textbf{Keywords:} Stella Octangula coil array, Dark-Mode magnetic confinement, hexadecapolar far-field cancellation, coaxial pyramidal windings, AC proximity losses, Monte Carlo phase budget, isotropic vector matrix (IVM).
+\end{minipage}
+\end{center}
+\vspace{0.7em}
+\hrule height 0.6pt
+\vspace{0.9em}
+
+% ============================================================================
+\section{Introduction and Related Work}
+\label{sec:intro}
+
+Three-dimensional multi-coil electromagnetic systems are essential across magnetic microrobotic actuation~\cite{kummer2010octomag,sikorski2019bigmag,ramos2021helmholtz}, strongly coupled and omnidirectional resonant wireless power transfer (WPT)~\cite{kurs2007science,jayathurathnage2022tie,dang2022jestie}, magnetoinductive (MI) waveguiding~\cite{shamonina2002,solymar2009book}, and inductive excitation of magnetic nanoparticles~\cite{dutz2014nano,mehdaoui2011afm,kumar2011adr}. Across these domains, designers confront a persistent coupling among four engineering goals: (i) usable magnetic field and gradient inside an accessible central workspace, (ii) confinement of external stray flux to satisfy electromagnetic compatibility and low-frequency human-exposure limits (where ICNIRP~2010~\cite{icnirp2010hp} spans $1\,\text{Hz}$--$100\,\text{kHz}$, placing $f_0=\MetricFNomKHz\,\text{kHz}$ at its upper ceiling), (iii) low mutual cross-talk among independently driven channels, and (iv) control of AC winding losses governed by skin and proximity effects at $f_0=\MetricFNomKHz\,\text{kHz}$~\cite{dowell1966piee,ferreira1994tpel}.
+
+Conventional triaxial Helmholtz and modified Maxwell cages provide high spatial uniformity or controlled locomotion gradients inside the central working volume~\cite{ramos2021helmholtz}, but their net magnetic dipole produces a slow $r^{-3}$ far-field decay unless secondary active-shielding windings are added (as in actively shielded MRI gradient and atomic-magnetometry coils under IPC \texttt{G01R\,33/385}--\texttt{33/3875}, or self-shielded multipolar WPT windings). Conversely, multi-coil robotic manipulation arrays such as the eight-coil stationary OctoMag~\cite{kummer2010octomag} and six-coil mobile BigMag~\cite{sikorski2019bigmag} achieve strong localized gradients by incorporating soft-ferromagnetic cores; however, ferromagnetic cores introduce saturation nonlinearity, remanence, and severe hysteresis/eddy-current core losses when operated in alternating fields around $\MetricFNomKHz\,\text{kHz}$. Air-core resonant WPT systems span strongly coupled uniaxial helices~\cite{kurs2007science}, three-axis orthogonal loop transmitters~\cite{dang2022jestie}, double-toroidal omnidirectional helices~\cite{jayathurathnage2022tie}, and planar multi-coil or overlapping spiral arrays~\cite{park2014tia,jow2013tmag}. In the patent literature across IPC classes \texttt{H01F}, \texttt{H02J\,50/}, \texttt{A61N}, \texttt{H01Q}, \texttt{G01S}, and \texttt{H05H}, prior art covers orthogonal substrate-integrated inductors~\cite{patent_us9275786b2}, decoupled triaxial core windings~\cite{patent_us20210090789a1}, orthogonal WPT antenna arrays~\cite{patent_us9153998b2}, 3D phased WPT coil arrays~\cite{patent_ep3347968b1}, multi-coil magnetotherapy and focused RF hyperthermia systems~\cite{patent_us11338150b2,patent_us10967195b2}, and radiating polyhedral or tetrahedral antenna/radar arrays~\cite{patent_us7808441b2,patent_us11764469b2}. Within this landscape, the specific contribution studied here is a single-layer, modular air-core Stella Octangula topology of coaxial $XY$-plane pyramidal helices that achieves intrinsic hexadecapolar self-shielding without a dedicated outer shielding shell, while preserving an open central octahedral cavity and optional nested $a/2$ active/passive sub-tetrahedra.
+
+Three additional research threads inform the physical framing of this work---each cited strictly within its true physical scope:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Polyhedral cusp and Dark-Mode confinement:} Polywell electrostatic-inertial fusion devices~\cite{bussard1991fst,park2026polywell,patent_us4826646a} (see also the brief conference summary~\cite{santarius1995icops}) employ DC polyhedral opposing-face coils with \emph{radial} dipole axes (topologically analogous to our radial Config.~B Hedgehog variant) primarily for internal plasma cusp confinement. Here we translate multipolar external cancellation to an air-core $\MetricFNomKHz\,\text{kHz}$ inductive array and benchmark coaxial $XY$ (Config.~A) against radial 8-diagonal (Config.~B) topologies quantitatively.
+    \item \textbf{Magnetoinductive (MI) coupling and resonant chains:} Coupled resonant loops support quasistatic MI dispersion bands whose bandwidth scales with mutual coupling $k$~\cite{shamonina2002,shamonina2002el,shamonina2004jpd,syms2006,solymar2009book} (and hybridize with retarded EM waves as MI polaritons at high frequencies~\cite{shamonina2012prb}). In the present paper, quasistatic MI theory guides our analysis of active/passive inductive energy transfer ($k_{\text{ext--int}}$) and inter-channel isolation ($k_{\text{ext--ext}}$) in Level~1, while a full 3D quasistatic MI dispersion calculation on the $\MetricNTwoPyramids$-pyramid Level~2 isotropic vector matrix (IVM) lattice is explicitly reserved for future work.
+    \item \textbf{Octet-truss geometry, planar fractal inductors, and AC loss models:} The space-filling tetrahedron--octahedron (IVM/octet-truss) lattice is widely studied in structural mechanics~\cite{deshpande2001jmps,elsayed2010ijss}, whereas Sierpinski and fractal electromagnetic structures have been explored primarily in 2D planar antennas, inductors, and single planar WPT loops~\cite{baliarda2000tap,djuric2017mee,lazarus2014tmag,ishikawa2016wptc}. Analytical AC loss formulations cover planar/layered and toroidal windings~\cite{dowell1966piee,ferreira1994tpel,zhao2023ietpel}, while analytical cell-based winding self-capacitance modeling is treated in~\cite{massarini1997tpel}. Finally, magnetic hyperthermia studies~\cite{dutz2014nano,mehdaoui2011afm,kumar2011adr} operate at $10$--$30\,\text{mT}$ (above the $100\,\text{kHz}$ ICNIRP~2010 ceiling, into the RF band); as quantified in \Cref{sec:discussion}, an air-core array yielding $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$ requires $\sim\MetricPowerTenMtAirKW\,\text{kW}$ continuous power to reach $10\,\text{mT}$ in air, so clinical hyperthermia is \emph{not} claimed as a direct air-core application.
+\end{enumerate}
+
+\subsection{Preregistered Hypotheses and Adversarial Audit Extensions}
+\label{sec:hypotheses}
+To prevent post-hoc metric selection, three quantitative hypotheses and falsification thresholds were frozen prior to full simulation (protocol \texttt{T-000} \S2) at $f_0=\MetricFNomKHz\,\text{kHz}$ and matched AC copper dissipation $P=\MetricPTargetW\,\text{W}$, and subsequently stress-tested with stricter baselines during the Block~0 adversarial audit (\texttt{T-000} \S4):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{H1 (Cavity Gradient and Spatial Focus vs.\ XYZ):} In the open cavity ($r<\MetricREvalMm\,\text{mm}$, $100\%$ free air, wire exclusion $d_{\text{min}}\ge 3\,\text{mm}$), the coaxial Dark-Mode array (Config.~A, 8~ch., mode O-0) achieves at least $+25\%$ higher normalized peak scalar-field gradient $\|\nabla |\mathbf{B}|\|_{\text{peak}}/\sqrt{P}$ or focus-to-background contrast than triaxial XYZ baselines (3~ch.) at equal $I^2 R_{\text{AC}}$ (extended in Block~0 to equal-copper-mass, thick-wire, and equal-volume XYZ variants).
+    \item \textbf{H2 (Far-Field Dark-Mode Confinement, Internal Retention, and Tolerance Robustness):} Antiparallel Dark-Mode excitation ($4\text{ UP} + 4\text{ DOWN}$) achieves $\ge 20\,\text{dB}$ ideal far-field attenuation at $5R$ ($\MetricFiveRM\,\text{m}$) relative to its in-phase dipolar reference, retains internal cavity flux density $\ge 30\%$ of the in-phase mode (refutation threshold $<20\%$), and maintains $\ge 12\,\text{dB}$ attenuation at the 95\% exceedance level ($p_{05}$ of attenuation, equivalently $p_{95}$ worst-case stray field) under $\pm 2\%$ electrical tolerances. In Block~0, this test was hardened by adding simultaneous $\pm 0.2\,\text{mm}/\pm 0.5^\circ$ mechanical perturbations and zero-net-dipole anti-Helmholtz baselines (AH-6, AH-2), and in this paper extended to $N=\MetricMcOneKN$ trials with 95\% bootstrap confidence intervals and an explicit phase-jitter sweep.
+    \item \textbf{H3 (Active/Passive AC Coupling and Spectral Splitting):} Nested $a/2$ sub-tetrahedra (mode O-2) achieve $k_{\text{ext--int}}\ge 0.05$, reproducible time-domain active/passive beating envelope under $\pm 2\%$ tolerances, and a spectral separation $\Delta f/f_0\ge 15\%$. Crucially, our adversarial audit explicitly separates \emph{coupling-induced co-resonant mode splitting} from \emph{geometric dual-band separation} ($a$ vs.\ $a/2$), leading to an honest \textbf{partially confirmed} verdict.
+\end{itemize}
+
+This paper is strictly bounded to theoretical and numerical characterization (TRL~2--3). Physical prototyping, VNA/LCR impedance extraction, and fluxgate benchtop mapping are reserved for a separate experimental companion study.
+
+% ============================================================================
+\section{Geometry, Winding Architecture, and Mandatory Constructive Requirements}
+\label{sec:geometry}
+
+\subsection{Single-Source-of-Truth (SSOT) Stella Octangula Geometry}
+All CAD renders, vector orthographic projections, and Biot--Savart / Neumann electromagnetic solvers consume identical 3D conductor centerlines generated programmatically from a single deterministic module (\texttt{core/geometry\_core.py}). A regular octahedron of edge $a=\MetricEdgeAMm\,\text{mm}$ (characteristic half-edge/midradius $r_{\text{mid}}=a/2=\MetricRCavMm\,\text{mm}$, exact face-to-center inscribed sphere radius $r_{\text{in}}=a/\sqrt{6}=\MetricRInradiusMm\,\text{mm}$) is augmented on its eight triangular faces by eight regular tetrahedral pyramids of identical edge $a$, forming a Stella Octangula with characteristic radius $R=\MetricEdgeAMm\,\text{mm}$ and exact tetrahedral dihedral angle $\theta_d = \arccos(1/3) = \MetricDihedralDeg^\circ$. Due to the slight axial base lift of the helical turns, the true unobstructed wire-surface clearance radius inside Config.~A is $\MetricRWireClearMm\,\text{mm}$, fully containing the open evaluation sphere ($r_{\text{eval}}=\MetricREvalMm\,\text{mm}$).
+
+Each pyramid houses an $\MetricNTurnsExt$-turn pyramidal helix of solid copper wire ($r_w=\MetricWireRadiusExtMm\,\text{mm}$, turn pitch $\MetricPitchExtMm\,\text{mm}$). Two distinct winding orientations are evaluated on the exact same eight tetrahedral cells (\Cref{fig:t015_views,fig:t015_ab}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Config.~A (Coaxial $XY$-Plane Array, Primary Architecture):} Every winding turn lies strictly parallel to the global $XY$ plane, tapered linearly from the pyramid base toward its apex. Four pyramids have their helical axes pointing $+Z$ (counter-clockwise winding, UP sublattice) and four point $-Z$ (clockwise winding, DOWN sublattice). All eight magnetic dipole axes are collinear with $\pm \hat{\mathbf{z}}$. Its wire-surface margin to the tetrahedral cell wall is $\MetricClearanceAMm\,\text{mm}$, while its direct surface-to-surface wire-to-wire gap between adjacent pyramids is $\MetricWireGapAMm\,\text{mm}$.
+    \item \textbf{Config.~B (Radial Eight-Diagonal Array, Reference Variant):} Each pyramidal coil is wound perpendicular to the body diagonal connecting the origin to its pyramid apex ($(\pm 1, \pm 1, \pm 1)/\sqrt{3}$ in the canonical cubic frame, rotated so $[1,1,1]/\sqrt{3}\parallel +\hat{\mathbf{z}}$ in the $C_{3v}$ global frame of \Cref{fig:t015_views,fig:t015_ab}), yielding eight radial dipole axes with a $\MetricClearanceBMm\,\text{mm}$ inter-pyramid wire-to-wire gap. Three excitations are evaluated: \emph{Hedgehog} (all 8 dipoles pointing radially outward), \emph{Alterno} (4 outward UP, 4 inward DOWN), and \emph{Dipolar-Z} (polarized to maximize $+\hat{\mathbf{z}}$ dipole projection).
+\end{itemize}
+
+Three modular states of the central octahedral cavity are defined (\Cref{fig:t015_modes}): \textbf{O-0 (Open Hollow Cavity)}, $100\%$ unobstructed air inside $r<\MetricREvalMm\,\text{mm}$; \textbf{O-1 (Central Octahedral Coil)}, a single $\MetricNTurnsOOne$-turn horizontal $XY$ coil ($r_w=\MetricWireRadiusOOneMm\,\text{mm}$, linear scale $\MetricScaleOOne$, exterior seam return) with $\MetricClearanceOOneMm\,\text{mm}$ cell-wall margin; and \textbf{O-2 (Nested $a/2$ Sub-Tetrahedra)}, eight scaled sub-pyramids ($\MetricNTurnsOTwo$ turns each, $r_w=\MetricWireRadiusOTwoMm\,\text{mm}$, $\MetricClearanceOTwoMm\,\text{mm}$ cell-wall margin) used exclusively for active/passive AC induction (H3).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig_t015_vistas_ortogonales.pdf}
+    \caption{Orthographic ($XY$ plan, $XZ$/$YZ$ elevations) and isometric vector projections of Level~1 Config.~A generated directly from the SSOT geometry engine ($a=\MetricEdgeAMm\,\text{mm}$, octahedral inradius $r_{\text{in}}=\MetricRInradiusMm\,\text{mm}$, exact dihedral $\MetricDihedralDeg^\circ$). All $\MetricNTurnsExt$ turns per pyramid are parallel to the $XY$ plane, with 4 UP ($+Z$, orange/copper) and 4 DOWN ($-Z$, blue) pyramids surrounding the open octahedral cavity.}
+    \label{fig:t015_views}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig_t015_despiece_modos_nucleo.pdf}
+    \caption{Exploded view of the three central cavity configurations evaluated on the SSOT Stella Octangula frame: O-0 (open hollow workspace, $100\%$ free air), O-1 (single central octahedral $XY$ coil, wall margin $\MetricClearanceOOneMm\,\text{mm}$), and O-2 (eight nested $a/2$ sub-tetrahedra for active/passive AC induction, wall margin $\MetricClearanceOTwoMm\,\text{mm}$).}
+    \label{fig:t015_modes}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{fig_t015_configA_vs_configB.pdf}
+    \caption{Direct topological comparison between Config.~A (coaxial $XY$-plane turns, tetrahedral cell-wall margin $\MetricClearanceAMm\,\text{mm}$, wire-to-wire gap $\MetricWireGapAMm\,\text{mm}$) and Config.~B (radial 8-diagonal turns, wire-to-wire gap $\MetricClearanceBMm\,\text{mm}$) built on identical tetrahedral envelopes and copper mass ($\MetricMassAG$ vs.\ $\MetricMassBG\,\text{g}$).}
+    \label{fig:t015_ab}
+\end{figure}
+
+\subsection{Resource Accounting Across Compared Architectures}
+Fair electromagnetic benchmarking requires explicit disclosure of channel count, copper mass, mechanical clearances, and AC winding resistance across every tested baseline (\Cref{tab:resources}). Because Config.~A and Config.~B employ 8 independently regulated channels ($\approx\MetricMassAG\,\text{g}$ Cu) whereas triaxial XYZ uses 3 channels and anti-Helmholtz gradiometers use 6 (AH-6) or 2 (AH-2) channels, every simulation normalizes total coil AC copper dissipation to $P=\sum_i I_{\text{rms},i}^2 R_{\text{AC},i} = \MetricPTargetW\,\text{W}$ (corresponding to $I_{\text{nom}}=\MetricINomRmsA\,\text{A RMS}$ in Config.~A) while explicitly noting both the channel-overhead disparity and the idealized equal-radius geometry of the XYZ and AH-6 reference coils.
+
+\begin{table}[htbp]
+\centering
+\caption{Geometric, mechanical, and electrical resource accounting at $f_0=\MetricFNomKHz\,\text{kHz}$ across all eight evaluated Level~1 architectures (equal AC coil dissipation $P=\MetricPTargetW\,\text{W}$).}
+\label{tab:resources}
+\footnotesize
+\begin{tabularx}{\textwidth}{l c r c r c X}
+\toprule
+\textbf{Architecture} & \textbf{Ch.} & \textbf{Cu [g]} & \textbf{Clearance [mm]} & \textbf{$R_{\text{AC}}$/ch.\ [m$\Omega$]} & \textbf{Net $|\mathbf{m}|$} & \textbf{Role in Benchmark} \\
+\midrule
+Config.~A (O-0 Dark) & 8 & \MetricMassAG & \MetricClearanceAMm\textsuperscript{a} (\MetricWireGapAMm) & \MetricRacExtMOhm & $\approx 0$ & Primary coaxial $XY$ array \\
+Config.~B (Radial) & 8 & \MetricMassBG & \MetricClearanceBMm\textsuperscript{b} & \MetricRacBMOhm & $\approx 0$ & Radial 8-diagonal variant \\
+XYZ (Orig.\ $r=\MetricXyzRSixtyMm\,\text{mm}$) & 3 & \MetricMassXyzOrigG & Idealized\textsuperscript{c} & \MetricRacXyzOrigMOhm & $>0$ & Pilot triaxial reference \\
+XYZ (Eq.\ Mass $r=\MetricXyzRSixtyMm\,\text{mm}$) & 3 & \MetricMassXyzEqmG & Idealized\textsuperscript{c} & \MetricRacXyzEqmMOhm & $>0$ & Fair copper-mass triaxial \\
+XYZ (Thick $r_w=\MetricXyzThkWireMm\,\text{mm}$) & 3 & \MetricMassXyzThkG & Idealized\textsuperscript{c} & \MetricRacXyzThkMOhm & $>0$ & Low-$R_{\text{AC}}$ equal-mass triaxial \\
+XYZ (Eq.\ Vol.\ $r=\MetricXyzREightyFiveMm\,\text{mm}$) & 3 & \MetricMassXyzEqvG & Idealized\textsuperscript{c} & \MetricRacXyzEqvMOhm & $>0$ & Equal-envelope triaxial \\
+AH-6 Active ($m=0$) & 6 & \MetricMassAHSixG & Idealized\textsuperscript{c} & \MetricRacAHMOhm & $0$ & 6-ch.\ zero-dipole baseline \\
+AH-2 Axial ($m=0$) & 2 & \MetricMassAHTwoG & \MetricWireGapAHTwoMm\textsuperscript{b} & \MetricRacAHMOhm & $0$ & Classical 2-ch.\ Maxwell pair \\
+\bottomrule
+\multicolumn{7}{p{0.96\textwidth}}{\footnotesize \textsuperscript{a}Wire-to-tetrahedral-cell-wall confinement margin (\MetricClearanceAMm\,mm); inter-pyramid wire-to-wire gap is \MetricWireGapAMm\,mm. \textsuperscript{b}Direct inter-coil wire-to-wire surface gap. \textsuperscript{c}Idealized equal-radius orthogonal reference coils without radial staggering (centerlines/surfaces overlap at orthogonal intersections; no mechanical collision penalty applied to baselines).}
+\end{tabularx}
+\end{table}
+
+As verified in our Block~0 audit, the higher mean $R_{\text{AC}}$ of the pilot XYZ baseline ($\MetricRacXyzOrigMOhm\,\text{m}\Omega$) relative to Config.~A ($\MetricRacExtMOhm\,\text{m}\Omega$) arises from $\MetricXyzLenRatioA\times$ longer wire per channel and tighter turn pitch ($\MetricXyzOrigPitchMm$ vs.\ $\MetricPitchExtMm\,\text{mm}$), which amplifies proximity loss. Including the equal-copper-mass ($\MetricMassXyzEqmG\,\text{g}$), thick-wire ($\MetricMassXyzThkG\,\text{g}$, $R_{\text{AC}}=\MetricRacXyzThkMOhm\,\text{m}\Omega$), and equal-envelope ($r=\MetricXyzREightyFiveMm\,\text{mm}$, $\MetricMassXyzEqvG\,\text{g}$) XYZ variants eliminates resistance-scaling bias.
+
+\subsection{Mandatory Constructive Requirement: Central Coaxial Current Return}
+\label{sec:coaxial_return}
+Every single-layer helical solenoid carries a net axial drift current $+I$ from its base turn to its apex turn. To satisfy current continuity ($\nabla\cdot\mathbf{J}=0$) without creating an uncompensated external magnetic dipole loop, each pyramidal winding \textbf{must return an unpaired return current $-I$ coaxially along the central symmetry axis of its own pyramid} (via short radial jumpers from apex to axis, straight down the axis to the base plane, and radially back to the start terminal).
+
+During the independent Block~3 audit (\Cref{sec:verification}), an alternative routing in which the return conductor runs straight along an exterior pyramid edge ($p_{\text{end}}\to p_{\text{start}}$) was explicitly simulated. That exterior return generates an uncompensated transverse dipole moment of $\num{\MetricAuditOuterReturnDipole}\,\text{A}\cdot\text{m}^2$, collapsing the ideal $5R$ Dark-Mode attenuation of Config.~A from $\MetricAttFiveA\,\text{dB}$ ($r^{-\MetricDecayExpA}$) down to $\MetricAuditAttOuterReturnDB\,\text{dB}$ ($r^{-\MetricAuditOuterReturnExp}$)---a degradation of $\MetricAuditOuterReturnDropDB\,\text{dB}$ that destroys hexadecapolar confinement. Consequently, \textbf{central coaxial return routing is a mandatory constructive requirement of this single-layer architecture, not merely a numerical closure convention.} (A simple twisted bifilar wire down the axis carries zero net axial current and cannot cancel a single-layer helix.) An alternative physical realization using an even-layer counter-wound helix (Layer~1 base$\to$apex, Layer~2 apex$\to$base, exiting at the base as a twisted pair) also cancels net axial current, but incurs a $5\times$ increase in the Dowell/Ferreira intra-coil proximity-loss factor ($4m^2-1$: $3\to 15$ for $m=1\to 2$) and elevated inter-layer capacitance and voltage stress. Even with central coaxial return, two practical details require careful engineering: (i) the radial apex/base jumpers enclose a small trapezoidal loop per pyramid whose dipole cancels only through global 8-coil symmetry (demanding repeatable lead dress), and (ii) the coaxial return traverses the full reactive coil voltage ($\sim Q V_{\text{drive}}$) adjacent to turn~1 and therefore requires rated dielectric sleeving. By contrast, the auxiliary O-1 coil uses a short exterior seam return because it is excluded from Dark-Mode far-field operation.
+
+% ============================================================================
+\section{Electromagnetic Modeling, AC Losses, and Independent Verification}
+\label{sec:methods}
+
+\subsection{Biot--Savart Field Solver and Regularized Neumann Inductance Matrix}
+Magnetic flux density $\mathbf{B}(\mathbf{r})$ is evaluated analytically over exact piecewise-linear filament paths using the closed-form segment formula of Hanson and Hirshman~\cite{hanson2002pop} as implemented in \texttt{magpylib}~\cite{ortner2020magpylib}. Cavity field gradients are quantified via the Euclidean norm of the gradient of the scalar field magnitude,
+\begin{equation}
+\label{eq:grad}
+\|\nabla |\mathbf{B}|\|_2 = \sqrt{\left(\frac{\partial |\mathbf{B}|}{\partial x}\right)^2 + \left(\frac{\partial |\mathbf{B}|}{\partial y}\right)^2 + \left(\frac{\partial |\mathbf{B}|}{\partial z}\right)^2},
+\end{equation}
+computed by central finite differences on a $\MetricGridN\times\MetricGridN\times\MetricGridN$ Cartesian grid over $[-r_{\text{eval}}, +r_{\text{eval}}]^3$ (grid spacing $\Delta = 2r_{\text{eval}}/(\MetricGridN - 1) = \MetricGridDxMm\,\text{mm}$ for $r_{\text{eval}}=\MetricREvalMm\,\text{mm}$), strictly restricted to grid points at distance $d_{\text{min}}\ge 3.0\,\text{mm}$ from every wire centerline. Focus-to-background contrast is defined as the ratio of spatial-mean AC RMS flux density inside the open cavity to spherical-mean AC RMS flux density on a 120-point Fibonacci shell at $2R=\MetricTwoRM\,\text{m}$, $\text{Focus/Bg} = \langle|\mathbf{B}_{\text{rms}}|\rangle_{r\le r_{\text{eval}}} / \langle|\mathbf{B}_{\text{rms}}|\rangle_{r=2R,\,N=120}$. Far-field confinement at $5R=\MetricFiveRM\,\text{m}$ and $10R$ is evaluated via the spherical-mean AC RMS magnitude $\langle|\mathbf{B}_{\text{rms}}|\rangle$ over a 60-point Fibonacci sphere (verified for convergence up to $N=1000$).
+
+Mutual inductances $M_{ij}$ ($i\neq j$) are computed via the exact Neumann double line integral discretized by midpoint Riemann subdivision ($n_{\text{sub}}=4$ subsegments per filament segment). Self-inductances $L_i$ use midpoint subdivision ($n_{\text{sub}}=6$) with regularized off-diagonal distance $\sqrt{|\mathbf{r}_a - \mathbf{r}_b|^2 + r_w^2}$ and the exact regularized finite-length straight-segment self-integral (valid even when subsegment length $\ell \sim r_w$), whose long-wire ($\ell\gg r_w$) asymptote recovers Rosa's~\cite{rosa1908nist} formula in the high-frequency surface-current limit ($Y=0$):
+\begin{align}
+\label{eq:neumann}
+M_{ij} &= \frac{\mu_0}{4\pi}\oint_{C_i}\oint_{C_j}\frac{d\mathbf{l}_i\cdot d\mathbf{l}_j}{|\mathbf{r}_i - \mathbf{r}_j|}, \\
+L_{\text{seg}}(\ell, r_w) &= \frac{\mu_0}{2\pi}\left[\ell\,\operatorname{arsinh}\!\left(\frac{\ell}{r_w}\right) - \sqrt{\ell^2 + r_w^2} + r_w\right] \xrightarrow{\ell\gg r_w} \frac{\mu_0 \ell}{2\pi}\left[\ln\!\left(\frac{2\ell}{r_w}\right) - 1 + \frac{Y}{4}\right]_{Y=0}. \nonumber
+\end{align}
+The exact effect of taking $Y=0$ rather than finite-frequency Kelvin internal inductance at $\MetricFNomKHz\,\text{kHz}$ is quantified in \Cref{sec:verification,sec:limitations}.
+
+\subsection{AC Winding Resistance and Coupled RLC Circuit Dynamics}
+Assuming annealed copper at $T=20^\circ\text{C}$ ($\rho_{\text{Cu}}=1.678\times 10^{-8}\,\Omega\cdot\text{m}$), the skin depth at $f_0=\MetricFNomKHz\,\text{kHz}$ is $\delta = \MetricSkinDepthMm\,\text{mm}$ ($r_w/\delta = \MetricSkinRatioX$ for $r_w=\MetricWireRadiusExtMm\,\text{mm}$). Each coil's AC resistance $R_{\text{AC}}(f)$ combines the exact Kelvin--Bessel cylindrical skin-effect factor with Ferreira's~\cite{ferreira1994tpel} additive orthogonality proximity model (generalizing Dowell~\cite{dowell1966piee} to round conductors using real SSOT pitch and inter-coil clearances), yielding $R_{\text{AC,ext}}=\MetricRacExtMOhm\,\text{m}\Omega$ and nominal quality factor $Q_{\text{ext}}=\MetricQExt$.
+
+For AC induction (H3), the coupled $N$-coil network ($N=16$ for Config.~A + O-2, excited by a $V_{\text{drive}}=\MetricVDriveHThreeV\,\text{V}$ peak source) is solved both in the frequency domain via complex peak-phasor equations $\mathbf{Z}(\omega)\mathbf{I}(\omega)=\mathbf{V}(\omega)$ (time-averaged power $P=\tfrac{1}{2}\text{Re}(\mathbf{V}^\dagger\mathbf{I})$) and in the time domain via adaptive Dormand--Prince \texttt{RK45} integration of the coupled state-space RLC ODEs using LU factorization of $\mathbf{L}_{\text{mat}}$. Power transfer efficiency is evaluated across passive loads $R_{\text{load}}\in\{0.10, 0.25, 1.00\}\,\Omega$, and lumped self-capacitance $C_p$ is estimated via an empirical Medhurst upper bound multiplied by a conservative $3\times$ proximity factor (cf.\ analytical cell-based winding-capacitance modeling in~\cite{massarini1997tpel}).
+
+\subsection{Unified $N=\MetricMcOneKN$ Monte Carlo Protocol, Phase-Jitter Sweep, and Independent Audit}
+\label{sec:verification}
+To eliminate small-sample quantile variance and establish an actionable controller specification, fabrication tolerances are evaluated over a unified ensemble of $N=\MetricMcOneKN$ Monte Carlo trials with 95\% bootstrap confidence intervals ($1000$ resamples) applying simultaneous random 3D coil translations ($\pm 0.2\,\text{mm}$), 3-axis angular tilts ($\pm 0.5^\circ$), and uniform $\pm 2\%$ electrical variations across three regimes:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+    \item \textbf{Tight closed-loop current control (baseline Ctrl-$I$):} $\pm 2\%$ amplitude tolerance with residual phase error $\Delta\phi = 0.05\,(d_L d_C - 1) \le \MetricMcPhaseDeg^\circ$ ($\approx\MetricMcTimeNs\,\text{ns}$ at $\MetricFNomKHz\,\text{kHz}$).
+    \item \textbf{Explicit inter-channel phase-jitter sweep:} $\pm 2\%$ amplitude error combined with uniform independent per-channel phase jitter $\Delta\phi \sim \mathcal{U}[-\Delta\phi_{\max}, +\Delta\phi_{\max}]$ for $\Delta\phi_{\max} \in \{0.1^\circ, 0.5^\circ, 1.0^\circ, 2.0^\circ, 5.0^\circ\}$.
+    \item \textbf{Open-loop resonant voltage drive (Open-$V$):} $\pm 2\%$ $L$, $C$, and source-voltage tolerances solved against the nominal mutual inductance matrix $\mathbf{M}_{\text{nom}}$ (held fixed during mechanical perturbations) and renormalized to $P=\MetricPTargetW\,\text{W}$.
+\end{enumerate}
+Every one of the $N=\MetricMcOneKN$ mechanically perturbed configurations was checked for wire-to-wire collisions via exact \texttt{cKDTree} surface distance: \textbf{zero collisions ($0/\MetricMcOneKN$)} occurred in both Config.~A (minimum wire-to-wire gap $\MetricMcClearMinAMm\,\text{mm}$, vs.\ $\MetricWireGapAMm\,\text{mm}$ static) and Config.~B ($\MetricMcClearMinBMm\,\text{mm}$, vs.\ $\MetricClearanceBMm\,\text{mm}$ static).
+
+Prior to manuscript drafting (gate \texttt{T-030}), an independent clean-context auditor verified our primary physical claims \emph{without importing \texttt{em\_core.py} or \texttt{magpylib}}, implementing Hanson--Hirshman Biot--Savart and Gauss--Legendre Neumann quadrature in pure NumPy directly from \texttt{core/geometry\_core.py}:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Far-field attenuation at $5R$:} Independent calculation yielded $\MetricAuditAttFiveDB\,\text{dB}$ ($N=60$) and $\MetricAuditAttFiveNThousandDB\,\text{dB}$ ($N=1000$) vs.\ $\MetricAttFiveA\,\text{dB}$ reported (\textbf{$\MetricAuditAttFiveDiffDB\,\text{dB}$}, $\MetricAuditAttFiveDiffPct$).
+    \item \textbf{Mutual coupling $k_{\text{ext--int}}$ (\texttt{N1\_DN4}$\leftrightarrow$\texttt{N1\_O2\_UP4}):} Independent Gauss--Legendre integration gave $M=\MetricAuditMExtIntUH\,\mu\text{H}$, $L_{\text{ext}}=\MetricAuditLExtUH\,\mu\text{H}$, $L_{\text{O2}}=\MetricAuditLOTwoUH\,\mu\text{H}$, and $k=\MetricAuditKExtIntYZero$ ($Y=0$) vs.\ $\MetricKExtIntA$ ($\MetricAuditKYZeroDiffPct$ solver discretization difference). Including exact Kelvin internal inductance at $\MetricFNomKHz\,\text{kHz}$ shifts $k$ to $\MetricAuditKExtIntKelvin$ (a pure internal-inductance shift of $\MetricAuditKKelvinIntDiffPct$, or $\MetricAuditKKelvinDiffPct$ total relative to \texttt{em\_core.py} $Y=0$).
+    \item \textbf{Deterministic test gates:} All five automated gates---geometry collision/dihedral checks, analytical unit tests (Biot--Savart triangle $\MetricUnitBsTriErrPct$, infinite wire $\MetricUnitBsWireErrPct$, Neumann convergence $\MetricUnitNeumannConvPct$, unit RLC energy balance $\num{\MetricUnitRlcBalRel}$; full 16-coil H3 integral energy balance $\num{\MetricHThreeEnergyBal}$), live CrossRef verification of all $\MetricTotalDOIs/\MetricTotalDOIs$ DOIs and $\MetricTotalPatents$ IPC patent documents, SSOT macro consistency, and SHA-256 manifest verification---passed at $100\%$.
+\end{itemize}
+
+% ============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{H1: Cavity Field Gradient, Focus Contrast, and Fair Baselines}
+\label{sec:res_h1}
+\Cref{tab:h1_results} summarizes cavity performance across all eleven evaluated operating states (including Config.~B Dipolar-Z for full parity with Config.~A In-Phase) normalized to $P=\MetricPTargetW\,\text{W}$ inside the open evaluation sphere ($r<\MetricREvalMm\,\text{mm}$, $100\%$ free air).
+
+\begin{table}[htbp]
+\centering
+\caption{Level~1 cavity performance at equal AC coil dissipation ($P=\MetricPTargetW\,\text{W}$, $f_0=\MetricFNomKHz\,\text{kHz}$, $r<\MetricREvalMm\,\text{mm}$, $100\%$ unobstructed air). Bold indicates the best value per metric column (maxima for gradient, Focus/Bg, and $B_{\text{cav}}/\sqrt{P}$; minimum for CV). The rightmost column reports Config.~A (O-0 Dark) gradient gain relative to each reference baseline.}
+\label{tab:h1_results}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c r r r r r}
+\toprule
+\textbf{Configuration} & \textbf{Ch./Cu [g]} & \textbf{$\|\nabla|\mathbf{B}|\|_{\text{pk}}/\sqrt{P}$} & \textbf{Focus/Bg} & \textbf{$B_{\text{cav}}/\sqrt{P}$} & \textbf{CV} & \textbf{Config.~A Gain} \\
+ & & \textbf{[mT/m/$\sqrt{\text{W}}$]} & \textbf{[$\times$]} & \textbf{[$\mu$T/$\sqrt{\text{W}}$]} & \textbf{[--]} & \textbf{Over Row} \\
+\midrule
+Config.~A (O-0 Dark) & 8 / \MetricMassAG & \MetricGradAOsc & \textbf{\MetricFocusA} & \MetricBCavA & \MetricCVA & Ref.\ (target) \\
+Config.~A (O-0 In-Phase) & 8 / \MetricMassAG & \MetricGradAEnf & \MetricFocusAEnf & \MetricBCavAEnf & \MetricCVAEnf & -- \\
+Config.~B (Hedgehog) & 8 / \MetricMassBG & \MetricGradBHedge & \MetricFocusBHedge & \MetricBCavBHedge & \MetricCVBHedge & -- \\
+Config.~B (Alterno) & 8 / \MetricMassBG & \textbf{\MetricGradBAlt} & \MetricFocusBAlt & \MetricBCavBAlt & \MetricCVBAlt & -- \\
+Config.~B (Dipolar-Z) & 8 / \MetricMassBG & \MetricGradBDipZ & \MetricFocusBDipZ & \MetricBCavBDipZ & \MetricCVBDipZ & -- \\
+\midrule
+XYZ (Orig.\ $r=\MetricXyzRSixtyMm\,\text{mm}$) & 3 / \MetricMassXyzOrigG & \MetricGradXyzOrig & \MetricFocusXyzOrig & \MetricBCavXyzOrig & \MetricCVXyzOrig & \MetricGainGradVsXyzOrig \\
+XYZ (Eq.\ Mass $r=\MetricXyzRSixtyMm\,\text{mm}$) & 3 / \MetricMassXyzEqmG & \MetricGradXyzEqm & \MetricFocusXyzEqm & \textbf{\MetricBCavXyzEqm} & \MetricCVXyzEqm & \MetricGainGradVsXyzEqm \\
+XYZ (Thick Wire) & 3 / \MetricMassXyzThkG & \MetricGradXyzThk & \MetricFocusXyzThk & \MetricBCavXyzThk & \MetricCVXyzThk & \MetricGainGradVsXyzThk \\
+XYZ (Eq.\ Vol.\ $r=\MetricXyzREightyFiveMm\,\text{mm}$) & 3 / \MetricMassXyzEqvG & \MetricGradXyzEqv & \MetricFocusXyzEqv & \MetricBCavXyzEqv & \textbf{\MetricCVXyzEqv} & \MetricGainGradVsXyzEqv \\
+AH-6 Active ($m=0$) & 6 / \MetricMassAHSixG & \MetricGradAHSix & \MetricFocusAHSix & \MetricBCavAHSix & \MetricCVAHSix & \MetricGainGradAVsAHSix \\
+AH-2 Axial ($m=0$) & 2 / \MetricMassAHTwoG & \MetricGradAHTwo & \MetricFocusAHTwo & \MetricBCavAHTwo & \MetricCVAHTwo & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Four findings govern the honest interpretation of H1:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Consistent gradient and focus advantage over all fair XYZ baselines (noting channel count):} Config.~A (O-0 Dark, 8~ch.) exceeds the equal-copper-mass triaxial XYZ baseline (3~ch.) by \MetricGainGradVsXyzEqm{} in normalized peak gradient (\MetricGradAOsc{} vs.\ \MetricGradXyzEqm{}\,mT/m/$\sqrt{\text{W}}$) and by \MetricGainFocusVsXyzEqm{} in focus-to-background contrast (\MetricFocusA$\times$ vs.\ \MetricFocusXyzEqm$\times$). The gradient advantage holds across every fair XYZ variant (\MetricGainGradVsXyzOrig{} vs.\ original, \MetricGainGradVsXyzThk{} vs.\ thick-wire, \MetricGainGradVsXyzEqv{} vs.\ equal-volume) and across all tested cavity radii ($r=25\,\text{mm}$: \MetricGainRTwentyFiveEqm{}; $r=45\,\text{mm}$: \MetricGainRFortyFiveEqm{} vs.\ equal-mass XYZ), comfortably surpassing the $+25\%$ H1 threshold.
+    \item \textbf{Honest accounting of Config.~B and AH-6 cavity strengths:} Among zero-dipole topologies, \textbf{Config.~B (Alterno) achieves the highest peak cavity gradient in the entire benchmark} (\MetricGradBAlt{}\,mT/m/$\sqrt{\text{W}}$, with $\MetricBCavBAlt\,\mu\text{T}/\sqrt{\text{W}}$ cavity field and $\MetricClearanceBMm\,\text{mm}$ wire gap), and Config.~B (Hedgehog) also slightly exceeds Config.~A in peak gradient (\MetricGradBHedge{} vs.\ \MetricGradAOsc{}). Likewise, the 6-channel \textbf{AH-6 Active} baseline delivers \MetricGainBCavAHSixVsA{} higher mean cavity flux density than Config.~A ($\MetricBCavAHSix$ vs.\ $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$) at identical uniformity ($\text{CV}=\MetricCVAHSix$), limiting Config.~A's gradient lead over AH-6 to \MetricGainGradAVsAHSix{}. Config.~A's distinctive H1 win is \textbf{spatial focus-to-background contrast} ($\MetricFocusA\times$, beating every other topology by $\ge\MetricMinFocusRatioA\times$, and $\MetricRatioFocusAB\times$ vs.\ Hedgehog) while preserving a usable cavity field ($\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$).
+    \item \textbf{Internal-field physics (Dark Mode vs.\ In-Phase and preregistered retention):} In Config.~A's coaxial in-phase state, the axial fields of the two polar pyramids ($\MetricBzOriginPolarUt\,\mu\text{T}$) and six equatorial pyramids ($\MetricBzOriginEqUt\,\mu\text{T}$) nearly cancel at the center ($B_{\text{origin}}=\MetricBOriginEnfUt\,\mu\text{T}$, yielding $\MetricBRTwentyFiveAEnf\,\mu\text{T}/\sqrt{\text{W}}$ at $r=25\,\text{mm}$). Reversing the four DOWN pyramids into Dark Mode establishes a polyhedral cusp with a central null ($B_{\text{origin}}=\MetricBOriginOscUt\,\mu\text{T}$) surrounded by an active shell of $\MetricBRTwentyFiveAOsc\,\mu\text{T}/\sqrt{\text{W}}$ ($\text{CV}=\MetricBRTwentyFiveACV$), achieving $\MetricCavRetAPct$ internal field retention relative to in-phase (well above the preregistered $\ge 30\%$ criterion). By contrast, Config.~B (Hedgehog) retains only $\MetricCavRetBHedgePct$ of Config.~B (Dipolar-Z) ($\MetricBCavBHedge$ vs.\ $\MetricBCavBDipZ\,\mu\text{T}/\sqrt{\text{W}}$), \textbf{failing} the preregistered $<20\%$ internal-field refutation bound.
+    \item \textbf{Mandatory caveats (XYZ uniformity and O-1/O-2 proximity exclusion):} Triaxial XYZ remains decisively superior whenever a \emph{uniform} central magnetic field is needed ($\MetricBCavXyzEqm$ vs.\ $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$; $\text{CV}=\MetricCVXyzEqm$ vs.\ $\MetricCVA$). Meanwhile, initial raw gradient readings of $\MetricOOneRawGrad$ (O-1) and $\MetricOTwoRawGrad\,\text{mT/m/}\sqrt{\text{W}}$ (O-2) were diagnosed in Block~0 as near-wire $1/r^2$ proximity artifacts inside occupied cavities: increasing conductor exclusion to $d_{\text{min}}=10\,\text{mm}$ collapses them to $\MetricOOneTenMmGrad$ and $\MetricOTwoTenMmGrad\,\text{mT/m/}\sqrt{\text{W}}$ (and $\MetricGradOOneClean\,\text{mT/m/}\sqrt{\text{W}}$ inside a clean $r\le 20\,\text{mm}$ inner sphere for O-1). Accordingly, O-1 and O-2 are strictly excluded from open-cavity H1 comparisons, and we acknowledge that Config.~A In-Phase yields higher raw gradient (\MetricGradAEnf{}) at the expense of losing Dark-Mode shielding.
+\end{enumerate}
+
+\subsection{H2: Far-Field Dark-Mode Confinement, Common-Denominator MC, and Phase Budget}
+\label{sec:res_h2}
+Under Dark-Mode excitation, Config.~A's 4~UP / 4~DOWN sublattices cancel the net dipole moment from $\MetricDipoleEnfNOne\,\text{A}\cdot\text{m}^2$ to a helical residual of $\num{\MetricDipoleDarkNOne}\,\text{A}\cdot\text{m}^2$ ($\MetricDipoleSuppNOnePct$ suppression). A non-negative least-squares (NNLS) radial multipole fit ($l=1\dots 4$) to $\langle|\mathbf{B}_{\text{rms}}(r)|\rangle$ confirms that at $5R$, $\MetricHexadecapoleFivePct$ of spherical-mean field \emph{amplitude} ($\MetricHexadecapoleEnergyFivePct$ of field energy $\propto B^2$) resides in the hexadecapolar $l=4$ ($r^{-6}$) term, with numerical $\text{SNR}=10^{\MetricNumericSnrExp}$ at $10R$. Between $5R$ and $10R$, the local decay slope transitions smoothly from $r^{-\MetricSlopeFourFiveA}$ ($4R\to 5R$) to $r^{-\MetricSlopeSevenTenA}$ ($7R\to 10R$, overall mean $r^{-\MetricDecayExpA}$) because the helical residual dipole rises to $\MetricDipoleAmpTenRPct$ of the far-field amplitude at $10R$. \Cref{fig:campo3d_dark} visualizes the 3D Biot--Savart streamlines rendered in Blender, while \Cref{fig:cmp_ab} and \Cref{tab:h2_results} present the unified $N=\MetricMcOneKN$ common-denominator comparison.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{fig_bloque2_campo3d_modo_oscuro.png}
+    \caption{Three-dimensional Biot--Savart magnetic field lines (48 RK4 streamlines from exact analytical fields) rendered over the SSOT Blender geometry of Config.~A in Dark Mode (O-0). Internal cusp flux remains concentrated inside the central cavity ($\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$) while external return flux closes tightly around adjacent opposing pyramids, yielding $+\MetricAttFiveA\,\text{dB}$ ideal attenuation at $5R$ ($r^{-\MetricDecayExpA}$).}
+    \label{fig:campo3d_dark}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Far-field Dark-Mode confinement (ideal and unified $N=\MetricMcOneKN$ Monte Carlo with 95\% bootstrap CIs under $\pm 0.2\,\text{mm}$, $\pm 0.5^\circ$, $\pm 2\%$ perturbations) at equal AC coil dissipation ($P=\MetricPTargetW\,\text{W}$). Cross-architecture MC performance is compared on the \textbf{common absolute $B_{5R,p95}$ [nT] / AH-6 denominator} to avoid reference-dipole bias.}
+\label{tab:h2_results}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r r}
+\toprule
+\textbf{Architecture / Mode} & \textbf{Ideal $B_{5R}$} & \textbf{Ideal vs.} & \textbf{MC Ctrl-$I$} & \textbf{MC Ctrl-$I$ vs.} & \textbf{MC Ctrl-$I$ vs.} & \textbf{MC Open-$V$} \\
+ & \textbf{[nT]} & \textbf{AH-6 [dB]} & \textbf{$B_{5R,p95}$ [nT]} & \textbf{AH-6 [dB] (95\% CI)} & \textbf{Own Dip.\ [dB]} & \textbf{$B_{5R,p95}$ [nT] (Own)} \\
+\midrule
+Config.~A (Coaxial Dark) & \MetricBFiveANt & +\MetricAttFiveAVsAHSix & \MetricMcOneKABNineFiveNt & +\MetricMcOneKAAHSixDB{} [\MetricMcOneKAAHSixLo, \MetricMcOneKAAHSixHi] & +\MetricMcOneKAOwnDB\textsuperscript{a} & \MetricMcOneKAOpenVBNt{} (+\MetricMcOneKAOpenVOwnDB\,dB)\textsuperscript{b} \\
+Config.~B (Hedgehog) & \textbf{\MetricBFiveBHedgeNt} & \textbf{+\MetricAttFiveBHedgeVsAHSix} & \textbf{\MetricMcOneKBHBNineFiveNt} & \textbf{+\MetricMcOneKBHAHSixDB{} [\MetricMcOneKBHAHSixLo, \MetricMcOneKBHAHSixHi]} & +\MetricMcOneKBHOwnDB & \MetricMcOneKBHOpenVBNt{} (+\MetricMcOneKBHOpenVOwnDB\,dB) \\
+Config.~B (Alterno) & \MetricBFiveBAltNt & +\MetricAttFiveBAltVsAHSix & \MetricMcOneKBABNineFiveNt & +\MetricMcOneKBAAHSixDB & +\MetricMcOneKBAOwnDB & \MetricMcOneKBAOpenVBNt{} (+\MetricMcOneKBAOpenVOwnDB\,dB) \\
+AH-6 Active ($m=0$, 6 ch.) & \MetricBFiveAHSixNt & 0.00 & -- & -- & -- & -- \\
+AH-2 Axial ($m=0$, 2 ch.) & \MetricBFiveAHTwoNt & \MetricAttFiveAHTwoVsAHSix & -- & -- & -- & -- \\
+\bottomrule
+\multicolumn{7}{p{0.96\textwidth}}{\footnotesize \textsuperscript{a}Config.~A own-dipolar ideal attenuation is $+\MetricAttFiveA\,\text{dB}$ ($5R$) and $+\MetricAttTenA\,\text{dB}$ ($10R$); MC Ctrl-$I$ 95\% CI is [+\MetricMcOneKAOwnLo, +\MetricMcOneKAOwnHi]\,dB (relative drop $\MetricMcDropIdealADB\,\text{dB}$ vs.\ $\MetricMcDropIdealBHDB\,\text{dB}$ for Hedgehog from its $+\MetricAttFiveBHedgeOwn\,\text{dB}$ ideal). The common AH-6 denominator ($\MetricBFiveAHSixNt\,\text{nT}$) is unperturbed ideal, making MC-vs.-AH-6 comparisons conservative. \textsuperscript{b}Config.~A Open-$V$ 95\% CI is [+\MetricMcOneKAOpenVLo, +\MetricMcOneKAOpenVHi]\,dB (definitively $<12\,\text{dB}$; $+\MetricMcOneKAOpenVAHSixDB\,\text{dB}$ vs.\ AH-6). At $10R$, ideal Hedgehog ($\MetricBTenBHedgeNt\,\text{nT}$, $+\MetricAttTenBHedgeVsAHSix\,\text{dB}$ vs.\ AH-6) also beats Config.~A ($\MetricBTenANt\,\text{nT}$, $+\MetricAttTenAVsAHSix\,\text{dB}$ vs.\ AH-6).}
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig_bloque1_configA_vs_B.pdf}
+    \caption{Head-to-head Level~1 comparison of Config.~A (coaxial $XY$) vs.\ Config.~B (radial 8-diagonal Hedgehog and Alterno) and baselines (XYZ equal-mass, AH-6, AH-2) across cavity metrics (H1), unified $N=\MetricMcOneKN$ common-denominator far-field suppression relative to ideal AH-6 (H2), and AC coupling/isolation to nested $a/2$ sub-tetrahedra (H3).}
+    \label{fig:cmp_ab}
+\end{figure}
+
+\Cref{tab:h2_results} reveals three critical engineering conclusions that avoid denominator artifacts:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Honest common-denominator comparison of Config.~A vs.\ Config.~B (Hedgehog):} Because Config.~B's tilted radial dipoles produce half the $Z$-dipolar reference field of Config.~A ($\MetricRefDipBNt$ vs.\ $\MetricRefDipANt\,\text{nT}$), own-dipolar dB metrics cannot be compared directly across topologies. On the \textbf{common absolute $B_{5R,p95}$ / AH-6 scale}, \textbf{Config.~B (Hedgehog) is actually $\MetricMcDeltaAbsBHVsADB\,\text{dB}$ quieter than Config.~A even under $N=\MetricMcOneKN$ Monte Carlo perturbations} ($\MetricMcOneKBHBNineFiveNt$ vs.\ $\MetricMcOneKABNineFiveNt\,\text{nT}$; $+\MetricMcOneKBHAHSixDB$ vs.\ $+\MetricMcOneKAAHSixDB\,\text{dB}$ vs.\ AH-6), and also beats Config.~A ideally at $5R$ and $10R$ ($\MetricBTenBHedgeNt$ vs.\ $\MetricBTenANt\,\text{nT}$). Config.~A exhibits a smaller \emph{relative} MC degradation from its own ideal ($\MetricMcDropIdealADB$ vs.\ $\MetricMcDropIdealBHDB\,\text{dB}$), but its decisive practical superiority over Hedgehog lies in \textbf{preserving usable cavity field ($\MetricBCavA$ vs.\ $\MetricBCavBHedge\,\mu\text{T}/\sqrt{\text{W}}$, $\MetricRatioBCavAB\times$), passing the preregistered internal-retention criterion ($\MetricCavRetAPct$ vs.\ Hedgehog's failing $\MetricCavRetBHedgePct$), achieving $\MetricRatioFocusAB\times$ sharper focus contrast, and delivering $\MetricRatioIsoAB\times$ better inter-channel isolation}.
+    \item \textbf{Decisive superiority over unshielded zero-dipole gradiometers (noting channel count):} At equal AC coil dissipation, 8-channel Config.~A outperforms 6-channel active AH-6 by $+\MetricAttFiveAVsAHSix\,\text{dB}$ ideally ($+\MetricMcOneKAAHSixDB\,\text{dB}$ at MC $p_{05}$) at $5R$ and $+\MetricAttTenAVsAHSix\,\text{dB}$ ideally at $10R$, and outperforms 2-channel AH-2 by $+\MetricAttFiveAVsAHTwo\,\text{dB}$ ideally at $5R$, because quadrupolar anti-Helmholtz fields decay only as $r^{-4}$ rather than $r^{-\MetricDecayExpA}$. (An isotropic equal-current AH-6 cancels its quadrupole too, but collapses its own cavity field by $\MetricAHSixIsoCollapseOwn\times$ relative to active AH-6.)
+    \item \textbf{Open-loop failure and actionable $\MetricFNomKHz\,\text{kHz}$ phase-jitter budget:} Under open-loop voltage excitation with $Q_{\text{ext}}=\MetricQExt$ and $\pm 2\%$ $L,C$ tolerances, Config.~A \textbf{definitively fails H2} ($p_{05}=+\MetricMcOneKAOpenVOwnDB\,\text{dB}$, 95\% CI $[+\MetricMcOneKAOpenVLo, +\MetricMcOneKAOpenVHi]\,\text{dB} < 12\,\text{dB}$, worst-case $B_{5R,p95}=\MetricMcOneKAOpenVBNt\,\text{nT}$; Config.~B Hedgehog yields $\MetricMcOneKBHOpenVBNt\,\text{nT}$). Closed-loop per-channel current control is therefore mandatory. Crucially, our explicit $N=\MetricMcOneKN$ uniform phase-jitter sweep at $f_0=\MetricFNomKHz\,\text{kHz}$ (coupled with $\pm 2\%$ amplitude and $\pm 0.2\,\text{mm}/\pm 0.5^\circ$ mechanical tolerances) establishes a practical hardware specification (\Cref{tab:phase_budget}): relaxing inter-channel phase error from $\pm 0.1^\circ$ to $\pm 0.5^\circ$ costs only $\MetricPhaseZeroFiveDropDB\,\text{dB}$ ($B_{5R,p95}=\MetricPhaseZeroFiveABNt\,\text{nT}$); $\pm 1.0^\circ$ retains $+\MetricPhaseOneZeroAOwnDB\,\text{dB}$ ($+\MetricPhaseOneZeroAAHSixDB\,\text{dB}$ vs.\ AH-6); $\pm 2.0^\circ$ retains $+\MetricPhaseTwoZeroAOwnDB\,\text{dB}$ ($+\MetricPhaseTwoZeroAAHSixDB\,\text{dB}$ vs.\ AH-6); and even $\pm 5.0^\circ$ ($\pm\MetricTimeFiveZeroNs\,\text{ns}$) still retains $+\MetricPhaseFiveZeroAOwnDB\,\text{dB}$ ($+\MetricPhaseFiveZeroAAHSixDB\,\text{dB}$ vs.\ AH-6), well above the $12\,\text{dB}$ H2 threshold.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Actionable $f_0=\MetricFNomKHz\,\text{kHz}$ inter-channel uniform phase-jitter budget ($\Delta\phi \sim \mathcal{U}[-\Delta\phi_{\max}, +\Delta\phi_{\max}]$, $N=\MetricMcOneKN$ MC trials with simultaneous $\pm 0.2\,\text{mm}$, $\pm 0.5^\circ$, and $\pm 2\%$ amplitude error).}
+\label{tab:phase_budget}
+\footnotesize
+\begin{tabularx}{\textwidth}{l c R R R R R}
+\toprule
+\textbf{Max Phase Jitter $\Delta\phi_{\max}$} & \textbf{Timing @ $\MetricFNomKHz\,\text{kHz}$} & \textbf{Config.~A $B_{5R,p95}$} & \textbf{Config.~A Own} & \textbf{Config.~A vs.\ AH-6} & \textbf{Hedgehog $B_{5R,p95}$} & \textbf{Hedgehog vs.\ AH-6} \\
+ & \textbf{[ns]} & \textbf{[nT]} & \textbf{$p_{05}$ [dB]} & \textbf{$p_{05}$ [dB]} & \textbf{[nT]} & \textbf{$p_{05}$ [dB]} \\
+\midrule
+$\pm 0.1^\circ$ (tight sync) & $\pm\MetricTimeZeroOneNs$ & \MetricPhaseZeroOneABNt & +\MetricPhaseZeroOneAOwnDB & +\MetricPhaseZeroOneAAHSixDB & \MetricPhaseZeroOneBHBNt & +\MetricPhaseZeroOneBHAHSixDB \\
+$\pm 0.5^\circ$ (FPGA/DDS) & $\pm\MetricTimeZeroFiveNs$ & \MetricPhaseZeroFiveABNt & +\MetricPhaseZeroFiveAOwnDB & +\MetricPhaseZeroFiveAAHSixDB & \MetricPhaseZeroFiveBHBNt & +\MetricPhaseZeroFiveBHAHSixDB \\
+$\pm 1.0^\circ$ (MCU PWM) & $\pm\MetricTimeOneZeroNs$ & \MetricPhaseOneZeroABNt & +\MetricPhaseOneZeroAOwnDB & +\MetricPhaseOneZeroAAHSixDB & \MetricPhaseOneZeroBHBNt & +\MetricPhaseOneZeroBHAHSixDB \\
+$\pm 2.0^\circ$ (relaxed) & $\pm\MetricTimeTwoZeroNs$ & \MetricPhaseTwoZeroABNt & +\MetricPhaseTwoZeroAOwnDB & +\MetricPhaseTwoZeroAAHSixDB & \MetricPhaseTwoZeroBHBNt & +\MetricPhaseTwoZeroBHAHSixDB \\
+$\pm 5.0^\circ$ (coarse) & $\pm\MetricTimeFiveZeroNs$ & \MetricPhaseFiveZeroABNt & +\MetricPhaseFiveZeroAOwnDB & +\MetricPhaseFiveZeroAAHSixDB & \MetricPhaseFiveZeroBHBNt & +\MetricPhaseFiveZeroBHAHSixDB \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{H3: Active/Passive AC Induction and Honest Partial Confirmation}
+\label{sec:res_h3}
+Placing the nested $a/2$ sub-tetrahedra (O-2, nominal $L_{\text{O2}}=\MetricLOTwoNomUH\,\mu\text{H}$) inside Config.~A (nominal $L_{\text{ext}}=\MetricLExtNomUH\,\mu\text{H}$) enables active/passive inductive coupling (\Cref{fig:campo3d_o2,fig:h3_freq_time}). The strongest exterior-to-interior pair (\texttt{N1\_DN4}$\leftrightarrow$\texttt{N1\_O2\_UP4}) exhibits $k_{\text{ext--int}}=\MetricKExtIntA$ (slightly below Config.~B's $k_{\text{ext--int}}=\MetricKExtIntB$, both exceeding $0.05$) with highly reproducible active/passive temporal beating under $\pm 2\%$ $L,C$ Monte Carlo perturbations (median waveform correlation $\MetricBeatCorrMed$, 5th-percentile worst case $p_{05}=\MetricBeatCorrPZeroFive$). Crucially, Config.~A exhibits $\MetricRatioXtalkBA\times$ lower lateral cross-talk between exterior drive channels than Config.~B ($k_{\text{ext--ext}}=\MetricKExtExtA$ vs.\ $\MetricKExtExtB$), yielding an inter-channel isolation ratio $k_{\text{ext--int}}/k_{\text{ext--ext}} = \MetricIsoRatioA\times$ vs.\ $\MetricIsoRatioB\times$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.84\textwidth]{fig_bloque2_campo3d_acoplo_O2.png}
+    \caption{Exact 3D Biot--Savart flux linkage (64 RK4 streamlines) between an active exterior pyramid (\texttt{N1\_DN4}) and its nested passive $a/2$ sub-tetrahedron (\texttt{N1\_O2\_UP4}), producing $k_{\text{ext--int}}=\MetricKExtIntA$ with $\MetricIsoRatioA\times$ inter-channel isolation against neighboring exterior coils.}
+    \label{fig:campo3d_o2}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{h3_frecuencia_H_eta.png}\\[0.5em]
+    \includegraphics[width=0.88\textwidth]{h3_temporal_V_I.png}
+    \caption{\textbf{Top (4 subplots):} Frequency response $|V_{\text{load}}|$ and power transfer efficiency $\eta(\omega)$ of the coupled 16-coil Config.~A + O-2 network driven at $V_{\text{drive}}=\MetricVDriveHThreeV\,\text{V}$ peak with $R_{\text{load}}=0.25\,\Omega$, contrasting the uniform-$C$ geometric dual-band regime (peaks at $\MetricPeakOneKHz$ and $\MetricPeakTwoKHz\,\text{kHz}$, max efficiency $\MetricEtaFracAZeroTwoFivePct$ in the top-right subplot) against co-resonant $\MetricFNomKHz\,\text{kHz}$ tuning ($\MetricEtaCoAZeroTwoFivePct$). \textbf{Bottom (6 subplots):} Time-domain current and load-voltage waveforms under $V_{\text{drive}}=\MetricVDriveHThreeV\,\text{V}$ peak ($R_{\text{load}}=0.25\,\Omega$: sinusoidal steady-state, ring-down, and sequential switching) confirming stable active-to-passive energy exchange (median $\text{corr}=\MetricBeatCorrMed$, $p_{05}=\MetricBeatCorrPZeroFive$).}
+    \label{fig:h3_freq_time}
+\end{figure}
+
+Under co-resonant tuning ($C_{\text{tune,ext}}=\MetricCTuneExtNF\,\text{nF}$, $C_{\text{tune,O2}}=\MetricCTuneOTwoNF\,\text{nF}$, driven at $V_{\text{drive}}=\MetricVDriveHThreeV\,\text{V}$ peak), Config.~A achieves power transfer efficiencies into a passive resistive load on O-2 of $\MetricEtaCoAZeroOnePct$ ($R_{\text{load}}=0.10\,\Omega$), $\MetricEtaCoAZeroTwoFivePct$ ($0.25\,\Omega$), and $\MetricEtaCoAOneOhmPct$ ($1.00\,\Omega$). Under uniform-$C$ geometric dual-band tuning ($R_{\text{load}}=0.25\,\Omega$), peak transfer efficiency rises to $\MetricEtaFracAZeroTwoFivePct$ near the upper $\MetricPeakTwoKHz\,\text{kHz}$ resonance (\Cref{fig:h3_freq_time}, top panel, top-right subplot) because mutual reactance $\omega M$ increases faster with frequency than $R_{\text{AC}}(\omega)$. \textbf{For full transparency, Config.~B outperforms Config.~A on raw co-resonant WPT efficiency at both loads} ($\MetricEtaCoBZeroOnePct$ at $0.10\,\Omega$ and $\MetricEtaCoBZeroTwoFivePct$ at $0.25\,\Omega$) and achieves a wider 16-coil co-resonant mode spread ($\MetricModesSpreadBPct > 15\%$ vs.\ Config.~A's $\MetricModesSpreadAPct$), driven by Config.~B's stronger lateral inter-channel coupling ($k_{\text{ext--ext}}=\MetricKExtExtB$). Empirical lumped Medhurst self-capacitance bounds ($C_{p,\text{ext}}\approx\MetricCpExtPF\,\text{pF}$, $C_{p,\text{O2}}\approx\MetricCpOTwoPF\,\text{pF}$) place self-resonant frequencies at $\MetricSrfExtMHz$ and $\MetricSrfOTwoMHz\,\text{MHz}$, implying a negligible shift of $\MetricCpShiftExtPct$ ($\MetricCpShiftOTwoPct$ for O-2) at $\MetricFNomKHz\,\text{kHz}$.
+
+\textbf{Honest reclassification of H3 as PARTIALLY CONFIRMED:} For Config.~A, the wide $\MetricGeomDualBandPct$ separation between $\MetricPeakOneKHz\,\text{kHz}$ and $\MetricPeakTwoKHz\,\text{kHz}$ (obtained when all coils share a uniform capacitor $C$) is strictly \textbf{geometric}, driven by the inductance ratio $\sqrt{L_{\text{ext}}/L_{\text{O2}}}=\MetricGeomFreqRatio$ ($a$ vs.\ $a/2$). When exterior and interior windings are co-tuned to $f_0=\MetricFNomKHz\,\text{kHz}$, pure coupling-induced \emph{mode splitting} in Config.~A is $\MetricPairSplitAPct$ (isolated pair) and $\MetricModesSpreadAPct$ (full 16-coil array)---real and physically consistent with $k=\MetricKExtIntA$, but \textbf{below the preregistered $15\%$ splitting threshold} (and resolvable as two distinct $V_{\text{load}}$ peaks only at light damping, $R_{\text{load}}=0.10\,\Omega$). Accordingly, H3 is formally classified as \textbf{PARTIALLY CONFIRMED}.
+
+\subsection{Bounded Level~2 ($\MetricNTwoPyramids+\MetricNTwoOctahedra$) Feasibility Check (Non-Comparative)}
+\label{sec:res_n2}
+To verify whether the coaxial Stella Octangula motif tiles without geometric interference into a $2\times 2\times 2$ isotropic vector matrix (IVM) supercell, a bounded feasibility study was executed on a scaled compact lattice comprising $\MetricNTwoPyramids$ exterior pyramids ($32\text{ UP} + 32\text{ DOWN}$, cell edge $a_2=\MetricNTwoEdgeMm\,\text{mm}$, $\MetricNTwoTurnsPyr$ turns/pyramid, $r_w=\MetricNTwoWireMm\,\text{mm}$, mean $R_{\text{AC}}=\MetricNTwoRacMOhm\,\text{m}\Omega$, total copper $\MetricNTwoCopperKg\,\text{kg}$, dissipation $P=\MetricNTwoPOneAW\,\text{W}$ at $1\,\text{A}$, outer radius $r_{\max}=\MetricNTwoRMaxMm\,\text{mm}$, characteristic radius $R_2=\MetricNTwoRCharMm\,\text{mm}$) plus $\MetricNTwoOctahedra$ horizontal octahedral cavities. \textbf{We emphasize explicitly that Level~2 results below constitute an ideal, zero-tolerance internal feasibility self-check against Level~2's own in-phase mode---NOT a comparative benchmark against external baselines.}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Collision-free tiling:} Deterministic SSOT checks confirm positive cell-wall margins everywhere ($\MetricClearanceNTwoPyrMm\,\text{mm}$ for pyramids, $\MetricClearanceNTwoOctMm\,\text{mm}$ for octahedral cavities).
+    \item \textbf{Internal Dark-Mode self-check and residual dipole slope:} Ideal alternating UP/DOWN excitation suppresses the net dipole by $\MetricNTwoDipoleSuppPct$ (from $\MetricNTwoDipoleEnf$ to $\num{\MetricNTwoDipoleDark}\,\text{A}\cdot\text{m}^2$), yielding $+\MetricNTwoAttFiveDB\,\text{dB}$ at $5R_2=\MetricNTwoFiveRM\,\text{m}$ and $+\MetricNTwoAttTenDB\,\text{dB}$ at $10R_2=\MetricNTwoTenRM\,\text{m}$ relative to its own in-phase excitation. The shallower decay exponent $r^{-\MetricNTwoDecayExp}$ between $5R_2$ and $10R_2$ arises because at $\MetricNTwoFiveOverRmax$--$\MetricNTwoTenOverRmax\,r_{\max}$ the small uncompensated \textbf{discrete helical residual dipole} ($\num{\MetricNTwoDipoleDark}\,\text{A}\cdot\text{m}^2$) emerges above higher-order multipoles. No Monte Carlo tolerance simulation, cavity-field optimization, or 64-channel phase-synchronization analysis has yet been performed on Level~2.
+    \item \textbf{Representative coupling hierarchy (all 6 evaluated pairs):} Six representative Neumann pairs confirm clean spatial locality: pyramid$\leftrightarrow$own-star octahedron $k=\MetricNTwoKOctStar$, pyramid$\leftrightarrow$axial bridge octahedron $k=\MetricNTwoKBridge$, intra-star same-sublattice $k=\MetricNTwoKIntraSame$, intra-star adjacent UP$\leftrightarrow$DOWN $k=\MetricNTwoKIntraAdj$, adjacent inter-star $k=\MetricNTwoKInterAdj$, and antipodal pair $k=\MetricNTwoKAntipodal$ ($\MetricNTwoKSpan\times$ span across the lattice). Full $78\times 78$ mutual-inductance extraction and quasistatic 3D MI dispersion-band computation~\cite{shamonina2002,solymar2009book} are reserved for future work.
+\end{itemize}
+
+% ============================================================================
+\section{Discussion and Engineering Trade-offs}
+\label{sec:discussion}
+
+The comparative evidence across \Cref{tab:h1_results,tab:h2_results,tab:phase_budget} clarifies the exact design niche of the 8-channel coaxial Stella Octangula array relative to simpler and radial alternatives:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Versus Triaxial XYZ (3 channels):} Choose XYZ whenever uniform central flux density is the primary goal ($\MetricBCavXyzEqm$ vs.\ $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$, $\text{CV}=\MetricCVXyzEqm$) and lower driver count (3 vs.\ 8 channels) is decisive. Choose Config.~A when a compact workspace requires simultaneous high gradient (\MetricGainGradVsXyzEqm{} gain), strong focus-to-background contrast (\MetricGainFocusVsXyzEqm{}), and deep far-field self-shielding without bulky external cancellation coils.
+    \item \textbf{Versus Unshielded Anti-Helmholtz Gradiometers (AH-6, 6 ch.; AH-2, 2 ch.):} AH-6 Active requires two fewer channels and produces \MetricGainBCavAHSixVsA{} higher cavity flux density ($\MetricBCavAHSix$ vs.\ $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$), while Config.~A leads by only \MetricGainGradAVsAHSix{} in peak gradient. However, AH-6's quadrupolar far-field decays as $r^{-4}$, leaving $+\MetricAttFiveAVsAHSix\,\text{dB}$ higher ideal stray flux ($+\MetricMcOneKAAHSixDB\,\text{dB}$ under $N=\MetricMcOneKN$ Ctrl-$I$ MC) at $5R$ than Config.~A.
+    \item \textbf{Versus Radial Config.~B (8 channels, same copper):} Config.~B wins on several concrete metrics: wider inter-pyramid wire gap ($\MetricClearanceBMm$ vs.\ $\MetricWireGapAMm\,\text{mm}$; cell wall $\MetricClearanceAMm\,\text{mm}$), slightly quieter absolute $5R$ and $10R$ stray field in Hedgehog mode (both ideal $\MetricBFiveBHedgeNt$ vs.\ $\MetricBFiveANt\,\text{nT}$ and MC $\MetricMcOneKBHBNineFiveNt$ vs.\ $\MetricMcOneKABNineFiveNt\,\text{nT}$, $\MetricMcDeltaAbsBHVsADB\,\text{dB}$), higher peak cavity gradient in Alterno mode ($\MetricGradBAlt$ vs.\ $\MetricGradAOsc\,\text{mT/m/}\sqrt{\text{W}}$), slightly higher WPT efficiency ($\MetricEtaCoBZeroOnePct$ vs.\ $\MetricEtaCoAZeroOnePct$ at $0.10\,\Omega$; $\MetricEtaCoBZeroTwoFivePct$ vs.\ $\MetricEtaCoAZeroTwoFivePct$ at $0.25\,\Omega$), and wider co-resonant spread ($\MetricModesSpreadBPct$ vs.\ $\MetricModesSpreadAPct$). Conversely, \textbf{Config.~A wins on the combination required for practical multi-channel cavity instrumentation}: $\MetricRatioBCavAB\times$ higher useful cavity field than Hedgehog (passing the $\ge 30\%$ internal-retention criterion that Hedgehog fails at $\MetricCavRetBHedgePct$), $\MetricRatioFocusAB\times$ sharper focus-to-background contrast ($\MetricFocusA\times$ vs.\ $\MetricFocusBHedge\times$), smaller relative MC degradation ($\MetricMcDropIdealADB$ vs.\ $\MetricMcDropIdealBHDB\,\text{dB}$), and $\MetricRatioIsoAB\times$ better inter-channel isolation ($\MetricIsoRatioA\times$ vs.\ $\MetricIsoRatioB\times$, reducing MIMO cross-coupling $k_{\text{ext--ext}} Q$ from $\MetricKQMimoB$ to $\MetricKQMimoA$).
+\end{itemize}
+
+Regarding realistic TRL~2--3 application domains, our quantitative numbers enforce disciplined scope boundaries. For biomedical magnetic hyperthermia~\cite{dutz2014nano,mehdaoui2011afm,kumar2011adr} requiring $10$--$30\,\text{mT}$ at $100$--$300\,\text{kHz}$, scaling Config.~A's air-core cavity sensitivity ($\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$) directly to $10\,\text{mT}$ implies $\sim\MetricPowerTenMtAirKW\,\text{kW}$ of continuous copper dissipation---impractical without ferromagnetic flux concentrators, Litz wire, liquid cooling, or pulsed operation. Conversely, for \textbf{low-EMI shielded inductive instrumentation, compact resonant WPT/sensor cavities, active magnetic gradient chambers, and modular air-core testbeds} operating at $0.05$--$0.5\,\text{mT}$ under strict stray-field budgets~\cite{icnirp2010hp}, Config.~A provides a compelling, mechanically open, self-shielded topology---provided both closed-loop current/phase control and central coaxial return routing are engineered from the outset.
+
+% ============================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+To ensure transparent interpretation and guide the companion benchtop validation study (Paper~2), six explicit limitations of the present TRL~2--3 work must be noted:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=4pt]
+    \item \textbf{Filamentary Current Model, $Y=0$ Self-Inductance, and Solid-Wire Eddy Dipoles:} All coils are discretized as 1D piecewise-linear current filaments using exact Biot--Savart and regularized Neumann integrals (\Cref{eq:neumann}) in the high-frequency surface-current limit ($Y=0$)~\cite{rosa1908nist}. As verified by our independent audit, omitting finite-frequency internal inductance at $f_0=\MetricFNomKHz\,\text{kHz}$ shifts $k_{\text{ext--int}}$ by $\MetricAuditKKelvinIntDiffPct$ ($\MetricAuditKExtIntYZero$ vs.\ $\MetricAuditKExtIntKelvin$ under exact Kelvin internal inductance; $\MetricAuditKKelvinDiffPct$ total relative to \texttt{em\_core.py}). Furthermore, Ferreira's analytical proximity model~\cite{ferreira1994tpel} captures average conductor losses but omits 3D volumetric eddy-current redistribution in solid copper wire ($r_w/\delta=\MetricSkinRatioX$); induced transverse eddy currents on adjacent pyramids can radiate parasitic diamagnetic dipoles that cap real-world Dark-Mode attenuation below $+\MetricAttFiveA\,\text{dB}$. Full 3D volumetric FEM verification is recommended prior to high-power prototypes.
+    \item \textbf{Omission of Distributed Parasitic Capacitance ($C_p$):} Although our conservative empirical lumped Medhurst bound (cf.\ analytical cell-based winding-capacitance modeling in~\cite{massarini1997tpel}) confirms that self-resonance lies far above the operating band ($\MetricSrfExtMHz\,\text{MHz}$ for exterior coils, $\MetricSrfOTwoMHz\,\text{MHz}$ for O-2, shift $\MetricCpShiftExtPct$ at $\MetricFNomKHz\,\text{kHz}$), distributed turn-to-turn capacitance, inter-pyramid stray capacitance across close faces under high reactive coil voltages ($Q V_{\text{drive}}$), and bobbin dielectric losses are excluded from the state-space circuit model. Unbalanced displacement currents between UP and DOWN sublattices could limit far-field cancellation at higher voltages or multi-megahertz operation ($\gtrsim 5\,\text{MHz}$).
+    \item \textbf{Tight Mechanical Clearances ($\MetricClearanceOTwoMm$--$\MetricClearanceAMm\,\text{mm}$ Cell Margins) and Return Routing Sensitivity:} Although Config.~A's direct inter-pyramid wire-to-wire gap is $\MetricWireGapAMm\,\text{mm}$ (staying $\ge\MetricMcClearMinAMm\,\text{mm}$ with $0/\MetricMcOneKN$ collisions across all MC trials), its wire-to-tetrahedral-cell-wall confinement margin is only $\MetricClearanceAMm\,\text{mm}$ (dropping to $\MetricClearanceOTwoMm\,\text{mm}$ in nested O-2 and $\MetricClearanceNTwoPyrMm\,\text{mm}$ in Level~2), compared with Config.~B's $\MetricClearanceBMm\,\text{mm}$ wire gap. Fabricating Config.~A demands rigid CNC/SLA coil formers, rated enamel/Kapton insulation (especially between the central coaxial return and turn~1), and repeatable base jumper dress. As demonstrated in \Cref{sec:coaxial_return}, abandoning central coaxial return degrades ideal $5R$ attenuation from $\MetricAttFiveA$ to $\MetricAuditAttOuterReturnDB\,\text{dB}$.
+    \item \textbf{MIMO Resonant Control Coupling, Driver Overhead, and Thermal Scaling:} Even Config.~A's low lateral coupling ($k_{\text{ext--ext}}=\MetricKExtExtA$) multiplied by $Q_{\text{ext}}=\MetricQExt$ yields a normalized off-diagonal mutual reactance $|Z_{ij}|/R_{\text{AC}} = k_{\text{ext--ext}} Q_{\text{ext}} = \MetricKQMimoA$ (corresponding to a reflected resistance contribution $\propto (kQ)^2 \approx \MetricKQSqMimoAPct$ of $R_{\text{AC}}$, rising to $kQ=\MetricKQMimoB$ in Config.~B). Thus the 8 phase-regulated current loops form a coupled MIMO resonant plant rather than 8 independent SISO loops, and the switching/conduction overhead of 8 synchronized $\MetricFNomKHz\,\text{kHz}$ inverters is not included in the coil-only $P=\MetricPTargetW\,\text{W}$ normalization. (Open-$V$ MC also held $\mathbf{M}_{\text{nom}}$ fixed during mechanical perturbations.) Moreover, solid wire at $r_w/\delta=\MetricSkinRatioX$ incurs steep thermal scaling: reaching $1\,\text{mT}$ continuous cavity flux density requires $P\approx\MetricPowerOneMtW\,\text{W}$ ($\MetricPowerOneMtPyrW\,\text{W}$/pyramid, $I\approx\MetricCurrentOneMtA\,\text{A RMS}$, $J\approx\MetricJOneMtAmmTwo\,\text{A/mm}^2$), where copper heating ($\alpha_{\text{Cu}}\approx 0.39\%/\text{K}$) and thermal $L,C$ drift are unmodeled. Switching to Litz wire lowers $R_{\text{AC}}$ but raises $Q$, increasing open-loop detuning sensitivity further.
+    \item \textbf{Baseline Coverage, Uniform-Field Trade-off, and Level~2 Scope:} Triaxial XYZ cages remain strictly superior whenever uniform central field amplitude is prioritized ($\MetricBCavXyzEqm$ vs.\ $\MetricBCavA\,\mu\text{T}/\sqrt{\text{W}}$), and our zero-dipole baselines (AH-6, AH-2) are unshielded quadrupolar coils rather than actively-shielded coaxial multi-coil cages (which also achieve $l\ge 3$--$4$ external suppression in MRI/magnetometry). Moreover, the $\MetricNTwoPyramids$-pyramid Level~2 analysis (\Cref{sec:res_n2}) is strictly an ideal, zero-tolerance geometric and internal Dark-Mode feasibility check (with residual helical dipole decay $r^{-\MetricNTwoDecayExp}$), without Monte Carlo tolerance analysis, cavity-field characterization, 64-channel thermal/phase-sync budgets, or full 3D MI dispersion calculation.
+    \item \textbf{Absence of Experimental Benchtop Validation:} Every result reported here is theoretical and numerical. No physical prototype has yet been wound or measured. Experimental verification of $S$-parameters, $R_{\text{AC}}(f)$, resonant $Q$, 8-channel MIMO current/phase-controller stability, thermal rise, and 3-axis Hall/fluxgate far-field cancellation maps is deferred to a dedicated experimental companion paper (Paper~2).
+\end{enumerate}
+
+% ============================================================================
+\section{Conclusions and Reproducibility}
+\label{sec:conclusions}
+
+We have presented a preregistered, independently verified quantitative study of an eight-coil coaxial Stella Octangula air-core array at $f_0=\MetricFNomKHz\,\text{kHz}$. \Cref{tab:verdicts} consolidates the final preregistered hypothesis verdicts without altering any initial threshold.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of preregistered hypothesis verdicts after adversarial audit (Block~0), independent zero-shared-code verification (T-030), and unified $N=\MetricMcOneKN$ Monte Carlo testing.}
+\label{tab:verdicts}
+\footnotesize
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Hyp.} & \textbf{Final Verdict} & \textbf{Quantitative Evidence and Mandatory Conditions} \\
+\midrule
+\textbf{H1} & \textbf{Confirmed} \emph{(with caveats)} & Config.~A (8~ch., O-0 Dark) beats all fair XYZ baselines (3~ch.) in gradient (\MetricGainGradVsXyzEqm{} eq.\ mass) and focus contrast (\MetricGainFocusVsXyzEqm{}). Caveats: O-1/O-2 excluded (near-wire proximity); XYZ wins in uniform field (\MetricBCavXyzEqm{} vs.\ \MetricBCavA\,$\mu\text{T}/\sqrt{\text{W}}$); Config.~B Alterno achieves higher gradient (\MetricGradBAlt{}) and AH-6 Active higher cavity $B$ (\MetricBCavAHSix{}). \\
+\textbf{H2} & \textbf{Confirmed} \emph{(ctrl-$I$/$\phi$ + coax.\ req.)} & Ideal attenuation $+\MetricAttFiveA\,\text{dB}$ ($5R$, $r^{-\MetricDecayExpA}$), $+\MetricAttFiveAVsAHSix\,\text{dB}$ vs.\ AH-6 (6~ch.), internal retention $\MetricCavRetAPct$ (Hedgehog fails at $\MetricCavRetBHedgePct$). Unified $N=\MetricMcOneKN$ Ctrl-$I$ MC achieves $B_{5R,p95}=\MetricMcOneKABNineFiveNt\,\text{nT}$ ($+\MetricMcOneKAAHSixDB\,\text{dB}$ vs.\ AH-6; $+\MetricMcOneKAOwnDB\,\text{dB}$ vs.\ own; $\pm 2^\circ$ phase jitter still retains $+\MetricPhaseTwoZeroAOwnDB\,\text{dB}$). \textbf{Open-loop voltage drive FAILS H2} ($+\MetricMcOneKAOpenVOwnDB\,\text{dB} < 12\,\text{dB}$). Central coaxial return is mandatory ($\MetricAttFiveA\to\MetricAuditAttOuterReturnDB\,\text{dB}$ without it). \\
+\textbf{H3} & \textbf{Partially Confirmed} & Strong $k_{\text{ext--int}}=\MetricKExtIntA$, $\MetricIsoRatioA\times$ inter-channel isolation, reproducible beating ($p_{05}=\MetricBeatCorrPZeroFive$), and $\MetricEtaCoAZeroOnePct$ WPT efficiency. However, pure co-resonant mode splitting in Config.~A ($\MetricPairSplitAPct$--$\MetricModesSpreadAPct$) is $<15\%$; the $\MetricGeomDualBandPct$ dual-band is geometric ($a$ vs.\ $a/2$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All reported simulation, geometric, and audit metrics in this manuscript are injected algorithmically from a single JSON source of truth via deterministic LaTeX macros, backed by $\MetricTotalDOIs$ live CrossRef-verified references, $\MetricTotalPatents$ real-assignee IPC prior-art patent documents (8 granted patents and 1 published application), deterministic unit tests, and a SHA-256 cryptographic manifest covering all scripts, data tables, and figures.
+
+% ============================================================================
+\FloatBarrier
+\section*{Declarations}
+\noindent\textbf{Funding:} This independent research received no external commercial or institutional funding.\\
+\noindent\textbf{Competing Interests and Intellectual Property:} The author declares no competing financial interests. This theoretical and numerical study (Document~1) is released as an open-access defensive publication; no patent or utility model is sought on the architecture analyzed herein. Physical prototyping and any benchtop implementation details remain deferred to a separate companion study (Document~2).\\
+\noindent\textbf{Data and Code Availability:} All SSOT Python scripts, Blender CAD generation routines, JSON/CSV datasets, verification tests, and SHA-256 manifests are packaged for open archival under MIT (code), CC-BY-4.0 (manuscript and figures), and CC0-1.0 (reproducible datasets) licenses (strictly excluding third-party copyrighted PDFs).
+
+% ============================================================================
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,578 @@
+metadata:
+  generated_by: engine/sync_crossref_ssot.py
+  verified_via: CrossRef API + Google Patents via VPN 127.0.0.1:8888
+  total_doi_references: 34
+  total_ipc_patents: 9
+references:
+- key: shamonina2002
+  type: article
+  authors: E. Shamonina and V. A. Kalinin and K. H. Ringhofer and L. Solymar
+  title: Magnetoinductive waves in one, two, and three dimensions
+  journal: Journal of Applied Physics
+  volume: '92'
+  number: '10'
+  pages: 6252--6261
+  year: 2002
+  doi: 10.1063/1.1510945
+  pillar: ondas_MI
+  role: Teoria analitica de ondas MI 1D/2D/3D en redes de lazos capacitivamente cargados
+  verified: true
+- key: syms2006
+  type: article
+  authors: R.R.A. Syms and E. Shamonina and L. Solymar
+  title: Magneto-inductive waveguide devices
+  journal: IEE Proceedings - Microwaves, Antennas and Propagation
+  volume: '153'
+  number: '2'
+  pages: '111'
+  year: 2006
+  doi: 10.1049/ip-map:20050119
+  pillar: ondas_MI
+  role: Dispositivos de guia de onda MI (acoplador, retardador, filtro)
+  verified: true
+- key: shamonina2002el
+  type: article
+  authors: E. Shamonina and V.A. Kalinin and K.H. Ringhofer and L. Solymar
+  title: Magneto-inductive waveguide
+  journal: Electronics Letters
+  volume: '38'
+  number: '8'
+  pages: 371--373
+  year: 2002
+  doi: 10.1049/el:20020258
+  pillar: ondas_MI
+  role: Guia de onda MI experimental en cadena de lazos
+  verified: true
+- key: shamonina2004jpd
+  type: article
+  authors: E Shamonina and L Solymar
+  title: 'Magneto-inductive waves supported by metamaterial elements: components for a one-dimensional waveguide'
+  journal: 'Journal of Physics D: Applied Physics'
+  volume: '37'
+  number: '3'
+  pages: 362--367
+  year: 2004
+  doi: 10.1088/0022-3727/37/3/008
+  pillar: ondas_MI
+  role: Componentes de guia de onda 1D basada en ondas magnetoinductivas
+  verified: true
+- key: shamonina2012prb
+  type: article
+  authors: E. Shamonina
+  title: 'Magnetoinductive polaritons: Hybrid modes of metamaterials with interelement coupling'
+  journal: Physical Review B
+  volume: '85'
+  number: '15'
+  pages: '155146'
+  year: 2012
+  doi: 10.1103/physrevb.85.155146
+  pillar: ondas_MI
+  role: 'Polaritones MI: modos hibridos en metamateriales con acoplamiento interelemento'
+  verified: true
+- key: solymar2009book
+  type: book
+  authors: L Solymar and E Shamonina
+  title: Waves in Metamaterials
+  publisher: Oxford University Press
+  year: 2009
+  doi: 10.1093/oso/9780199215331.001.0001
+  pillar: ondas_MI
+  role: Monografia de referencia sobre ondas en metamateriales (cap. 7-8 ondas MI)
+  verified: true
+- key: kummer2010octomag
+  type: article
+  authors: Michael P. Kummer and Jake J. Abbott and Bradley E. Kratochvil and Ruedi Borer and Ali Sengul and Bradley J. Nelson
+  title: 'OctoMag: An Electromagnetic System for 5-DOF Wireless Micromanipulation'
+  journal: IEEE Transactions on Robotics
+  volume: '26'
+  number: '6'
+  pages: 1006--1017
+  year: 2010
+  doi: 10.1109/tro.2010.2073030
+  pillar: multi_bobina
+  role: Sistema multi-bobina de 8 canales (OctoMag) para control de gradientes 3D
+  verified: true
+- key: sikorski2019bigmag
+  type: article
+  authors: Jakub Sikorski and Alper Denasi and Giuseppe Bucchi and Stefano Scheggi and Sarthak Misra
+  title: Vision-Based 3-D Control of Magnetically Actuated Catheter Using BigMag—An Array of Mobile Electromagnetic Coils
+  journal: IEEE/ASME Transactions on Mechatronics
+  volume: '24'
+  number: '2'
+  pages: 505--516
+  year: 2019
+  doi: 10.1109/tmech.2019.2893166
+  pillar: multi_bobina
+  role: Array multi-bobina movil 3D (BigMag) para control de campo y gradiente
+  verified: true
+- key: ramos2021helmholtz
+  type: article
+  authors: Armando Ramos-Sebastian and Sung Hoon Kim
+  title: Magnetic Force-Propelled 3D Locomotion Control for Magnetic Microrobots via Simple Modified Three-Axis Helmholtz
+    Coil System
+  journal: IEEE Access
+  volume: '9'
+  pages: 128755--128764
+  year: 2021
+  doi: 10.1109/access.2021.3113765
+  pillar: multi_bobina
+  role: Sistema triaxial Helmholtz 3D para control de fuerza magnetica
+  verified: true
+- key: kurs2007science
+  type: article
+  authors: André Kurs and Aristeidis Karalis and Robert Moffatt and J. D. Joannopoulos and Peter Fisher and Marin Soljačić
+  title: Wireless Power Transfer via Strongly Coupled Magnetic Resonances
+  journal: Science
+  volume: '317'
+  number: '5834'
+  pages: 83--86
+  year: 2007
+  doi: 10.1126/science.1143254
+  pillar: OWPT_poliedrica
+  role: Transferencia inalambrica por resonancia magnetica fuertemente acoplada (MIT)
+  verified: true
+- key: jayathurathnage2022tie
+  type: article
+  authors: Prasad Jayathurathnage and Xiaojie Dang and Constantin Simovski and Sergei Tretyakov
+  title: Self-Tuning Omnidirectional Wireless Power Transfer Using Double-Toroidal Helix Coils
+  journal: IEEE Transactions on Industrial Electronics
+  volume: '69'
+  number: '7'
+  pages: 6828--6837
+  year: 2022
+  doi: 10.1109/tie.2021.3097663
+  pillar: OWPT_poliedrica
+  role: OWPT omnidireccional 3D autosintonizada mediante bobinas helicoidales
+  verified: true
+- key: dang2022jestie
+  type: article
+  authors: Xiaojie Dang and Prasad Jayathurathnage and Fu Liu and Shamsul Arefeen Al Mahmud and Constantin R. Simovski and
+    Sergei A. Tretyakov
+  title: High-Efficiency Omnidirectional Wireless Power Transfer System
+  journal: IEEE Journal of Emerging and Selected Topics in Industrial Electronics
+  volume: '3'
+  number: '3'
+  pages: 403--410
+  year: 2022
+  doi: 10.1109/jestie.2022.3155365
+  pillar: OWPT_poliedrica
+  role: Sistema OWPT omnidireccional 3D de alta eficiencia
+  verified: true
+- key: ishikawa2016wptc
+  type: inproceedings
+  authors: Hiroki Ishikawa and Yoshihiko Kuwahara
+  title: Evaluation of a fractal loop for wireless power transmission
+  booktitle: 2016 IEEE Wireless Power Transfer Conference (WPTC)
+  pages: 1--3
+  year: 2016
+  doi: 10.1109/wpt.2016.7498810
+  pillar: OWPT_poliedrica
+  role: Evaluacion de bucle fractal para transferencia inalambrica de energia
+  verified: true
+- key: park2014tia
+  type: article
+  authors: Changbyung Park and Sungwoo Lee and Gyu-Hyeong Cho and Su-Yong Choi and Chun T. Rim
+  title: Two-Dimensional Inductive Power Transfer System for Mobile Robots Using Evenly Displaced Multiple Pickups
+  journal: IEEE Transactions on Industry Applications
+  volume: '50'
+  number: '1'
+  pages: 558--565
+  year: 2014
+  doi: 10.1109/tia.2013.2271604
+  pillar: OWPT_poliedrica
+  role: Sistema IPT 2D con multiples captadores igualmente desplazados
+  verified: true
+- key: jow2013tmag
+  type: article
+  authors: Uei-Ming Jow and Maysam Ghovanloo
+  title: Geometrical Design of a Scalable Overlapping Planar Spiral Coil Array to Generate a Homogeneous Magnetic Field
+  journal: IEEE Transactions on Magnetics
+  volume: '49'
+  number: '6'
+  pages: 2933--2945
+  year: 2013
+  doi: 10.1109/tmag.2012.2235181
+  pillar: OWPT_poliedrica
+  role: Diseno geometrico de array espiral planar superpuesto para campo homogeneo WPT
+  verified: true
+- key: park2026polywell
+  type: article
+  authors: Jaeyoung Park and Nicholas A. Krall and Giovanni Lapenta and Masayuki Ono
+  title: Polywell Revisited
+  journal: Journal of Fusion Energy
+  volume: '45'
+  number: '1'
+  pages: '25'
+  year: 2026
+  doi: 10.1007/s10894-026-00566-y
+  pillar: Polywell_Modo_Oscuro
+  role: 'Revision del concepto Polywell: cusp magnetico poliedrico y confinamiento'
+  verified: true
+- key: bussard1991fst
+  type: article
+  authors: Robert W. Bussard
+  title: 'Some Physics Considerations of Magnetic Inertial-Electrostatic Confinement: A New Concept for Spherical Converging-Flow
+    Fusion'
+  journal: Fusion Technology
+  volume: '19'
+  number: '2'
+  pages: 273--293
+  year: 1991
+  doi: 10.13182/fst91-a29364
+  pillar: Polywell_Modo_Oscuro
+  role: Consideraciones fisicas del confinamiento inercial-electrostatico magnetico
+  verified: true
+- key: santarius1995icops
+  type: inproceedings
+  authors: J.F. Santarius and K.H. Simmons
+  title: Performance of Polywell inertial-electrostatic confinement for applications
+  booktitle: International Conference on Plasma Science (papers in summary form only received)
+  pages: '258'
+  year: 1995
+  doi: 10.1109/plasma.1995.533472
+  pillar: Polywell_Modo_Oscuro
+  role: Rendimiento del concepto Polywell para aplicaciones de confinamiento
+  verified: true
+- key: dutz2014nano
+  type: article
+  authors: Silvio Dutz and Rudolf Hergt
+  title: Magnetic particle hyperthermia—a promising tumour therapy?
+  journal: Nanotechnology
+  volume: '25'
+  number: '45'
+  pages: '452001'
+  year: 2014
+  doi: 10.1088/0957-4484/25/45/452001
+  pillar: hipertermia_MIT
+  role: Revision de hipertermia por particulas magneticas como terapia tumoral
+  verified: true
+- key: mehdaoui2011afm
+  type: article
+  authors: Boubker Mehdaoui and Anca Meffre and Julian Carrey and Sébastien Lachaize and Lise‐Marie Lacroix and Michel Gougeon
+    and Bruno Chaudret and Marc Respaud
+  title: 'Optimal Size of Nanoparticles for Magnetic Hyperthermia: A Combined Theoretical and Experimental Study'
+  journal: Advanced Functional Materials
+  volume: '21'
+  number: '23'
+  pages: 4573--4581
+  year: 2011
+  doi: 10.1002/adfm.201101243
+  pillar: hipertermia_MIT
+  role: Tamano optimo de nanoparticulas para hipertermia magnetica
+  verified: true
+- key: kumar2011adr
+  type: article
+  authors: Challa S.S.R. Kumar and Faruq Mohammad
+  title: Magnetic nanomaterials for hyperthermia-based therapy and controlled drug delivery
+  journal: Advanced Drug Delivery Reviews
+  volume: '63'
+  number: '9'
+  pages: 789--808
+  year: 2011
+  doi: 10.1016/j.addr.2011.03.008
+  pillar: hipertermia_MIT
+  role: Nanomateriales magneticos para hipertermia y liberacion controlada de farmacos
+  verified: true
+- key: deshpande2001jmps
+  type: article
+  authors: V.S. Deshpande and N.A. Fleck and M.F. Ashby
+  title: Effective properties of the octet-truss lattice material
+  journal: Journal of the Mechanics and Physics of Solids
+  volume: '49'
+  number: '8'
+  pages: 1747--1769
+  year: 2001
+  doi: 10.1016/s0022-5096(01)00010-2
+  pillar: IVM_Sierpinski
+  role: Propiedades efectivas de la red octet-truss (teselado tetraedro-octaedro IVM)
+  verified: true
+- key: elsayed2010ijss
+  type: article
+  authors: Mostafa S.A. Elsayed and Damiano Pasini
+  title: Multiscale structural design of columns made of regular octet-truss lattice material
+  journal: International Journal of Solids and Structures
+  volume: '47'
+  number: 14-15
+  pages: 1764--1774
+  year: 2010
+  doi: 10.1016/j.ijsolstr.2010.03.003
+  pillar: IVM_Sierpinski
+  role: Diseno multiescala de celosias regulares octet-truss (IVM)
+  verified: true
+- key: djuric2017mee
+  type: article
+  authors: Snezana M. Djuric and Georges Dubourg
+  title: Fractal inductors on flexible plastic substrate fabricated by laser ablation
+  journal: Microelectronic Engineering
+  volume: '168'
+  pages: 10--14
+  year: 2017
+  doi: 10.1016/j.mee.2016.10.008
+  pillar: IVM_Sierpinski
+  role: Inductores fractales sobre sustrato flexible fabricados por ablacion laser
+  verified: true
+- key: lazarus2014tmag
+  type: article
+  authors: Nathan Lazarus and Christopher D. Meyer and Sarah S. Bedair
+  title: Fractal Inductors
+  journal: IEEE Transactions on Magnetics
+  volume: '50'
+  number: '4'
+  pages: 1--8
+  year: 2014
+  doi: 10.1109/tmag.2013.2290510
+  pillar: IVM_Sierpinski
+  role: 'Inductores fractales: diseno y caracterizacion electromagnetica'
+  verified: true
+- key: baliarda2000tap
+  type: article
+  authors: C.P. Baliarda and C.B. Borau and M.N. Rodero and J.R. Robert
+  title: 'An iterative model for fractal antennas: application to the Sierpinski gasket antenna'
+  journal: IEEE Transactions on Antennas and Propagation
+  volume: '48'
+  number: '5'
+  pages: 713--719
+  year: 2000
+  doi: 10.1109/8.855489
+  pillar: IVM_Sierpinski
+  role: 'Modelo iterativo para antenas fractales: aplicacion al gasket de Sierpinski'
+  verified: true
+- key: dowell1966piee
+  type: article
+  authors: P.L. Dowell
+  title: Effects of eddy currents in transformer windings
+  journal: Proceedings of the Institution of Electrical Engineers
+  volume: '113'
+  number: '8'
+  pages: '1387'
+  year: 1966
+  doi: 10.1049/piee.1966.0236
+  pillar: perdidas_AC
+  role: Modelo clasico de corrientes parasitas en devanados (efecto piel + proximidad)
+  verified: true
+- key: ferreira1994tpel
+  type: article
+  authors: J.A. Ferreira
+  title: Improved analytical modeling of conductive losses in magnetic components
+  journal: IEEE Transactions on Power Electronics
+  volume: '9'
+  number: '1'
+  pages: 127--131
+  year: 1994
+  doi: 10.1109/63.285503
+  pillar: perdidas_AC
+  role: Modelado analitico mejorado de perdidas conductivas ortogonales piel+proximidad
+  verified: true
+- key: zhao2023ietpel
+  type: article
+  authors: Yuhu Zhao and Zhengfeng Ming and Binbin Han
+  title: Analytical modelling of high‐frequency losses in toroidal inductors
+  journal: IET Power Electronics
+  volume: '16'
+  number: '9'
+  pages: 1538--1547
+  year: 2023
+  doi: 10.1049/pel2.12493
+  pillar: perdidas_AC
+  role: Modelado analitico de perdidas de alta frecuencia en inductores toroidales
+  verified: true
+- key: ortner2020magpylib
+  type: article
+  authors: Michael Ortner and Lucas Gabriel Coliado Bandeira
+  title: 'Magpylib: A free Python package for magnetic field computation'
+  journal: SoftwareX
+  volume: '11'
+  pages: '100466'
+  year: 2020
+  doi: 10.1016/j.softx.2020.100466
+  pillar: herramientas
+  role: Motor open-source de calculo analitico exacto de campos magneticos (Magpylib)
+  verified: true
+- key: hanson2002pop
+  type: article
+  authors: James D. Hanson and Steven P. Hirshman
+  title: Compact expressions for the Biot–Savart fields of a filamentary segment
+  journal: Physics of Plasmas
+  volume: '9'
+  number: '10'
+  pages: 4410--4412
+  year: 2002
+  doi: 10.1063/1.1507589
+  pillar: herramientas
+  role: Expresiones analiticas compactas de Biot-Savart para segmentos filamentosos finitos
+  verified: true
+- key: rosa1908nist
+  type: article
+  authors: E. B. Rosa
+  title: The self and mutual-inductances of linear conductors
+  journal: Bulletin of the Bureau of Standards
+  volume: '4'
+  number: '2'
+  pages: '301'
+  year: 1908
+  doi: 10.6028/bulletin.088
+  pillar: perdidas_AC
+  role: Formulas canonicas de autoinductancia e inductancia mutua de conductores lineales (Neumann)
+  verified: true
+- key: massarini1997tpel
+  type: article
+  authors: A. Massarini and M.K. Kazimierczuk
+  title: Self-capacitance of inductors
+  journal: IEEE Transactions on Power Electronics
+  volume: '12'
+  number: '4'
+  pages: 671--676
+  year: 1997
+  doi: 10.1109/63.602562
+  pillar: perdidas_AC
+  role: Modelado analitico de autocapacitancia parasita en inductores (extension de Medhurst)
+  verified: true
+- key: icnirp2010hp
+  type: article
+  authors: '{International Commission on Non-Ionizing Radiation Protection (ICNIRP)}'
+  title: GUIDELINES FOR LIMITING EXPOSURE TO TIME-VARYING ELECTRIC AND MAGNETIC FIELDS (1 Hz TO 100 kHz)
+  journal: Health Physics
+  volume: '99'
+  number: '6'
+  pages: 818--836
+  year: 2010
+  doi: 10.1097/hp.0b013e3181f06c86
+  pillar: normativa
+  role: Directrices ICNIRP de exposicion a campos electromagneticos variables (1 Hz - 100 kHz)
+  verified: true
+patents:
+- number: US9275786B2
+  title: Superposed structure 3D orthogonal through substrate inductor
+  assignee: David Francis Berdy (Qualcomm Inc)
+  year: 2016
+  ipc:
+  - H01F17/00
+  - H01F17/0006
+  - H01F17/0013
+  - H01F2017/004
+  - H01F27/00
+  - H01F27/28
+  url: https://patents.google.com/patent/US9275786B2/en
+  verified: true
+  ipc_family: H01F
+  role: 'Inductor 3D ortogonal superpuesto en sustrato (diferencia: monolitico planar 2-ejes, sin red IVM ni modo oscuro)'
+- number: US20210090789A1
+  title: Inductor structure with multiple windings with uncoupled magnetic fields
+  assignee: Srikanthan Sridharan (Ford Global Technologies LLC)
+  year: 2021
+  ipc:
+  - H01F27/00
+  - H01F27/24
+  - H01F27/255
+  - H01F27/28
+  - H01F27/2895
+  - H01F27/30
+  url: https://patents.google.com/patent/US20210090789A1/en
+  verified: true
+  ipc_family: H01F
+  role: 'Inductor multi-devanado con nucleos ortogonales X/Y/Z desacoplados (diferencia: nucleo magnetico en 3 ejes ortogonales,
+    no piramidal coaxial aereo)'
+- number: US9153998B2
+  title: Wireless power orthogonal polarization antenna array
+  assignee: Gabriel Isaac Mayo (Qualcomm Inc)
+  year: 2015
+  ipc:
+  - H02J5/005
+  - H02J50/00
+  - H02J50/10
+  - H02J50/12
+  - H02J50/20
+  - H02J50/80
+  url: https://patents.google.com/patent/US9153998B2/en
+  verified: true
+  ipc_family: H02J 50/
+  role: 'Array de antenas ortogonales para WPT (diferencia: bobinas ortogonales convencionales, sin anidamiento fractal a/2)'
+- number: EP3347968B1
+  title: Wireless charging platforms via three-dimensional phased coil arrays
+  assignee: Joshua Aaron YANKOWITZ (Yank Technologies Inc)
+  year: 2021
+  ipc:
+  - H01F38/00
+  - H01F38/14
+  - H02J50/00
+  - H02J50/10
+  - H02J50/12
+  - H02J50/20
+  url: https://patents.google.com/patent/EP3347968B1/en
+  verified: true
+  ipc_family: H02J 50/ + H01F 38/14
+  role: 'Plataformas de carga inalambrica mediante arrays de bobinas 3D en fase (diferencia: beamforming plano/cubico, sin
+    simetria Stella Octangula ni modo oscuro)'
+- number: US11338150B2
+  title: Multi-coil electromagnetic apparatus
+  assignee: Francis J. Russo (AAH Holdings LLC)
+  year: 2022
+  ipc:
+  - A61B18/00
+  - A61B18/18
+  - A61N1/00
+  - A61N1/40
+  - A61N2/00
+  - A61N2/002
+  url: https://patents.google.com/patent/US11338150B2/en
+  verified: true
+  ipc_family: A61N 2/
+  role: 'Aparato electromagnetico multi-bobina para magnetoterapia (diferencia: sin cavidad octaedrica conmutable O-0/O-1/O-2)'
+- number: US10967195B2
+  title: Hyperthermia system and a method for generating a focused three-dimensional RF field
+  assignee: Gerard Cornelis van Rhoon (Erasmus MC)
+  year: 2021
+  ipc:
+  - A61B17/00
+  - A61B2017/00017
+  - A61B2017/00022
+  - A61N1/00
+  - A61N1/40
+  - A61N1/403
+  url: https://patents.google.com/patent/US10967195B2/en
+  verified: true
+  ipc_family: A61N 1/40 + A61B
+  role: 'Sistema de hipertermia con generacion de campo 3D enfocado (diferencia: radiofrecuencia biomedica sin matriz IVM
+    coaxial)'
+- number: US7808441B2
+  title: Polyhedral antenna and associated methods
+  assignee: Francis Eugene PARSCHE (Harris Corp)
+  year: 2010
+  ipc:
+  - H01Q7/00
+  url: https://patents.google.com/patent/US7808441B2/en
+  verified: true
+  ipc_family: H01Q
+  role: 'Antena poliedrica de lazos con realizacion tetraedrica plegable (diferencia: antena RF radiante, no bobinas piramidales
+    helicoidales coaxiales en XY ni modo oscuro)'
+- number: US11764469B2
+  title: Tetrahedral array for constant gain hemispherical coverage
+  assignee: G. Patrick Martin (Specialized Arrays Inc)
+  year: 2023
+  ipc:
+  - G01S13/00
+  - G01S13/02
+  - G01S13/06
+  - G01S13/42
+  - G01S13/87
+  - G01S13/88
+  url: https://patents.google.com/patent/US11764469B2/en
+  verified: true
+  ipc_family: H01Q / G01S
+  role: 'Array tetraedrico para cobertura hemisferica de ganancia constante (diferencia: elementos radiantes en caras ortogonales,
+    no acoplamiento inductivo AC O-2)'
+- number: US4826646A
+  title: Method and apparatus for controlling charged particles
+  assignee: Robert W. Bussard (Energy Matter Conversion Corp Inc)
+  year: 1989
+  ipc:
+  - H05H1/00
+  - H05H1/02
+  - H05H1/03
+  - H05H1/10
+  - H05H1/11
+  url: https://patents.google.com/patent/US4826646A/en
+  verified: true
+  ipc_family: H05H / G21B
+  role: 'Patente fundacional del Polywell (cusp magnetico poliedrico para fusion IEC; diferencia: confinamiento de plasma,
+    no induccion AC fractal O-2 ni espiras coaxiales XY)'

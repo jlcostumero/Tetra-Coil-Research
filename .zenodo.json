@@ -1,0 +1,29 @@
+{
+  "title": "Self-Shielded Stella Octangula Coil Array: Far-Field Suppression with an Open Working Cavity and Current-Control Requirements",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "publication_date": "2026-12-15",
+  "version": "1.0.0-rc1",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Costumero Burgos, José Luis",
+      "orcid": "0009-0009-6913-6954",
+      "affiliation": "Independent Applied Researcher, Madrid, Spain"
+    }
+  ],
+  "description": "<p><strong>Working Paper TC-2026-01 (TRL 2–3 Theoretical &amp; Numerical Study — Open-Access Defensive Publication).</strong></p><p>Deterministic single-source-of-truth (SSOT) electromagnetic analysis at 100 kHz of an eight-coil coaxial air-core array wound on the exterior pyramids of a Stella Octangula (a = 100 mm, exact dihedral 70.5288 deg, 18 turns/pyramid coplanar with XY) surrounding an open central octahedral cavity. Includes equal-dissipation benchmarks against radial eight-diagonal (Config. B), triaxial XYZ, and zero-dipole anti-Helmholtz (AH-6, AH-2) baselines; unified N=1000 Monte Carlo tolerance and 100 kHz inter-channel phase-jitter budgets; independent zero-shared-code Biot-Savart and Neumann verification; active/passive AC coupling to nested a/2 sub-tetrahedra (H3 partially confirmed); bounded Level 2 (64+14) feasibility check; dedicated Limitations section; and SHA-256 reproducibility manifest.</p><p><strong>Multi-license archive:</strong> Manuscript and figures under CC-BY-4.0; source code under MIT; reproducible numerical datasets (JSON/CSV) under CC0-1.0.</p>",
+  "keywords": [
+    "Stella Octangula coil array",
+    "Dark-Mode magnetic confinement",
+    "hexadecapolar far-field cancellation",
+    "coaxial pyramidal windings",
+    "AC proximity losses",
+    "Monte Carlo phase budget",
+    "isotropic vector matrix (IVM)",
+    "computational electromagnetics"
+  ],
+  "notes": "Reproducible archive verified via 6 deterministic QA gates (geometry, analytical EM/AC math, live CrossRef DOIs, physical sanity, LaTeX/PDF editorial audit, SHA-256 manifest) and 4 clean-context adversarial review rounds. Third-party copyrighted PDFs are strictly excluded."
+}
