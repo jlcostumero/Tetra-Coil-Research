@@ -1,8 +1,8 @@
 {
   "manifest_version": "2.0-tetra-coil",
   "project": "Tetra-Coil-Research",
-  "generated_at_utc": "2026-12-15T17:37:08Z",
-  "git_head_at_generation": "881e9b3c0adca4fa3ffd180019af99b1f7585652",
+  "generated_at_utc": "2026-12-15T18:09:43Z",
+  "git_head_at_generation": "1ace3237876e09fafaeedf93a7da70d89dc47995",
   "environment": {
     "python": "3.12.3",
     "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
@@ -19,8 +19,8 @@
       "size_bytes": 2242
     },
     "CITATION.cff": {
-      "sha256": "cf05af32628c8314859bd360e741f50700f6643842a1bd97a7ab76b3c48da7aa",
-      "size_bytes": 1759
+      "sha256": "93ea136a6ebc85a8bcdfe2cfb9a39095846b39c3793d2d4c8757c65813225728",
+      "size_bytes": 1916
     },
     "LICENSE": {
       "sha256": "18f7cfa6ee33c7a8bb425f403cbbed66453e0642e1e5c1de8d00d6ca948097bc",

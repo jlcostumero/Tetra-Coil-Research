@@ -1,9 +1,15 @@
 # Self-Shielded Stella Octangula Coil Array (`TC-2026-01`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25249330.svg)](https://doi.org/10.5281/zenodo.25249330)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0009--6913--6954-A6CE39)](https://orcid.org/0009-0009-6913-6954)
+[![License: CC BY 4.0](https://img.shields.io/badge/Paper-CC--BY--4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
 **Far-Field Suppression with an Open Working Cavity and Current-Control Requirements**
 
 *Independent Applied Electromagnetics Study (TRL 2–3, Theoretical & Numerical) — Open-Access Defensive Publication*
 **Author:** José Luis Costumero Burgos ([ORCID: 0009-0009-6913-6954](https://orcid.org/0009-0009-6913-6954))
+**Canonical Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.25249330](https://doi.org/10.5281/zenodo.25249330) *(v1.0.1 PDFs: [`10.5281/zenodo.25249539`](https://doi.org/10.5281/zenodo.25249539) · v1.0.0 code archive: [`10.5281/zenodo.25249331`](https://doi.org/10.5281/zenodo.25249331))*
 
 ---
 
